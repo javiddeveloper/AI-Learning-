@@ -1,11 +1,11 @@
 ---
-title: "Session 01 — [[Python|Python]] Fundamentals"
+title: "Session 01 — Python Fundamentals"
 session: 1
 type: learning-session
 tags:
   - ai-learning
   - session
-  - [[Python|python]]
+  - python
 ---
 
 # [[Session 01 — Python Fundamentals]]
@@ -17,8 +17,8 @@ tags:
 - شناخت متغیرها و انواع داده در [[Python|Python]]
 - کار با `list`، `tuple`، `set` و `dict`
 - استفاده از شرط‌ها و حلقه‌ها
-- تعریف تابع و استفاده از [[[[Type Hints|Type Hint]]s|[[Type Hints|type hint]]s]]
-- مدیریت خطاها با [[[[Python [[Python Exceptions|Exceptions]]|Exception]] Handling|[[Python [[Python Exceptions|Exceptions]]|exception]] handling]]
+- تعریف تابع و استفاده از [[Type Hints|type hints]]
+- مدیریت خطاها با [[Exception Handling|exception handling]]
 - شناخت تفاوت [[Dynamic Typing|Dynamic Typing]] با [[Static Typing|Static Typing]]
 - درک اهمیت مدیریت صحیح خطا در سرویس [[Production Engineering|Production]]
 
@@ -49,7 +49,7 @@ print(isinstance(age, int))
 
 ### [[Python Collections]]
 
-چهار [[Python Collections|Collection]] اصلی:
+چهار Collection اصلی:
 
 ```python
 users = ["Javid", "Ali", "Reza"]  # list: ordered, mutable
@@ -148,7 +148,7 @@ finally:
 - `except` خطای مشخص را مدیریت می‌کند.
 - `finally` در پایان اجرای این ساختار اجرا می‌شود؛ چه خطا رخ داده باشد و چه نه.
 
-می‌توان چند نوع [[Python [[Python Exceptions|Exceptions]]|exception]] را جداگانه مدیریت کرد:
+می‌توان چند نوع [[Python Exceptions|exception]] را جداگانه مدیریت کرد:
 
 ```python
 try:
@@ -163,9 +163,9 @@ except TypeError:
 
 - داده‌های ورودی و خروجی APIها معمولاً با string، number، boolean، list و dictionary سروکار دارند.
 - خروجی‌های [[JSON|JSON]] مدل‌های زبانی باید parse و validate شوند.
-- پردازش مجموعه‌ای از اسناد، chunkها، درخواست‌ها و نتایج [[Retrieval|Retrieval]] به [[Python Collections|Collection]]ها وابسته است.
+- پردازش مجموعه‌ای از اسناد، chunkها، درخواست‌ها و نتایج [[Retrieval|Retrieval]] به Collectionها وابسته است.
 - توابع، منطق پردازش درخواست را از لایه API جدا می‌کنند.
-- مدیریت درست [[Python [[Python Exceptions|Exceptions]]|exception]] برای کنترل خطاهای Provider، [[Timeout|timeout]]، ورودی نامعتبر و شکست سرویس ضروری است.
+- مدیریت درست [[Python Exceptions|exception]] برای کنترل خطاهای Provider، [[Timeout|timeout]]، ورودی نامعتبر و شکست سرویس ضروری است.
 
 ## [[Connection to Kotlin and Java]]
 
@@ -194,7 +194,7 @@ def calculate_total(price: float, quantity: int) -> float:
     return price * quantity
 ```
 
-نکته مهم: [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند. برای اعتبارسنجی Runtime به ابزارهایی مانند [[Pydantic|Pydantic]] نیاز داریم.
+نکته مهم: [[Type Hints|Type hints]] به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند. برای اعتبارسنجی Runtime به ابزارهایی مانند [[Pydantic|Pydantic]] نیاز داریم.
 
 Mental model:
 
@@ -269,15 +269,15 @@ except TimeoutError as exc:
 ```
 
 اصول:
-- فقط زمانی [[Python [[Python Exceptions|Exceptions]]|exception]] را catch کن که تصمیم مشخصی برای مدیریت آن داری.
-- تا حد ممکن [[Python [[Python Exceptions|Exceptions]]|exception]] مشخص را بگیر.
+- فقط زمانی [[Python Exceptions|exception]] را catch کن که تصمیم مشخصی برای مدیریت آن داری.
+- تا حد ممکن [[Python Exceptions|exception]] مشخص را بگیر.
 - خطا را بی‌صدا حذف نکن.
-- در صورت تبدیل [[Python [[Python Exceptions|Exceptions]]|exception]]، علت اصلی را با `raise ... from exc` حفظ کن.
+- در صورت تبدیل [[Python Exceptions|exception]]، علت اصلی را با `raise ... from exc` حفظ کن.
 - اطلاعات حساس مانند API key و داده خصوصی کاربر را در log ثبت نکن.
 
 ## [[Common Python Mistakes]]
 
-- تصور اینکه [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] به‌تنهایی [[Runtime Validation|Runtime validation]] انجام می‌دهند.
+- تصور اینکه [[Type Hints|Type hints]] به‌تنهایی [[Runtime Validation|Runtime validation]] انجام می‌دهند.
 - استفاده از `except Exception: pass` و پنهان کردن خطاها.
 - اشتباه گرفتن `tuple` و `list` از نظر mutability.
 - فرض اینکه اعضای `set` ترتیب قابل اتکایی دارند.
@@ -341,10 +341,10 @@ requests = [
 ## [[Key Takeaways]]
 
 - [[Python|Python]] از [[Dynamic Typing|Dynamic Typing]] استفاده می‌کند.
-- [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] خوانایی و امکان [[Static Analysis|Static Analysis]] را افزایش می‌دهند، اما [[Runtime Validation|Runtime validation]] نیستند.
+- [[Type Hints|Type hints]] خوانایی و امکان [[Static Analysis|Static Analysis]] را افزایش می‌دهند، اما [[Runtime Validation|Runtime validation]] نیستند.
 - `list`، `tuple`، `set` و `dict` رفتارهای متفاوتی دارند.
 - توابع مرز مناسبی برای جداسازی منطق پردازش ایجاد می‌کنند.
-- [[[[Python [[Python Exceptions|Exceptions]]|Exception]] Handling|[[Python [[Python Exceptions|Exceptions]]|Exception]] handling]] باید هدفمند باشد و خطاها نباید بی‌صدا حذف شوند.
+- [[Exception Handling|Exception handling]] باید هدفمند باشد و خطاها نباید بی‌صدا حذف شوند.
 - در [[AI Engineering|AI Engineering]]، ورودی و خروجی نامطمئن باید پیش از اجرای منطق حساس اعتبارسنجی شود.
 
 ## [[Review Questions]]
@@ -352,10 +352,10 @@ requests = [
 1. تفاوت `list` و `tuple` از نظر mutability چیست؟
 2. چه زمانی `set` انتخاب مناسبی است؟
 3. چرا `dict` در پردازش [[JSON|JSON]] کاربرد زیادی دارد؟
-4. آیا [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] جلوی ورود مقدار با نوع اشتباه را در Runtime می‌گیرند؟
+4. آیا [[Type Hints|Type hints]] جلوی ورود مقدار با نوع اشتباه را در Runtime می‌گیرند؟
 5. نقش [[Pyright|Pyright]] چیست؟
 6. چرا `except Exception: pass` در سرویس [[Production Engineering|Production]] خطرناک است؟
-7. چه زمانی بهتر است [[Python [[Python Exceptions|Exceptions]]|exception]] را log کنیم و دوباره raise کنیم؟
+7. چه زمانی بهتر است [[Python Exceptions|exception]] را log کنیم و دوباره raise کنیم؟
 
 ## [[Related Notes]]
 
