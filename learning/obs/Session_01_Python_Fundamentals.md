@@ -1,32 +1,32 @@
 ---
-title: "Session 01 — Python Fundamentals"
+title: "Session 01 — [[Python|Python]] Fundamentals"
 session: 1
 type: learning-session
 tags:
   - ai-learning
   - session
-  - python
+  - [[Python|python]]
 ---
 
-# Session 01 — Python Fundamentals
+# [[Session 01 — Python Fundamentals]]
 
-> هدف این جلسه آشنایی عملی با مبانی Python موردنیاز برای Backend و AI Engineering و مقایسه آن‌ها با Kotlin/Java بود.
+> هدف این جلسه آشنایی عملی با مبانی [[Python|Python]] موردنیاز برای [[Backend Engineering|Backend]] و [[AI Engineering|AI Engineering]] و مقایسه آن‌ها با [[Kotlin|Kotlin]]/[[Java|Java]] بود.
 
-## 1. Learning Objectives
+## [[Learning Objectives]]
 
-- شناخت متغیرها و انواع داده در Python
+- شناخت متغیرها و انواع داده در [[Python|Python]]
 - کار با `list`، `tuple`، `set` و `dict`
 - استفاده از شرط‌ها و حلقه‌ها
-- تعریف تابع و استفاده از type hints
-- مدیریت خطاها با exception handling
-- شناخت تفاوت Dynamic Typing با Static Typing
-- درک اهمیت مدیریت صحیح خطا در سرویس Production
+- تعریف تابع و استفاده از [[[[Type Hints|Type Hint]]s|[[Type Hints|type hint]]s]]
+- مدیریت خطاها با [[[[Python [[Python Exceptions|Exceptions]]|Exception]] Handling|[[Python [[Python Exceptions|Exceptions]]|exception]] handling]]
+- شناخت تفاوت [[Dynamic Typing|Dynamic Typing]] با [[Static Typing|Static Typing]]
+- درک اهمیت مدیریت صحیح خطا در سرویس [[Production Engineering|Production]]
 
-## 2. Concepts
+## [[Python Fundamentals]]
 
-### 2.1 Variables and Data Types
+### [[Variables and Data Types]]
 
-در Python نیازی به اعلام نوع متغیر هنگام تعریف نیست:
+در [[Python|Python]] نیازی به اعلام نوع متغیر هنگام تعریف نیست:
 
 ```python
 name = "Javid"
@@ -47,9 +47,9 @@ print(isinstance(age, int))
 - `bool`: مقدار منطقی
 - `None`: نبود مقدار
 
-### 2.2 Collections
+### [[Python Collections]]
 
-چهار Collection اصلی:
+چهار [[Python Collections|Collection]] اصلی:
 
 ```python
 users = ["Javid", "Ali", "Reza"]  # list: ordered, mutable
@@ -62,16 +62,16 @@ user = {                          # dict: key/value
 }
 ```
 
-| Type | رفتار | مقایسه تقریبی با Kotlin |
+| Type | رفتار | مقایسه تقریبی با [[Kotlin|Kotlin]] |
 |---|---|---|
 | `list` | مرتب و قابل تغییر | `MutableList` |
 | `tuple` | مرتب و غیرقابل تغییر | ساختار immutable؛ معادل دقیق مستقیم ندارد |
 | `set` | اعضای یکتا | `Set` / `MutableSet` |
 | `dict` | نگاشت key/value | `Map` / `MutableMap` |
 
-نکته: `dict` در Backend اهمیت زیادی دارد، چون داده‌های JSON پس از parsing معمولاً به ساختارهای مشابه dictionary تبدیل می‌شوند.
+نکته: `dict` در [[Backend Engineering|Backend]] اهمیت زیادی دارد، چون داده‌های [[JSON|JSON]] پس از parsing معمولاً به ساختارهای مشابه dictionary تبدیل می‌شوند.
 
-### 2.3 Conditions
+### [[Conditions]]
 
 ```python
 if age >= 18:
@@ -84,13 +84,13 @@ else:
 
 عملگرهای منطقی:
 
-| Python | Kotlin |
+| [[Python|Python]] | [[Kotlin|Kotlin]] |
 |---|---|
 | `and` | `&&` |
 | `or` | `||` |
 | `not` | `!` |
 
-### 2.4 Loops
+### [[Loops]]
 
 ```python
 for user in users:
@@ -110,7 +110,7 @@ while count < 3:
 - `break` حلقه را متوقف می‌کند.
 - `continue` اجرای iteration فعلی را متوقف و به iteration بعدی منتقل می‌کند.
 
-### 2.5 Functions
+### [[Python Functions]]
 
 ```python
 def greet(name: str) -> str:
@@ -120,11 +120,11 @@ message = greet("Javid")
 ```
 
 - `def` تابع را تعریف می‌کند.
-- `name: str` یک type hint برای ورودی است.
+- `name: str` یک [[Type Hints|type hint]] برای ورودی است.
 - `-> str` نوع مورد انتظار خروجی را نشان می‌دهد.
 - `f"..."` برای ساختن formatted string استفاده می‌شود.
 
-Python می‌تواند چند مقدار را برگرداند؛ این مقادیر عملاً در قالب یک tuple برگردانده می‌شوند:
+[[Python|Python]] می‌تواند چند مقدار را برگرداند؛ این مقادیر عملاً در قالب یک tuple برگردانده می‌شوند:
 
 ```python
 def get_user():
@@ -133,7 +133,7 @@ def get_user():
 user_id, username = get_user()
 ```
 
-### 2.6 Exceptions
+### [[Python Exceptions]]
 
 ```python
 try:
@@ -148,7 +148,7 @@ finally:
 - `except` خطای مشخص را مدیریت می‌کند.
 - `finally` در پایان اجرای این ساختار اجرا می‌شود؛ چه خطا رخ داده باشد و چه نه.
 
-می‌توان چند نوع exception را جداگانه مدیریت کرد:
+می‌توان چند نوع [[Python [[Python Exceptions|Exceptions]]|exception]] را جداگانه مدیریت کرد:
 
 ```python
 try:
@@ -159,42 +159,42 @@ except TypeError:
     print("Invalid type")
 ```
 
-## 3. Why It Matters for AI Engineering
+## [[Why It Matters for AI Engineering]]
 
 - داده‌های ورودی و خروجی APIها معمولاً با string، number، boolean، list و dictionary سروکار دارند.
-- خروجی‌های JSON مدل‌های زبانی باید parse و validate شوند.
-- پردازش مجموعه‌ای از اسناد، chunkها، درخواست‌ها و نتایج Retrieval به Collectionها وابسته است.
+- خروجی‌های [[JSON|JSON]] مدل‌های زبانی باید parse و validate شوند.
+- پردازش مجموعه‌ای از اسناد، chunkها، درخواست‌ها و نتایج [[Retrieval|Retrieval]] به [[Python Collections|Collection]]ها وابسته است.
 - توابع، منطق پردازش درخواست را از لایه API جدا می‌کنند.
-- مدیریت درست exception برای کنترل خطاهای Provider، timeout، ورودی نامعتبر و شکست سرویس ضروری است.
+- مدیریت درست [[Python [[Python Exceptions|Exceptions]]|exception]] برای کنترل خطاهای Provider، [[Timeout|timeout]]، ورودی نامعتبر و شکست سرویس ضروری است.
 
-## 4. Connection to My Existing Knowledge
+## [[Connection to Kotlin and Java]]
 
-### Dynamic Typing در برابر Static Typing
+### [[Dynamic Typing vs Static Typing]]
 
-Python در زمان اجرا نوع مقدار را نگه می‌دارد، اما اجازه می‌دهد یک نام متغیر در طول اجرا به مقادیر با نوع‌های متفاوت اشاره کند:
+[[Python|Python]] در زمان اجرا نوع مقدار را نگه می‌دارد، اما اجازه می‌دهد یک نام متغیر در طول اجرا به مقادیر با نوع‌های متفاوت اشاره کند:
 
 ```python
 age = 30
 age = "Javid"
 ```
 
-در Kotlin، نوع متغیر پس از تعریف قابل تغییر نیست:
+در [[Kotlin|Kotlin]]، نوع متغیر پس از تعریف قابل تغییر نیست:
 
 ```kotlin
 var age: Int = 30
 age = "Javid" // Compile error
 ```
 
-### Type Hints و Pyright
+### [[Type Hints and Pyright]]
 
-Type hint نوع مورد انتظار را مستند می‌کند و ابزارهایی مثل Pyright می‌توانند آن را به‌صورت Static Analysis بررسی کنند:
+[[Type Hints|Type hint]] نوع مورد انتظار را مستند می‌کند و ابزارهایی مثل [[Pyright|Pyright]] می‌توانند آن را به‌صورت [[Static Analysis|Static Analysis]] بررسی کنند:
 
 ```python
 def calculate_total(price: float, quantity: int) -> float:
     return price * quantity
 ```
 
-نکته مهم: Type hints به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند. برای اعتبارسنجی Runtime به ابزارهایی مانند Pydantic نیاز داریم.
+نکته مهم: [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند. برای اعتبارسنجی Runtime به ابزارهایی مانند [[Pydantic|Pydantic]] نیاز داریم.
 
 Mental model:
 
@@ -208,9 +208,9 @@ Pyright static analysis
 Better type safety during development
 ```
 
-## 5. Practical Examples
+## [[Practical Examples]]
 
-### مثال پردازش درخواست
+### [[Request Processing Example]]
 
 ```python
 request = {
@@ -232,11 +232,11 @@ def process_request(request: dict) -> str:
 print(process_request(request))
 ```
 
-این مثال صرفاً برای نمایش ترکیب `dict`، شرط و تابع است. در پروژه واقعی، ساختار ورودی بهتر است با مدل typed یا Pydantic اعتبارسنجی شود.
+این مثال صرفاً برای نمایش ترکیب `dict`، شرط و تابع است. در پروژه واقعی، ساختار ورودی بهتر است با مدل typed یا [[Pydantic|Pydantic]] اعتبارسنجی شود.
 
-## 6. Production Considerations
+## [[Production Considerations]]
 
-### Exception را بی‌دلیل نبلع
+### [[Exception Handling in Production]]
 
 الگوی نامناسب:
 
@@ -247,7 +247,7 @@ except Exception:
     pass
 ```
 
-این کار می‌تواند timeout، خطای شبکه، API key نامعتبر، rate limit، خطای سرور و حتی bug برنامه را مخفی کند.
+این کار می‌تواند [[Timeout|timeout]]، خطای شبکه، API key نامعتبر، [[Rate Limiting|rate limit]]، خطای سرور و حتی bug برنامه را مخفی کند.
 
 الگوی بهتر برای ثبت خطا و حفظ مسیر انتشار آن:
 
@@ -269,22 +269,22 @@ except TimeoutError as exc:
 ```
 
 اصول:
-- فقط زمانی exception را catch کن که تصمیم مشخصی برای مدیریت آن داری.
-- تا حد ممکن exception مشخص را بگیر.
+- فقط زمانی [[Python [[Python Exceptions|Exceptions]]|exception]] را catch کن که تصمیم مشخصی برای مدیریت آن داری.
+- تا حد ممکن [[Python [[Python Exceptions|Exceptions]]|exception]] مشخص را بگیر.
 - خطا را بی‌صدا حذف نکن.
-- در صورت تبدیل exception، علت اصلی را با `raise ... from exc` حفظ کن.
+- در صورت تبدیل [[Python [[Python Exceptions|Exceptions]]|exception]]، علت اصلی را با `raise ... from exc` حفظ کن.
 - اطلاعات حساس مانند API key و داده خصوصی کاربر را در log ثبت نکن.
 
-## 7. Common Mistakes
+## [[Common Python Mistakes]]
 
-- تصور اینکه Type hints به‌تنهایی Runtime validation انجام می‌دهند.
+- تصور اینکه [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] به‌تنهایی [[Runtime Validation|Runtime validation]] انجام می‌دهند.
 - استفاده از `except Exception: pass` و پنهان کردن خطاها.
 - اشتباه گرفتن `tuple` و `list` از نظر mutability.
 - فرض اینکه اعضای `set` ترتیب قابل اتکایی دارند.
 - فرض وجود یک key در `dict` بدون اعتبارسنجی ورودی.
 - استفاده از mutable data مشترک بدون درک اثر تغییر آن.
 
-## 8. Exercise
+## [[Session 01 Exercise]]
 
 فایل `session_01.py` بساز و داده زیر را در آن قرار بده:
 
@@ -325,11 +325,11 @@ requests = [
 3. با loop همه درخواست‌ها را پردازش کن.
 4. Bonus: تابع `get_active_requests(requests)` را بنویس که فقط درخواست‌های فعال را برگرداند.
 
-### وضعیت تمرین در این جلسه
+### [[Exercise Status]]
 
 تمرین تعریف شده است، اما در محتوای این جلسه پیاده‌سازی و نتیجه تستی از طرف یادگیرنده ثبت نشده است؛ بنابراین این فایل ادعای انجام یا تأیید تمرین را ندارد.
 
-## 9. My Answers and Review
+## [[Answers and Review]]
 
 در این جلسه پاسخ یا پیاده‌سازی قابل ارزیابی برای تمرین ثبت نشده است. موارد زیر برای Review باقی مانده‌اند:
 
@@ -338,26 +338,26 @@ requests = [
 - تست حالت inactive و token limit
 - بررسی خروجی برای هر سه درخواست
 
-## 10. Key Takeaways
+## [[Key Takeaways]]
 
-- Python از Dynamic Typing استفاده می‌کند.
-- Type hints خوانایی و امکان Static Analysis را افزایش می‌دهند، اما Runtime validation نیستند.
+- [[Python|Python]] از [[Dynamic Typing|Dynamic Typing]] استفاده می‌کند.
+- [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] خوانایی و امکان [[Static Analysis|Static Analysis]] را افزایش می‌دهند، اما [[Runtime Validation|Runtime validation]] نیستند.
 - `list`، `tuple`، `set` و `dict` رفتارهای متفاوتی دارند.
 - توابع مرز مناسبی برای جداسازی منطق پردازش ایجاد می‌کنند.
-- Exception handling باید هدفمند باشد و خطاها نباید بی‌صدا حذف شوند.
-- در AI Engineering، ورودی و خروجی نامطمئن باید پیش از اجرای منطق حساس اعتبارسنجی شود.
+- [[[[Python [[Python Exceptions|Exceptions]]|Exception]] Handling|[[Python [[Python Exceptions|Exceptions]]|Exception]] handling]] باید هدفمند باشد و خطاها نباید بی‌صدا حذف شوند.
+- در [[AI Engineering|AI Engineering]]، ورودی و خروجی نامطمئن باید پیش از اجرای منطق حساس اعتبارسنجی شود.
 
-## 11. Review Questions
+## [[Review Questions]]
 
 1. تفاوت `list` و `tuple` از نظر mutability چیست؟
 2. چه زمانی `set` انتخاب مناسبی است؟
-3. چرا `dict` در پردازش JSON کاربرد زیادی دارد؟
-4. آیا Type hints جلوی ورود مقدار با نوع اشتباه را در Runtime می‌گیرند؟
-5. نقش Pyright چیست؟
-6. چرا `except Exception: pass` در سرویس Production خطرناک است؟
-7. چه زمانی بهتر است exception را log کنیم و دوباره raise کنیم؟
+3. چرا `dict` در پردازش [[JSON|JSON]] کاربرد زیادی دارد؟
+4. آیا [[[[Type Hints|Type Hint]]s|[[Type Hints|Type hint]]s]] جلوی ورود مقدار با نوع اشتباه را در Runtime می‌گیرند؟
+5. نقش [[Pyright|Pyright]] چیست؟
+6. چرا `except Exception: pass` در سرویس [[Production Engineering|Production]] خطرناک است؟
+7. چه زمانی بهتر است [[Python [[Python Exceptions|Exceptions]]|exception]] را log کنیم و دوباره raise کنیم؟
 
-## 12. Related Notes
+## [[Related Notes]]
 
 - [[Session_02_Pythonic_Programming]]
 - [[Session_04_Type_Hints_and_Pyright]]
