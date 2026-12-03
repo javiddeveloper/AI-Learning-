@@ -1,7 +1,15 @@
 ---
 title: "Session 18 — Testing in FastAPI with pytest"
 session: 18
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 18"
+  - "Testing in FastAPI with pytest"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_17_llm_api_model_interaction]]"
+next: "[[Session_19_code_quality_ruff_pyright_precommit]]"
 tags:
   - ai-learning
   - session
@@ -20,8 +28,8 @@ tags:
 - آشنایی با ابزار [[pytest]] و قراردادهای نام‌گذاری و ساختار پوشه `tests/`
 - نوشتن تست برای endpointهای [[FastAPI]] با `TestClient` بدون نیاز به اجرای واقعی سرور (`uvicorn`)
 - تست Validation و کدهای وضعیت HTTP (`200`/`201`، `422`، `401`، `403`، `409`)
-- تفکیک [[Unit Test]] و [[Integration Test]]
-- استفاده از [[Mocking]]، `pytest.fixture` و تست کدهای `async` با `pytest-asyncio`
+- تفکیک [[pytest|Unit Test]] و [[pytest|Integration Test]]
+- استفاده از Mocking، `pytest.fixture` و تست کدهای `async` با `pytest-asyncio`
 - درک اهمیت تست کردن مسیرهای خطا (غیر از Happy Path) در سرویس‌های Backend و [[AI Engineering]]
 
 ## Concepts
@@ -43,9 +51,9 @@ Request → FastAPI → Validation → Business Logic → Database / External AP
 
 در AI Backend نیز نمی‌توان فقط به جواب دادن [[LLM]] اکتفا کرد؛ باید بخش‌های deterministic (ساختار پاسخ، دسته‌بندی مجاز، status code) و سناریوهای خطا (`LLM timeout`، `LLM invalid JSON`، `Rate limit`، `Validation failure`، `Database failure`) را تست کرد.
 
-### 2. ابزار [[pytest]] و ساختار تست‌ها
+### 2. ابزار pytest و ساختار تست‌ها
 
-قرارداد استاندارد [[pytest]]:
+قرارداد استاندارد pytest:
 - نام فایل‌ها: `test_*.py` در پوشه جداگانه `tests/` (`test_health.py`، `test_restaurants.py`، `test_auth.py`).
 - نام توابع تست: `def test_...():`
 
@@ -67,7 +75,7 @@ uv add --dev pytest pytest-asyncio
 pytest
 ```
 
-### 3. تست [[FastAPI]] با `TestClient`
+### 3. تست FastAPI با `TestClient`
 
 `TestClient` مستقیماً با اپلیکیشن [[FastAPI]] کار می‌کند و نیازی به بالا آوردن سرور واقعی با `uvicorn app.main:app` ندارد:
 
@@ -86,14 +94,14 @@ def test_health():
     assert response.json() == {"status": "ok"}
 ```
 
-### 4. [[Unit Test]] در برابر [[Integration Test]]
+### 4. Unit Test در برابر Integration Test
 
 - **Unit Test:** تست یک واحد مستقل (مثلاً `calculate_total(100, 10) == 110`) بدون درگیر کردن Database، HTTP، [[FastAPI]]، [[Redis]] یا External API.
 - **Integration Test:** تست همکاری چند کامپوننت با هم (`HTTP → FastAPI → Service → Database`) برای اطمینان از صحت کل جریان.
 
-### 5. [[Mocking]]
+### 5. Mocking
 
-وقتی سرویس به یک API خارجی وصل است (مثلاً `https://weather-api.com`)، نباید در تست واقعاً درخواست اینترنتی بفرستیم؛ چون تست کند، ناپایدار و وابسته به سرویس خارجی می‌شود. با [[Mocking]]، dependency واقعی را در تست با یک پیاده‌سازی کنترل‌شده جایگزین می‌کنیم.
+وقتی سرویس به یک API خارجی وصل است (مثلاً `https://weather-api.com`)، نباید در تست واقعاً درخواست اینترنتی بفرستیم؛ چون تست کند، ناپایدار و وابسته به سرویس خارجی می‌شود. با Mocking، dependency واقعی را در تست با یک پیاده‌سازی کنترل‌شده جایگزین می‌کنیم.
 
 ### 6. `pytest.fixture`
 
@@ -138,9 +146,9 @@ async def test_get_user():
 
 ## Connection to Existing Knowledge
 
-- `pytest` ≈ `JUnit` در [[Kotlin]] / [[Android]].
+- `pytest` ≈ `JUnit` در [[Kotlin]] / [[Kotlin|Android]].
 - `pytest + pytest-asyncio` ≈ `JUnit + Coroutines`.
-- [[Mocking]] در [[Python]] دقیقاً همان ذهنیت جایگزینی `Real Repository` با `Fake/Mock Repository` (مثل `class FakeUserRepository : UserRepository`) در تست‌های [[Android]] است.
+- Mocking در [[Python]] دقیقاً همان ذهنیت جایگزینی `Real Repository` با `Fake/Mock Repository` (مثل `class FakeUserRepository : UserRepository`) در تست‌های [[Kotlin|Android]] است.
 
 ## Practical Examples
 
@@ -240,19 +248,21 @@ assert result["category"] in ["technical", "business", "other"]
 
 ## Key Takeaways
 
-- [[pytest]] ابزار اصلی تست در [[Python]] است و با `TestClient` می‌توان endpointهای [[FastAPI]] را بدون اجرای سرور واقعی تست کرد.
-- از `pytest.fixture` برای اشتراک‌گذاری setup تست‌ها، از `pytest-asyncio` برای تست‌های `async` و از [[Mocking]] برای ایزوله‌کردن سرویس‌های خارجی استفاده کن.
+- pytest ابزار اصلی تست در [[Python]] است و با `TestClient` می‌توان endpointهای FastAPI را بدون اجرای سرور واقعی تست کرد.
+- از `pytest.fixture` برای اشتراک‌گذاری setup تست‌ها، از `pytest-asyncio` برای تست‌های `async` و از Mocking برای ایزوله‌کردن سرویس‌های خارجی استفاده کن.
 - تست Production باید هم مسیر موفق و هم خطاهای Validation، Auth، Conflict، Timeout و Database Failure را پوشش دهد.
 
 ## Review Questions
 
-1. تفاوت [[Unit Test]] و [[Integration Test]] چیست؟
-2. چرا در تست سرویس‌هایی که به API خارجی یا [[LLM]] وصل هستند از [[Mocking]] استفاده می‌کنیم؟
-3. `TestClient` در [[FastAPI]] چگونه بدون اجرای `uvicorn` درخواست HTTP را تست می‌کند؟
-4. برای تست یک تابع `async def` در [[pytest]] به چه ابزار و دکوراتوری نیاز داریم؟
+1. تفاوت Unit Test و Integration Test چیست؟
+2. چرا در تست سرویس‌هایی که به API خارجی یا LLM وصل هستند از Mocking استفاده می‌کنیم؟
+3. `TestClient` در FastAPI چگونه بدون اجرای `uvicorn` درخواست HTTP را تست می‌کند؟
+4. برای تست یک تابع `async def` در pytest به چه ابزار و دکوراتوری نیاز داریم؟
 5. چرا تست کردن Happy Path به‌تنهایی برای یک سرویس Production کافی نیست؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_17_llm_api_model_interaction]]
 - [[Session_19_code_quality_ruff_pyright_precommit]]

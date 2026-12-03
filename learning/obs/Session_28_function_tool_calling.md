@@ -1,7 +1,15 @@
 ---
 title: "Session 28 — Function & Tool Calling"
 session: 28
+phase: "Phase 3 — Structured Outputs & Tool Calling"
 type: learning-session
+status: completed
+aliases:
+  - "Session 28"
+  - "Function & Tool Calling"
+moc: "[[MOC_Phase_3_Structured_Outputs_Tools]]"
+prev: "[[Session_27_structured_outputs_schema_validation]]"
+next: "[[Session_29_tool_calling_reliability]]"
 tags:
   - ai-learning
   - session
@@ -18,15 +26,15 @@ tags:
 ## Learning Objectives
 
 - ورود به Phase 3 (Structured AI & Tool Calling) و درک نحوه تعامل [[LLM]] با قابلیت‌های واقعی برنامه
-- تعریف [[Tool Schema]] با [[Pydantic]] برای مشخص کردن قرارداد ورودی ابزارها
+- تعریف [[Tool Calling|Tool Schema]] با [[Pydantic]] برای مشخص کردن قرارداد ورودی ابزارها
 - شناخت چرخه ۵ مرحله‌ای [[Tool Calling]] و مرز مسئولیت بین مدل و Application
-- پیاده‌سازی [[Dispatcher]] امن با Allowlist ابزارها (`TOOLS: dict[str, Callable[..., Any]]`)
+- پیاده‌سازی [[Tool Calling|Dispatcher]] امن با Allowlist ابزارها (`TOOLS: dict[str, Callable[..., Any]]`)
 - درک تفاوت ذخیره مرجع تابع (`get_order_status`) با اجرای فوری تابع (`get_order_status()`) در [[Python]]
 - شناخت ریسک‌های Production در Tool Calling (ورودی نامعتبر، ابزار ناشناخته، Authorization، Idempotency و Timeout)
 
 ## Concepts
 
-### 1. [[Tool Calling]] چیست و مرز مسئولیت کجاست؟
+### 1. Tool Calling چیست و مرز مسئولیت کجاست؟
 
 مدل زبانی به دیتابیس یا سرویس‌های داخلی برنامه (مثل موجودی حساب یا وضعیت سفارش) دسترسی مستقیم ندارد. برای پاسخ دقیق، مدل می‌تواند درخواست اجرای یک ابزار (Tool) را مطرح کند:
 
@@ -42,15 +50,15 @@ LLM Response (توضیح نتیجه به زبان طبیعی)
 
 **اصل کلیدی:** مدل فقط ابزار را انتخاب یا درخواست می‌کند؛ **کد برنامه مسئول اعتبارسنجی، بررسی مجوز و اجرای واقعی آن است.** مدل هرگز نباید صرفاً با ادعای خودش به اطلاعات حساس دسترسی پیدا کند.
 
-### 2. چرخه ۵ مرحله‌ای [[Tool Calling]]
+### 2. چرخه ۵ مرحله‌ای Tool Calling
 
-1. **تعریف ابزارها:** نام، توضیح و [[Tool Schema]] ورودی به مدل معرفی می‌شود.
+1. **تعریف ابزارها:** نام، توضیح و Tool Schema ورودی به مدل معرفی می‌شود.
 2. **انتخاب ابزار توسط مدل:** مدل درخواست فراخوانی یک ابزار با آرگومان‌های مشخص برمی‌گرداند.
-3. **اعتبارسنجی و مجوزدهی:** برنامه ساختار ورودی (با [[Pydantic]])، هویت کاربر و مجاز بودن عملیات ([[Authorization]]) را بررسی می‌کند.
+3. **اعتبارسنجی و مجوزدهی:** برنامه ساختار ورودی (با [[Pydantic]])، هویت کاربر و مجاز بودن عملیات ([[Authentication & Authorization|Authorization]]) را بررسی می‌کند.
 4. **اجرای ابزار:** کد Python تابع مربوطه را اجرا کرده و خطاهای آن را به‌صورت کنترل‌شده مدیریت می‌کند.
 5. **ارسال نتیجه به مدل:** نتیجه معتبر ابزار به مدل برمی‌گردد تا پاسخ نهایی تولید شود (یا در صورت نیاز ابزار دیگری فراخوانی شود).
 
-### 3. [[Dispatcher]] و `dict[str, Callable[..., Any]]`
+### 3. Dispatcher و `dict[str, Callable[..., Any]]`
 
 برای جلوگیری از اجرای توابع دلخواه توسط مدل، یک **Allowlist** از ابزارهای مجاز در یک دیکشنری تعریف می‌کنیم:
 - `dict[str, ...]` یعنی کلیدها رشته (نام ابزار) هستند.
@@ -64,10 +72,10 @@ LLM Response (توضیح نتیجه به زبان طبیعی)
 
 | ریسک | راهکار |
 | --- | --- |
-| آرگومان نامعتبر | اعتبارسنجی با [[Pydantic]] برای هر ابزار |
+| آرگومان نامعتبر | اعتبارسنجی با Pydantic برای هر ابزار |
 | ابزار ناشناخته | Allowlist ابزارهای مجاز |
-| دسترسی غیرمجاز | بررسی [[Authorization]] در سمت سرور |
-| اجرای تکراری عملیات تغییردهنده | [[Idempotency Key]] (مثلاً برای `cancel_order`) |
+| دسترسی غیرمجاز | بررسی [[Authentication & Authorization\|Authorization]] در سمت سرور |
+| اجرای تکراری عملیات تغییردهنده | [[Idempotency\|Idempotency Key]] (مثلاً برای `cancel_order`) |
 | خطای ابزار | خروجی خطای کنترل‌شده (جلوگیری از شکست کل درخواست) |
 | طولانی شدن اجرا | Timeout و محدودیت منابع |
 | درخواست مخرب مدل | محدودسازی ورودی و دسترسی ابزار |
@@ -76,7 +84,7 @@ LLM Response (توضیح نتیجه به زبان طبیعی)
 
 ## Why It Matters
 
-[[Tool Calling]] پل ارتباطی بین یک چت‌بات متنی و یک AI Assistant واقعی است که می‌تواند داده زنده بخواند یا اقدام واقعی انجام دهد. بدون مرزبندی دقیق (Allowlist، Validation، Authorization و کنترل خطا)، یک مدل خطاکار یا یک [[Prompt Injection]] می‌تواند به داده‌های غیرمجاز دسترسی پیدا کند یا عملیات مخرب انجام دهد.
+Tool Calling پل ارتباطی بین یک چت‌بات متنی و یک AI Assistant واقعی است که می‌تواند داده زنده بخواند یا اقدام واقعی انجام دهد. بدون مرزبندی دقیق (Allowlist، Validation، Authorization و کنترل خطا)، یک مدل خطاکار یا یک [[Prompt Injection]] می‌تواند به داده‌های غیرمجاز دسترسی پیدا کند یا عملیات مخرب انجام دهد.
 
 ## Connection to Existing Knowledge
 
@@ -87,11 +95,11 @@ LLM Response (توضیح نتیجه به زبان طبیعی)
   )
   ```
   `::getOrderStatus` در Kotlin دقیقاً همان نقش `get_order_status` بدون پرانتز در Python را دارد.
-- اعتبارسنجی آرگومان‌های ابزار ادامه‌ی مستقیم مهارت [[Session_27_structured_outputs_schema_validation]] با [[Pydantic]] است.
+- اعتبارسنجی آرگومان‌های ابزار ادامه‌ی مستقیم مهارت [[Session_27_structured_outputs_schema_validation]] با Pydantic است.
 
 ## Practical Examples
 
-### تعریف [[Tool Schema]]، ابزار و [[Dispatcher]] ساده
+### تعریف Tool Schema، ابزار و Dispatcher ساده
 
 ```python
 from typing import Any, Callable
@@ -146,22 +154,22 @@ TOOLS = {
 ## Production Considerations
 
 - هر ابزار باید Schema اعتبارسنجی اختصاصی خود را داشته باشد؛ تکیه به `Callable[..., Any]` هیچ تضمینی روی صحت آرگومان‌ها در Runtime نمی‌دهد.
-- بررسی مجوز ([[Authorization]]) باید پیش از اجرای ابزار انجام شود، نه بعد از خواندن یا تغییر داده.
+- بررسی مجوز ([[Authentication & Authorization|Authorization]]) باید پیش از اجرای ابزار انجام شود، نه بعد از خواندن یا تغییر داده.
 - خطاهای اجرای ابزار باید به‌صورت کنترل‌شده مدیریت شوند تا کل جریان مکالمه کرش نکند و اطلاعات حساس نشت نکند.
 
 ## Common Mistakes
 
 - گذاشتن پرانتز `()` جلوی نام تابع هنگام ثبت آن در دیکشنری `TOOLS`.
-- تصور اینکه مدل زبانی مستقیماً تابع Python را اجرا می‌کند یا اعتبارسنجی JSON به‌تنهایی برای امنیت کافی است.
-- عدم بررسی [[Authorization]] قبل از اجرای ابزارهای حساس یا تغییردهنده (مثل `cancel_order`).
-- یکسان دیدن ابزارهای Read-only با ابزارهای Mutating و نداشتن [[Idempotency Key]].
+- تصور اینکه مدل زبانی مستقیماً تابع Python را اجرا می‌کند یا اعتبارسنجی [[JSON]] به‌تنهایی برای امنیت کافی است.
+- عدم بررسی Authorization قبل از اجرای ابزارهای حساس یا تغییردهنده (مثل `cancel_order`).
+- یکسان دیدن ابزارهای Read-only با ابزارهای Mutating و نداشتن [[Idempotency|Idempotency Key]].
 
 ## Exercises
 
 پروژه تمرینی پیشنهادی در مسیر `docs/learning/exercises/session-28-tool-calling/`:
 - تعریف دو ابزار `get_order_status` و `cancel_order`
-- تعریف Schema جداگانه با [[Pydantic]] برای هر ابزار
-- پیاده‌سازی [[Dispatcher]] با Allowlist
+- تعریف Schema جداگانه با Pydantic برای هر ابزار
+- پیاده‌سازی Dispatcher با Allowlist
 - مدیریت ابزار ناشناخته، ورودی نامعتبر و جلوگیری از لغو سفارش تکراری
 - نوشتن تست‌های [[pytest]]
 
@@ -178,9 +186,9 @@ TOOLS = {
 
 ## Key Takeaways
 
-- در [[Tool Calling]] مدل فقط درخواست اجرای ابزار را پیشنهاد می‌دهد؛ برنامه با ترتیب `Allowlist → Pydantic Validation → Authorization → Controlled Execution` مسئول اجرای امن آن است.
-- در [[Dispatcher]] باید **مرجع تابع** (بدون پرانتز) را در دیکشنری ذخیره کرد تا در زمان فراخوانی با آرگومان‌های اعتبارسنجی‌شده اجرا شود.
-- `Callable[..., Any]` فقط Type Hint است و اعتبارسنجی Runtime هر ابزار باید با Schema جداگانه [[Pydantic]] انجام شود.
+- در Tool Calling مدل فقط درخواست اجرای ابزار را پیشنهاد می‌دهد؛ برنامه با ترتیب `Allowlist → Pydantic Validation → Authorization → Controlled Execution` مسئول اجرای امن آن است.
+- در Dispatcher باید **مرجع تابع** (بدون پرانتز) را در دیکشنری ذخیره کرد تا در زمان فراخوانی با آرگومان‌های اعتبارسنجی‌شده اجرا شود.
+- `Callable[..., Any]` فقط Type Hint است و اعتبارسنجی Runtime هر ابزار باید با Schema جداگانه Pydantic انجام شود.
 
 ## Review Questions
 
@@ -190,6 +198,8 @@ TOOLS = {
 4. چرا ابزارهایی مثل `cancel_order` نیازمند محافظت‌های بیشتری نسبت به `get_order_status` هستند؟
 
 ## Related Notes
+
+- [[MOC_Phase_3_Structured_Outputs_Tools]]
 
 - [[Session_27_structured_outputs_schema_validation]]
 - [[Session_29_tool_calling_reliability]]

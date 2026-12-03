@@ -1,7 +1,15 @@
 ---
 title: "Session 22 — LLM Mental Model"
 session: 22
+phase: "Phase 2 — LLM Engineering"
 type: learning-session
+status: completed
+aliases:
+  - "Session 22"
+  - "LLM Mental Model"
+moc: "[[MOC_Phase_2_LLM_Engineering]]"
+prev: "[[Session_21_ai_ready_backend]]"
+next: "[[Session_23_direct_llm_apis]]"
 tags:
   - ai-learning
   - session
@@ -17,18 +25,18 @@ tags:
 
 ## Learning Objectives
 
-- شروع Phase 2 (LLM Engineering) با ساخت یک [[Mental Model]] دقیق از نحوه کارکرد [[LLM]] پیش از فراخوانی API
-- درک مفهوم [[Token]] و [[Tokenization]] و تأثیر آن بر [[Context Window]]، Cost و Latency
-- شناخت [[Context Window]] و چرایی نیاز به Conversation Management ([[Truncation]]، [[Summarization]]، [[RAG]] / Memory)
+- شروع Phase 2 (LLM Engineering) با ساخت یک Mental Model دقیق از نحوه کارکرد [[LLM]] پیش از فراخوانی API
+- درک مفهوم [[Tokens|Token]] و [[Tokens|Tokenization]] و تأثیر آن بر [[Context Window]]، Cost و Latency
+- شناخت [[Context Window]] و چرایی نیاز به Conversation Management ([[Context Window|Truncation]]، Summarization، [[RAG]] / Memory)
 - شناخت نقش‌های پیام (`System`، `Developer`، `User`، `Assistant`)
-- درک [[Temperature]] و تأثیر آن روی میزان تصادفی‌بودن خروجی
+- درک [[LLM|Temperature]] و تأثیر آن روی میزان تصادفی‌بودن خروجی
 - شناخت [[Hallucination]]، علت وقوع آن و محدودیت‌های [[LLM]] به‌عنوان یک external dependency غیرقطعی
 
 ## Concepts
 
-### 1. [[LLM]] دقیقاً چیست؟
+### 1. LLM دقیقاً چیست؟
 
-`LLM` (Large Language Model) در سطح بنیادی نمی‌گوید «جواب درست سؤال چیست؟»، بلکه احتمال [[Token]] بعدی را پیش‌بینی می‌کند (**Next-token prediction**):
+`LLM` (Large Language Model) در سطح بنیادی نمی‌گوید «جواب درست سؤال چیست؟»، بلکه احتمال [[Tokens|Token]] بعدی را پیش‌بینی می‌کند (**Next-token prediction**):
 
 ```text
 Text
@@ -55,25 +63,25 @@ Berlin     0.01
 ...
 ```
 
-### 2. [[Token]] و [[Tokenization]]
+### 2. Token و Tokenization
 
-[[LLM]] مستقیماً با `String` (مثل [[Python]] یا [[Kotlin]]) کار نمی‌کند؛ متن ابتدا توسط Tokenizer به لیست توکن تبدیل می‌شود:
+LLM مستقیماً با `String` (مثل [[Python]] یا [[Kotlin]]) کار نمی‌کند؛ متن ابتدا توسط Tokenizer به لیست توکن تبدیل می‌شود:
 
 ```text
 String → Tokenizer → List<Token> → Model → List<Token> → Tokenizer / Decoder → String
 ```
 
 - `"I love programming"` ممکن است تقریباً به `["I", " love", " programming"]` تبدیل شود.
-- [[Token]] الزاماً یک کلمه نیست؛ مثلاً `"programming"` ممکن است به چند token شکسته شود یا یک token بخشی از چند کلمه باشد.
+- Token الزاماً یک کلمه نیست؛ مثلاً `"programming"` ممکن است به چند token شکسته شود یا یک token بخشی از چند کلمه باشد.
 - **سه دلیل اهمیت Token:**
-  1. **[[Context Window]]:** مدل تعداد محدودی token را می‌تواند در یک درخواست پردازش کند.
+  1. **Context Window:** مدل تعداد محدودی token را می‌تواند در یک درخواست پردازش کند.
   2. **Cost:** در APIهای تجاری هزینه بر اساس تعداد tokenهای input/output محاسبه می‌شود.
   3. **Latency:** هرچه input و output بزرگ‌تر باشند، پردازش بیشتری لازم است.
 - تمام این بخش‌ها token مصرف می‌کنند: `User message + System prompt + Conversation history + RAG context + Tool results`.
 
-### 3. [[Context Window]] و Conversation Management
+### 3. Context Window و Conversation Management
 
-[[Context Window]] حداکثر مقدار context است که مدل می‌تواند در یک درخواست در نظر بگیرد:
+Context Window حداکثر مقدار context است که مدل می‌تواند در یک درخواست در نظر بگیرد:
 
 ```text
 System prompt + User message + Conversation history + Retrieved documents + Tool results + Expected output
@@ -101,7 +109,7 @@ Conversation Management → Truncation → Summarization → RAG / Memory
 
 ### 4. ساختار پیام‌ها (`System` / `Developer` / `User` / `Assistant`)
 
-یک اپلیکیشن [[LLM]] معمولاً فقط یک `String` ساده ندارد و از نقش‌های پیام استفاده می‌کند:
+یک اپلیکیشن LLM معمولاً فقط یک `String` ساده ندارد و از نقش‌های پیام استفاده می‌کند:
 
 ```text
 System → Developer → User → Assistant
@@ -112,15 +120,15 @@ System → Developer → User → Assistant
 - **User:** درخواست کاربر.
 - **Assistant:** پیام‌های قبلی مدل یا خروجی فعلی.
 
-### 5. [[Temperature]]
+### 5. Temperature
 
-[[Temperature]] روی میزان تصادفی‌بودن و تنوع generation اثر می‌گذارد:
+Temperature روی میزان تصادفی‌بودن و تنوع generation اثر می‌گذارد:
 
 - **Temperature پایین:** `Predictable` و `Consistent` — مناسب برای استخراج اطلاعات (مثلاً `Invoice → JSON`).
 - **Temperature بالاتر:** `More variation` و `Less deterministic` — ممکن است برای Creative writing مطلوب باشد.
 - **نکته مهم:** `temperature` تضمین‌کننده deterministic بودن یا correctness نیست.
 
-### 6. [[Hallucination]] و محدودیت‌های مدل
+### 6. Hallucination و محدودیت‌های مدل
 
 - **[[Hallucination]]:** تولید اطلاعات نادرست با ظاهر پاسخ معتبر (مدل می‌تواند fluent باشد ولی incorrect).
   - مثال: `User: Who wrote this book?` → `LLM: This book was written by John Smith.` در حالی که چنین نویسنده‌ای وجود ندارد.
@@ -129,7 +137,7 @@ System → Developer → User → Assistant
   - `LLM ≠ Database`
   - `LLM ≠ Search Engine`
   - `LLM ≠ Source of Truth`
-- **محدودیت‌های [[LLM]]:** Knowledge limitations، Context limitations، Reasoning limitations، Calculation limitations، Hallucination، Latency، Cost، Rate limits و Provider failures.
+- **محدودیت‌های LLM:** Knowledge limitations، Context limitations، Reasoning limitations، Calculation limitations، Hallucination، Latency، Cost، Rate limits و Provider failures.
 
 ### 7. Mental Model کامل Session 22
 
@@ -165,11 +173,11 @@ System → Developer → User → Assistant
 
 ## Why It Matters
 
-در Production نباید [[LLM]] را مثل یک تابع قابل اعتماد دید؛ باید آن را مثل یک **unreliable external dependency** (شبیه External Payment API) در نظر گرفت که نیازمند Timeout، Retry، Output validation، Token limits، Cost control، Fallback، Observability و Evaluation است. ارسال مستقیم خروجی [[LLM]] به Business Decision خطرناک است و باید از مسیر `User → LLM → Validation → Grounding / RAG / Tools → Business Logic` عبور کند.
+در Production نباید LLM را مثل یک تابع قابل اعتماد دید؛ باید آن را مثل یک **unreliable external dependency** (شبیه External Payment API) در نظر گرفت که نیازمند Timeout، Retry، Output validation، Token limits، Cost control، Fallback، Observability و Evaluation است. ارسال مستقیم خروجی LLM به Business Decision خطرناک است و باید از مسیر `User → LLM → Validation → Grounding / RAG / Tools → Business Logic` عبور کند.
 
 ## Connection to Existing Knowledge
 
-- در ذهنیت [[Android]] / [[Kotlin]]، چرخه Tokenization شبیه تبدیل `String → List<Token> → Model → List<Token> → String` است.
+- در ذهنیت [[Kotlin|Android]] / [[Kotlin]]، چرخه Tokenization شبیه تبدیل `String → List<Token> → Model → List<Token> → String` است.
 - در معماری Backend که در [[Session_21_ai_ready_backend]] ساختیم:
   - الگوی سنتی: `FastAPI → Service → External API → Response → Validation → Business Logic`
   - الگوی AI: `FastAPI → Chat Service → LLM Client (Protocol) → Provider Adapter → LLM Provider → LLM Response → Structured / Semantic Validation → Grounding / RAG / Tools → Business Logic`
@@ -210,20 +218,20 @@ User → LLM → Validation → Grounding / RAG / Tools → Business Logic
 
 ## Common Mistakes
 
-- فرض کردن اینکه [[LLM]] پایگاه داده، موتور جست‌وجو یا Source of Truth است.
-- اعتماد مستقیم به خروجی [[LLM]] و وارد کردن آن به Business Logic بدون Validation و Grounding.
-- تصور اینکه پایین آوردن [[Temperature]] به‌تنهایی deterministic بودن یا صحت پاسخ را تضمین می‌کند.
-- ارسال کل تاریخچه مکالمه بدون مدیریت [[Context Window]].
+- فرض کردن اینکه LLM پایگاه داده، موتور جست‌وجو یا Source of Truth است.
+- اعتماد مستقیم به خروجی LLM و وارد کردن آن به Business Logic بدون Validation و Grounding.
+- تصور اینکه پایین آوردن Temperature به‌تنهایی deterministic بودن یا صحت پاسخ را تضمین می‌کند.
+- ارسال کل تاریخچه مکالمه بدون مدیریت Context Window.
 
 ## Exercises
 
 تمرین مفهومی (بدون کدنویسی) — توضیح ۶ مورد زیر با زبان خودت:
-1. [[Token]] چیست؟
-2. [[Context Window]] چیست؟
+1. Token چیست؟
+2. Context Window چیست؟
 3. چرا conversation history نمی‌تواند بی‌نهایت باشد؟
-4. [[Temperature]] چه کاری انجام می‌دهد؟
+4. Temperature چه کاری انجام می‌دهد؟
 5. [[Hallucination]] چیست؟
-6. چرا نباید مستقیماً خروجی [[LLM]] را وارد Business Logic کنیم؟
+6. چرا نباید مستقیماً خروجی LLM را وارد Business Logic کنیم؟
 
 ## My Answers and Review
 
@@ -233,18 +241,20 @@ User → LLM → Validation → Grounding / RAG / Tools → Business Logic
 
 ## Key Takeaways
 
-- [[LLM]] یک پیش‌بینی‌کننده احتمال [[Token]] بعدی است، نه پایگاه داده یا منبع حقیقت.
-- تمام اجزای درخواست (System، History، RAG، Tool results و Output) از ظرفیت [[Context Window]] مصرف می‌کنند و روی Cost و Latency اثر می‌گذارند.
-- خروجی [[LLM]] باید همواره با [[Validation]] و [[Grounding]] ([[RAG]] / Tools) کنترل شود و [[LLM]] را باید مثل یک external dependency غیرقطعی مدیریت کرد.
+- LLM یک پیش‌بینی‌کننده احتمال Token بعدی است، نه پایگاه داده یا منبع حقیقت.
+- تمام اجزای درخواست (System، History، RAG، Tool results و Output) از ظرفیت Context Window مصرف می‌کنند و روی Cost و Latency اثر می‌گذارند.
+- خروجی LLM باید همواره با [[Pydantic|Validation]] و Grounding ([[RAG]] / Tools) کنترل شود و LLM را باید مثل یک external dependency غیرقطعی مدیریت کرد.
 
 ## Review Questions
 
-1. تفاوت کارکرد واقعی [[LLM]] (Next-token prediction) با یک Database یا Search Engine چیست؟
-2. کدام اجزای یک درخواست chat از [[Context Window]] مصرف می‌کنند؟
-3. چرا کاهش [[Temperature]] تضمین‌کننده نبودِ [[Hallucination]] نیست؟
-4. چرا اتصال مستقیم خروجی [[LLM]] به Business Logic در Production خطرناک است؟
+1. تفاوت کارکرد واقعی LLM (Next-token prediction) با یک Database یا Search Engine چیست؟
+2. کدام اجزای یک درخواست chat از Context Window مصرف می‌کنند؟
+3. چرا کاهش Temperature تضمین‌کننده نبودِ Hallucination نیست؟
+4. چرا اتصال مستقیم خروجی LLM به Business Logic در Production خطرناک است؟
 
 ## Related Notes
+
+- [[MOC_Phase_2_LLM_Engineering]]
 
 - [[Session_21_ai_ready_backend]]
 - [[Session_23_direct_llm_apis]]

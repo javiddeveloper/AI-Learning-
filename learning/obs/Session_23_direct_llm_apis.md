@@ -1,7 +1,15 @@
 ---
 title: "Session 23 — Direct LLM APIs"
 session: 23
+phase: "Phase 2 — LLM Engineering"
 type: learning-session
+status: in-progress
+aliases:
+  - "Session 23"
+  - "Direct LLM APIs"
+moc: "[[MOC_Phase_2_LLM_Engineering]]"
+prev: "[[Session_22_llm_mental_model]]"
+next: "[[Session_24_streaming_conversation_state]]"
 tags:
   - ai-learning
   - session
@@ -19,12 +27,12 @@ tags:
 
 ## Learning Objectives
 
-- درک [[LLM API]] به‌عنوان یک HTTP API و چرخه کامل Request / Response
-- پیاده‌سازی مرز [[LLMClient]] با [[Protocol]] و الگوی [[Adapter Pattern]] (`OpenAIClient`، `MockLLMClient` و قابلیت افزودن `GeminiClient`)
-- اتصال واقعی [[FastAPI]] به [[OpenAI]] Responses API با `AsyncOpenAI` و `responses.create()`
+- درک [[LLM|LLM API]] به‌عنوان یک HTTP API و چرخه کامل Request / Response
+- پیاده‌سازی مرز [[Protocol|LLMClient]] با [[Protocol]] و الگوی [[Protocol|Adapter Pattern]] (`OpenAIClient`، `MockLLMClient` و قابلیت افزودن `GeminiClient`)
+- اتصال واقعی [[FastAPI]] به [[LLM|OpenAI]] Responses API با `AsyncOpenAI` و `responses.create()`
 - مدیریت تنظیمات و API Key با [[pydantic-settings]] بدون Hardcode کردن Secret
-- پیاده‌سازی [[Error Normalization]] برای تبدیل خطاهای اختصاصی Provider به خطاهای داخلی پروژه (`LLMError` hierarchy)
-- پیاده‌سازی [[Dependency Injection]] و [[Composition Root]] در [[FastAPI]] (`Depends`, `lru_cache`) و تست بدون API Key با `dependency_overrides` و [[pytest]]
+- پیاده‌سازی [[Exception Handling|Error Normalization]] برای تبدیل خطاهای اختصاصی Provider به خطاهای داخلی پروژه (`LLMError` hierarchy)
+- پیاده‌سازی [[Dependency Injection]] و [[Dependency Injection|Composition Root]] در [[FastAPI]] (`Depends`, `lru_cache`) و تست بدون API Key با `dependency_overrides` و [[pytest]]
 
 ## Concepts
 
@@ -52,27 +60,27 @@ Business Logic (`ChatService`) باید به abstraction (`LLMClient`) وابس�
            Provider API
 ```
 
-چرا قبل از [[LangChain]] / [[LangGraph]] باید Direct API را یاد بگیریم؟ تا ابتدا بفهمیم دقیقاً چگونه `Application → LLM abstraction → Provider API` کار می‌کند و به یک Provider یا Framework خاص قفل نشویم.
+چرا قبل از [[AI Engineering|LangChain]] / [[AI Engineering|LangGraph]] باید Direct API را یاد بگیریم؟ تا ابتدا بفهمیم دقیقاً چگونه `Application → LLM abstraction → Provider API` کار می‌کند و به یک Provider یا Framework خاص قفل نشویم.
 
-### 2. قرارداد [[LLMClient]] با [[Protocol]]
+### 2. قرارداد LLMClient با Protocol
 
 در `app/llm/client.py`:
 - هر کلاسی که متد `async def generate(self, message: str) -> str` را پیاده‌سازی کند، با قرارداد `LLMClient` سازگار است (`OpenAIClient` و `MockLLMClient`).
 - علامت `...` (Ellipsis) نشان می‌دهد این متد فقط قرارداد است و بدنه پیاده‌سازی ندارد.
 
-### 3. [[Adapter Pattern]] در `OpenAIClient`
+### 3. Adapter Pattern در `OpenAIClient`
 
 در `app/llm/openai_client.py`:
 - استفاده از `AsyncOpenAI` برای انجام HTTP I/O ناهمگام بدون block کردن Event Loop.
 - فراخوانی `await self._client.responses.create(model=self._model, input=message)` (OpenAI Responses API).
-- **خاموش کردن retry داخلی SDK (`max_retries=0`):** عمداً retry داخلی SDK غیرفعال می‌شود تا Retry Policy را خودمان آگاهانه (مثلاً با [[Tenacity]]) کنترل کنیم:
+- **خاموش کردن retry داخلی SDK (`max_retries=0`):** عمداً retry داخلی SDK غیرفعال می‌شود تا Retry Policy را خودمان آگاهانه (مثلاً با [[Retry & Backoff|Tenacity]]) کنترل کنیم:
   - `429` → Retry + Backoff
   - `401` → No Retry
   - `Invalid Request` → No Retry
   - `Timeout` → Potential Retry
 - **تبدیل Response:** به جای پاس دادن `OpenAIResponse` به `ChatService`، فقط `response.output_text` (`str`) برگردانده می‌شود تا Service هیچ شناختی از OpenAI نداشته باشد.
 
-### 4. [[Error Normalization]]
+### 4. Error Normalization
 
 در `app/llm/errors.py` یک سلسله‌مراتب خطای مستقل از Provider تعریف می‌کنیم:
 
@@ -89,11 +97,11 @@ LLMError
 - `LLMTimeoutError` → `HTTP 504`
 - `LLMAuthenticationError` → `HTTP 502/500`
 
-### 5. مدیریت تنظیمات با [[pydantic-settings]]
+### 5. مدیریت تنظیمات با pydantic-settings
 
 در `app/config.py` مقادیر `OPENAI_API_KEY`، `OPENAI_MODEL` و `OPENAI_TIMEOUT_SECONDS` از Environment خوانده می‌شوند (`Environment → Settings → OpenAIClient`). هرگز API Key را داخل کد Hardcode نمی‌کنیم تا از نشت به Git/CI جلوگیری شود و Secret Rotation ساده بماند.
 
-### 6. [[Composition Root]] و [[Dependency Injection]] در [[FastAPI]]
+### 6. Composition Root و Dependency Injection در FastAPI
 
 - `ChatService` در `__init__` فقط `llm: LLMClient` می‌گیرد و هیچ اشاره‌ای به OpenAI، HTTP، API Key یا SDK ندارد (**Separation of Concerns**).
 - در `app/api/deps.py`:
@@ -108,13 +116,13 @@ LLMError
 
 ## Why It Matters
 
-بدون مرز `LLMClient` و Error Normalization، با تغییر Provider (مثلاً از OpenAI به Gemini) یا افزودن Retry/Fallback/Logging، مجبور به بازنویسی Business Logic می‌شویم. این معماری پایه تمام قابلیت‌های بعدی (Conversation Management، Prompt Construction، Validation، RAG و Tool Calling) است.
+بدون مرز `LLMClient` و Error Normalization، با تغییر Provider (مثلاً از OpenAI به Gemini) یا افزودن Retry/Fallback/Logging، مجبور به بازنویسی Business Logic می‌شویم. این معماری پایه تمام قابلیت‌های بعدی (Conversation Management، Prompt Construction، Validation، [[RAG]] و [[Tool Calling]]) است.
 
 ## Connection to Existing Knowledge
 
-- معادل مستقیم **Clean Architecture** و **Dependency Inversion** در [[Kotlin]] / [[Android]]:
+- معادل مستقیم **Clean Architecture** و **Dependency Inversion** در [[Kotlin]] / [[Kotlin|Android]]:
   - `class LLMClient(Protocol)` معادل `interface LLMClient { suspend fun generate(message: String): String }`
-  - `await self._client.responses.create(...)` از نظر مفهومی معادل فراخوانی یک تابع `suspend` در [[Kotlin Coroutines]] است.
+  - `await self._client.responses.create(...)` از نظر مفهومی معادل فراخوانی یک تابع `suspend` در [[Asyncio|Kotlin Coroutines]] است.
 
 ## Practical Examples
 
@@ -265,9 +273,9 @@ OPENAI_TIMEOUT_SECONDS=20
 ## Production Considerations
 
 - تنظیم `timeout` و `max_retries=0` در کلاینت SDK و مدیریت صریح Retry/Backoff (مثلاً با Tenacity) فقط روی خطاهای retryable (`429`، `Timeout`) و نه روی `401` یا `Invalid Request`.
-- جداسازی کامل خطاهای SDK از لایه Service با [[Error Normalization]].
+- جداسازی کامل خطاهای SDK از لایه Service با [[Exception Handling|Error Normalization]].
 - اعتبارسنجی ورودی در مرز HTTP (`Field(min_length=1, max_length=20_000)`) برای جلوگیری از پیام خالی یا بیش‌ازحد بزرگ.
-- در این جلسه عمداً از LangChain، LangGraph، RAG، Embeddings، Vector DB، Agent، Tool Calling و Streaming استفاده نشد تا هسته Direct API کاملاً شفاف باشد.
+- در این جلسه عمداً از LangChain، LangGraph، RAG، [[Embeddings]]، Vector DB، Agent، Tool Calling و [[Streaming & SSE|Streaming]] استفاده نشد تا هسته Direct API کاملاً شفاف باشد.
 
 ## Common Mistakes
 
@@ -292,7 +300,7 @@ OPENAI_TIMEOUT_SECONDS=20
 ## Key Takeaways
 
 - Business Logic (`ChatService`) فقط به `LLMClient(Protocol)` وابسته است و Provider در Composition Root (`get_llm_client`) انتخاب می‌شود.
-- `OpenAIClient` به‌عنوان [[Adapter Pattern]] دو کار حیاتی انجام می‌دهد: تبدیل `OpenAIResponse` به `str` و تبدیل خطاهای SDK به `LLMError`.
+- `OpenAIClient` به‌عنوان Adapter Pattern دو کار حیاتی انجام می‌دهد: تبدیل `OpenAIResponse` به `str` و تبدیل خطاهای SDK به `LLMError`.
 - با `app.dependency_overrides[get_llm_client] = MockLLMClient` می‌توان کل جریان API را سریع، رایگان و آفلاین با [[pytest]] تست کرد.
 
 ## Review Questions
@@ -300,9 +308,11 @@ OPENAI_TIMEOUT_SECONDS=20
 1. چرا در `AsyncOpenAI` مقدار `max_retries=0` تنظیم شد و کدام خطاها نباید Retry شوند؟
 2. چرا `OpenAIClient` به جای برگرداندن `response` کامل، فقط `response.output_text` را برمی‌گرداند و خطاهای SDK را به `LLMError` تبدیل می‌کند؟
 3. نقش `get_llm_client()` به‌عنوان Composition Root چیست و چگونه تعویض OpenAI با Gemini را بدون تغییر `ChatService` ممکن می‌کند؟
-4. چگونه در [[pytest]] بدون نیاز به API Key، endpoint `/chat` را تست می‌کنیم؟
+4. چگونه در pytest بدون نیاز به API Key، endpoint `/chat` را تست می‌کنیم؟
 
 ## Related Notes
+
+- [[MOC_Phase_2_LLM_Engineering]]
 
 - [[Session_21_ai_ready_backend]]
 - [[Session_22_llm_mental_model]]

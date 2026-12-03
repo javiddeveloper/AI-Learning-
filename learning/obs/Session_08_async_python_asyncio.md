@@ -1,7 +1,15 @@
 ---
 title: "Session 08 — Async Python & asyncio"
 session: 8
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: practicing
+aliases:
+  - "Session 08"
+  - "Async Python & asyncio"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_07_exceptions_context_managers_decorators_config]]"
+next: "[[Session_09_http_rest]]"
 tags:
   - ai-learning
   - session
@@ -19,17 +27,17 @@ tags:
 
 ## Learning Objectives
 
-- درک مدل ذهنی [[Async Python|Async/Await]]، [[Coroutines|Coroutine]] و [[Event Loop]] در [[asyncio]]
+- درک مدل ذهنی [[Asyncio|Async/Await]]، [[Asyncio|Coroutine]] و [[Asyncio|Event Loop]] در asyncio
 - تفکیک عملیات Blocking (مثل `time.sleep`) از Non-blocking (مثل `await asyncio.sleep`)
 - مقایسه اجرای Sequential با Concurrent با استفاده از `asyncio.gather` و `asyncio.create_task`
 - تحلیل عمیق رفتار Exception و Cancellation در `gather` (پیش‌فرض و `return_exceptions=True`) و `Task`های مستقل
-- شناخت تفاوت [[Concurrency]] و [[Parallelism]] و جایگاه `asyncio`، `threading`، [[GIL]] و `multiprocessing` در [[Python]]
+- شناخت تفاوت Concurrency و Parallelism و جایگاه `asyncio`، `threading`، GIL و `multiprocessing` در [[Python]]
 
 ## Concepts
 
 ### 1. چرا Async؟ (I/O-bound vs Sync)
 
-در یک AI Backend، سرور مدام در حال انتظار برای I/O است (Database، [[LLM]] API، سرویس‌های HTTP خارجی). در مدل Sync هر درخواست باید منتظر تمام شدن درخواست قبلی بماند و CPU بخش زیادی از زمان را بیکار می‌ماند. در مدل Async، هنگام انتظار برای یک I/O، [[Event Loop]] فرصت اجرا را به کار دیگری می‌دهد:
+در یک AI Backend، سرور مدام در حال انتظار برای I/O است (Database، [[LLM]] API، سرویس‌های HTTP خارجی). در مدل Sync هر درخواست باید منتظر تمام شدن درخواست قبلی بماند و CPU بخش زیادی از زمان را بیکار می‌ماند. در مدل Async، هنگام انتظار برای یک I/O، Event Loop فرصت اجرا را به کار دیگری می‌دهد:
 
 ```text
 Request A → منتظر API
@@ -43,13 +51,13 @@ A پاسخ گرفت → ادامه
 
 ### 2. Coroutine، `async def`، `await` و `asyncio.run`
 
-- **`async def`:** یک Coroutine Function تعریف می‌کند. صدا زدن آن (مثل `fetch_user()`) فوراً بدنه را اجرا نمی‌کند، بلکه یک **Coroutine Object** برمی‌گرداند که باید با `await` یا توسط [[Event Loop]] اجرا شود.
-- **`await`:** فقط داخل `async def` قابل استفاده است. به [[Event Loop]] می‌گوید این Coroutine فعلاً در یک عملیات non-blocking suspend می‌شود و Event Loop می‌تواند Task دیگری را اجرا کند.
+- **`async def`:** یک Coroutine Function تعریف می‌کند. صدا زدن آن (مثل `fetch_user()`) فوراً بدنه را اجرا نمی‌کند، بلکه یک **Coroutine Object** برمی‌گرداند که باید با `await` یا توسط Event Loop اجرا شود.
+- **`await`:** فقط داخل `async def` قابل استفاده است. به Event Loop می‌گوید این Coroutine فعلاً در یک عملیات non-blocking suspend می‌شود و Event Loop می‌تواند Task دیگری را اجرا کند.
 - **`asyncio.run(main())`:** یک Event Loop می‌سازد، `main()` را اجرا می‌کند، Taskها را مدیریت می‌کند و در پایان Event Loop را می‌بندد.
 
 ### 3. Event Loop چیست؟
 
-[[Event Loop]] مدیر مرکزی [[asyncio]] است (معمولاً روی یک Thread) که:
+Event Loop مدیر مرکزی asyncio است (معمولاً روی یک Thread) که:
 1. بررسی می‌کند کدام Task آماده اجراست.
 2. آن را اجرا یا ادامه می‌دهد.
 3. هنگام رسیدن به یک `await` غیرمسدودکننده، آن Task را suspend کرده و سراغ Task آماده بعدی می‌رود.
@@ -88,7 +96,7 @@ except asyncio.CancelledError:
 
 - **Concurrency:** پیشرفت هم‌پوشان چند کار در یک بازه زمانی.
 - **Parallelism:** اجرای واقعی و هم‌زمان روی چند هسته CPU.
-- **Threading (`threading.Thread`):** حافظه مشترک و GIL مشترک داخل Process دارد؛ برای I/O-bound و کتابخانه‌های blocking مناسب است، اما در CPython به‌دلیل **[[GIL]] (Global Interpreter Lock)** معمولاً فقط یک Thread در لحظه bytecode پایتون را اجرا می‌کند، پس برای CPU-bound پایتونی مناسب نیست.
+- **Threading (`threading.Thread`):** حافظه مشترک و GIL مشترک داخل Process دارد؛ برای I/O-bound و کتابخانه‌های blocking مناسب است، اما در CPython به‌دلیل **GIL (Global Interpreter Lock)** معمولاً فقط یک Thread در لحظه bytecode پایتون را اجرا می‌کند، پس برای CPU-bound پایتونی مناسب نیست.
 - **Multiprocessing (`multiprocessing.Process` / `ProcessPoolExecutor`):** هر Process حافظه، Python Interpreter و GIL مستقل دارد؛ بنابراین برای CPU-bound parallelism روی چند Core مناسب است.
 - *(نکته به‌روز: Python 3.13+ گزینه‌های free-threaded بدون GIL هم معرفی کرده، اما مدل اصلی CPython همچنان همین است.)*
 
@@ -327,7 +335,7 @@ def calculate(number: int):
 
 ## Key Takeaways
 
-- `async def` تابع کوروتین می‌سازد، `await` نقطه suspend غیرمسدودکننده است، و [[Event Loop]] مدیر مرکزی اجرای Taskهاست.
+- `async def` تابع کوروتین می‌سازد، `await` نقطه suspend غیرمسدودکننده است، و Event Loop مدیر مرکزی اجرای Taskهاست.
 - `asyncio.gather` عملیات مستقل را هم‌روند اجرا می‌کند و نتایج را به ترتیب ورودی برمی‌گرداند.
 - **Failure ≠ Cancellation:** خطای عادی در `gather` یا `Task` به‌خودی‌خود siblingها را cancel نمی‌کند.
 - در `create_task` همیشه lifecycle و Exceptionها را مدیریت کن و از fire-and-forget برای کارهای حیاتی پرهیز کن.
@@ -335,13 +343,15 @@ def calculate(number: int):
 
 ## Review Questions
 
-1. تفاوت `time.sleep(2)` و `await asyncio.sleep(2)` روی [[Event Loop]] چیست؟
+1. تفاوت `time.sleep(2)` و `await asyncio.sleep(2)` روی Event Loop چیست؟
 2. چرا در حالت پیش‌فرض `asyncio.gather`، خطای یک عملیات باعث cancel شدن خودکار سایر عملیات‌های در حال اجرا نمی‌شود؟
 3. اگر یک Task ساخته شده با `asyncio.create_task` خطا بدهد و کسی آن را `await` نکند چه اتفاقی می‌افتد؟
 4. چرا در بلوک `except asyncio.CancelledError` بعد از cleanup باید `raise` انجام دهیم؟
-5. چرا با وجود [[GIL]]، پایتون همچنان انتخاب اصلی برای سرویس‌های [[AI Engineering]] است؟
+5. چرا با وجود GIL، پایتون همچنان انتخاب اصلی برای سرویس‌های [[AI Engineering]] است؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_07_exceptions_context_managers_decorators_config]]
 - [[Session_09_http_rest]]

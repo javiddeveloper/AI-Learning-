@@ -1,7 +1,15 @@
 ---
 title: "Session 10 — FastAPI Fundamentals"
 session: 10
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 10"
+  - "FastAPI Fundamentals"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_09_http_rest]]"
+next: "[[Session_11_pydantic_validation]]"
 tags:
   - ai-learning
   - session
@@ -21,13 +29,13 @@ tags:
 - ساخت یک [[FastAPI]] Application پایه و اجرای آن با [[uv]]
 - کار با Path Operations (`GET`، `POST`، `PUT`، `DELETE`)
 - دریافت و اعتبارسنجی Path Parameter، Query Parameter و Request Body با [[Pydantic]]
-- تست تعاملی API با [[Swagger]] / [[OpenAPI]] در مسیر `/docs`
+- تست تعاملی API با [[HTTP & REST|Swagger]] / [[HTTP & REST|OpenAPI]] در مسیر `/docs`
 
 ## Concepts
 
 ### 1. FastAPI چیست و چرا برای AI مهم است؟
 
-[[FastAPI]] یک Web Framework در [[Python]] برای ساخت APIهای مدرن و production-oriented است. در مسیر [[AI Engineering]] نقش لایه expose کردن قابلیت‌های AI (مثل [[LLM]]، [[RAG]]، [[AI Agents|Agent]] و Embedding) به کلاینت‌ها را دارد:
+[[FastAPI]] یک Web Framework در [[Python]] برای ساخت APIهای مدرن و production-oriented است. در مسیر [[AI Engineering]] نقش لایه expose کردن قابلیت‌های AI (مثل [[LLM]]، [[RAG]]، [[AI Engineering|Agent]] و Embedding) به کلاینت‌ها را دارد:
 
 ```text
 LLM / Model
@@ -128,15 +136,15 @@ JSON → Validation → Python Object → Function
 
 ### 6. Swagger / OpenAPI
 
-پس از اجرای سرور، مسیر `http://127.0.0.1:8000/docs` به‌صورت خودکار [[Swagger]] UI تولید می‌کند و اجازه تست مستقیم `GET`، `POST`، `PUT` و `DELETE` را بدون نیاز به نوشتن کلاینت جداگانه می‌دهد.
+پس از اجرای سرور، مسیر `http://127.0.0.1:8000/docs` به‌صورت خودکار [[HTTP & REST|Swagger]] UI تولید می‌کند و اجازه تست مستقیم `GET`، `POST`، `PUT` و `DELETE` را بدون نیاز به نوشتن کلاینت جداگانه می‌دهد.
 
 ## Why It Matters
 
-در سرویس‌های Backend و AI، تقریباً تمام قابلیت‌های پایتونی (مدل‌ها، RAG، Agentها) باید از طریق یک API استاندارد، سریع و دارای قرارداد دقیق در دسترس اپلیکیشن‌های موبایل، وب یا سرویس‌های دیگر قرار گیرند. [[FastAPI]] ترکیب Type Hints، اعتبارسنجی خودکار با [[Pydantic]] و مستندسازی خودکار [[OpenAPI]] را به‌شکل آماده فراهم می‌کند.
+در سرویس‌های Backend و AI، تقریباً تمام قابلیت‌های پایتونی (مدل‌ها، RAG، Agentها) باید از طریق یک API استاندارد، سریع و دارای قرارداد دقیق در دسترس اپلیکیشن‌های موبایل، وب یا سرویس‌های دیگر قرار گیرند. FastAPI ترکیب [[Type Hints]]، اعتبارسنجی خودکار با [[Pydantic]] و مستندسازی خودکار OpenAPI را به‌شکل آماده فراهم می‌کند.
 
 ## Connection to Existing Knowledge
 
-- **[[Spring Boot]] → [[FastAPI]]:** جایگاه FastAPI در پایتون مشابه Spring Boot در اکوسیستم Java/Kotlin است.
+- **Spring Boot → FastAPI:** جایگاه FastAPI در پایتون مشابه Spring Boot در اکوسیستم Java/Kotlin است.
 - **`CreateRestaurantRequest(BaseModel)`** از نظر ذهنی به `data class` در [[Kotlin]] نزدیک است، با این تفاوت که Pydantic علاوه بر data modeling، validation و serialization نیز انجام می‌دهد:
 
 ```kotlin
@@ -187,7 +195,7 @@ def get_restaurants():
 
 - استفاده از Type Hints دقیق در Path/Query Parameters و مدل‌های Pydantic برای جلوگیری از ورود داده نامعتبر به Handlerها.
 - تست سریع قراردادهای API از طریق `/docs` در مرحله توسعه با `uv run fastapi dev`.
-- برای سرویس‌های واقعی باید مباحث تکمیلی مانند `response_model`، HTTP Status Codes و Dependency Injection نیز به این پایه اضافه شوند.
+- برای سرویس‌های واقعی باید مباحث تکمیلی مانند `response_model`، HTTP Status Codes و [[Dependency Injection]] نیز به این پایه اضافه شوند.
 
 ## Common Mistakes
 
@@ -221,7 +229,7 @@ def get_restaurants():
 
 - `app = FastAPI()` و Decoratorهایی مثل `@app.get` و `@app.post` مسیرهای API را به توابع Python متصل می‌کنند.
 - FastAPI با تکیه بر Type Hints و [[Pydantic]]، Path Parameter، Query Parameter و Request Body را خودکار parse و validate می‌کند.
-- مسیر `/docs` به‌صورت خودکار [[Swagger]] UI برای تست API فراهم می‌کند.
+- مسیر `/docs` به‌صورت خودکار Swagger UI برای تست API فراهم می‌کند.
 
 ## Review Questions
 
@@ -231,6 +239,8 @@ def get_restaurants():
 4. چرا FastAPI برای expose کردن سرویس‌های AI و LLM انتخاب رایجی است؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_09_http_rest]]
 - [[Session_11_pydantic_validation]]

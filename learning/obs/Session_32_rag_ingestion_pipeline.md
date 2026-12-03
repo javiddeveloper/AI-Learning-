@@ -1,7 +1,15 @@
 ---
 title: "Session 32 — RAG Ingestion Pipeline"
 session: 32
+phase: "Phase 4 — Embeddings, Vector Search & RAG"
 type: learning-session
+status: practicing
+aliases:
+  - "Session 32"
+  - "RAG Ingestion Pipeline"
+moc: "[[MOC_Phase_4_Embeddings_RAG]]"
+prev: "[[Session_31_vector_search_postgresql_pgvector]]"
+next: "[[Session_33_retrieval_sql_cosine_distance]]"
 tags:
   - ai-learning
   - session
@@ -20,15 +28,15 @@ tags:
 ## Learning Objectives
 
 - درک معماری ۷ مرحله‌ای [[RAG]] Ingestion Pipeline از سند خام تا پایگاه دانش قابل جست‌وجو
-- استخراج متن از فایل‌های PDF (با [[pypdf]]) و TXT همراه با حفظ شماره صفحه برای ارجاع به منبع
+- استخراج متن از فایل‌های PDF (با [[RAG|pypdf]]) و TXT همراه با حفظ شماره صفحه برای ارجاع به منبع
 - پاکسازی کنترل‌شده متن (Cleaning) با `unicodedata` و `re` بدون تخریب ساختار متن فارسی
 - پیاده‌سازی [[Chunking]] با `Chunk Size` و `Chunk Overlap` و درک اثر آن‌ها بر دقت و هزینه
-- طراحی [[Metadata]] برای ردیابی منبع، فیلترینگ، کنترل دسترسی و نسخه‌بندی اسناد
+- طراحی [[RAG|Metadata]] برای ردیابی منبع، فیلترینگ، کنترل دسترسی و نسخه‌بندی اسناد
 - پیاده‌سازی تشخیص فایل تکراری و Re-indexing امن با `SHA-256` و مدیریت وضعیت اسناد در Background Job
 
 ## Concepts
 
-### 1. [[RAG]] Ingestion چیست؟
+### 1. RAG Ingestion چیست؟
 
 **Ingestion (ورود و آماده‌سازی داده)** فرایندی است که طی آن اسناد خام (PDF، TXT، DOCX) به داده‌های قابل جست‌وجوی معنایی تبدیل می‌شوند تا مدل زبانی بتواند به سؤالات اختصاصی (مثل قوانین بیمه) پاسخ دهد.
 
@@ -37,20 +45,20 @@ tags:
 2. **Parsing:** استخراج متن از فایل همراه با شماره صفحه
 3. **Cleaning:** پاکسازی فاصله‌های اضافی، خطوط خالی متعدد و نرمال‌سازی Unicode
 4. **[[Chunking]]:** تقسیم متن به قطعات کوچک با Overlap
-5. **[[Metadata]]:** ثبت شناسه سند، نام فایل، شماره صفحه، ترتیب Chunk، دسته‌بندی، نسخه و `tenant_id`
+5. **Metadata:** ثبت شناسه سند، نام فایل، شماره صفحه، ترتیب Chunk، دسته‌بندی، نسخه و `tenant_id`
 6. **[[Embeddings|Embedding]]:** تبدیل هر قطعه به بردار
 7. **Vector Storage:** ذخیره در [[PostgreSQL]] + [[pgvector]]
 
 ### 2. Parsing (استخراج متن)
 
-با استفاده از [[pypdf]] می‌توان متن هر صفحه PDF را استخراج کرد و شماره صفحه (`page`) را نگه داشت تا در مرحله Retrieval منبع دقیق پاسخ به کاربر نشان داده شود.
+با استفاده از pypdf می‌توان متن هر صفحه PDF را استخراج کرد و شماره صفحه (`page`) را نگه داشت تا در مرحله Retrieval منبع دقیق پاسخ به کاربر نشان داده شود.
 > نکته Production: همه PDFها متنی نیستند؛ برای PDFهای اسکن‌شده (تصویر) به **OCR** نیاز است.
 
 ### 3. Cleaning (پاکسازی متن)
 
 متن استخراج‌شده ممکن است فاصله‌های اضافی، خطوط خالی متعدد، شکست خطوط غیرضروری یا مشکلات Unicode داشته باشد. با `unicodedata.normalize("NFC", text)` و عبارات منظم می‌توان آن را پاکسازی کرد؛ اما برای متن فارسی و متون قانونی نباید از تبدیل‌های تهاجمی استفاده کرد که ساختار یا معنی متن را تغییر دهند.
 
-### 4. [[Chunking]]، `Chunk Size` و `Chunk Overlap`
+### 4. Chunking، `Chunk Size` و `Chunk Overlap`
 
 تبدیل کل یک PDF صدصفحه‌ای به یک بردار واحد باعث ترکیب موضوعات مختلف در یک نمایش برداری و افت دقت Retrieval می‌شود. بنابراین سند به قطعات کوچک‌تر (`Chunk`) تقسیم می‌شود و هر Chunk به‌صورت مستقل Embed می‌شود.
 
@@ -59,7 +67,7 @@ tags:
 - **مزیت Overlap:** حفظ ارتباط معنایی جملاتی که در مرز دو Chunk قرار می‌گیرند.
 - **هزینه Overlap بیش‌ازحد:** افزایش هزینه Embedding و ذخیره‌سازی و ایجاد نتایج تکراری در Retrieval.
 
-### 5. [[Metadata]] و جدول ذخیره‌سازی
+### 5. Metadata و جدول ذخیره‌سازی
 
 ساختار مفهومی جدول در [[PostgreSQL]] + [[pgvector]]:
 
@@ -93,12 +101,12 @@ tags:
 
 ## Why It Matters
 
-کیفیت جست‌وجو و پاسخ‌دهی در یک سیستم [[RAG]] مستقیماً به کیفیت Ingestion Pipeline وابسته است. بدون Parsing دقیق، Cleaning ایمن، Chunking با Overlap مناسب، Metadata کامل و مکانیزم Deduplication/Re-indexing، سیستم در Production دچار افت دقت، هزینه‌های اضافی Embedding و خطر از دست رفتن یا نشت داده‌ها می‌شود.
+کیفیت جست‌وجو و پاسخ‌دهی در یک سیستم RAG مستقیماً به کیفیت Ingestion Pipeline وابسته است. بدون Parsing دقیق، Cleaning ایمن، Chunking با Overlap مناسب، Metadata کامل و مکانیزم Deduplication/Re-indexing، سیستم در Production دچار افت دقت، هزینه‌های اضافی Embedding و خطر از دست رفتن یا نشت داده‌ها می‌شود.
 
 ## Connection to Existing Knowledge
 
 - مرحله Embedding و Vector Storage مستقیماً روی دانش [[Session_30_embeddings_semantic_representation]] و [[Session_31_vector_search_postgresql_pgvector]] ساخته شده است.
-- الگوی پردازش مقاوم در برابر شکست‌های میانی و اجرای مجدد به مباحث [[Session_29_tool_calling_reliability]] (Idempotency و مدیریت خطا) و پردازش پس‌زمینه مرتبط است.
+- الگوی پردازش مقاوم در برابر شکست‌های میانی و اجرای مجدد به مباحث [[Session_29_tool_calling_reliability]] ([[Idempotency]] و مدیریت خطا) و پردازش پس‌زمینه مرتبط است.
 
 ## Practical Examples
 
@@ -223,6 +231,8 @@ uv run pytest
 4. چرا Ingestion فایل‌های بزرگ نباید به‌صورت هم‌زمان (Synchronous) داخل درخواست HTTP کاربر اجرا شود؟
 
 ## Related Notes
+
+- [[MOC_Phase_4_Embeddings_RAG]]
 
 - [[Session_30_embeddings_semantic_representation]]
 - [[Session_31_vector_search_postgresql_pgvector]]

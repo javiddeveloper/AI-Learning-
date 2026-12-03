@@ -1,7 +1,15 @@
 ---
 title: "Session 09 — HTTP & REST"
 session: 9
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 09"
+  - "HTTP & REST"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_08_async_python_asyncio]]"
+next: "[[Session_10_fastapi_fundamentals]]"
 tags:
   - ai-learning
   - session
@@ -18,11 +26,11 @@ tags:
 
 ## Learning Objectives
 
-- درک چرخه کامل [[HTTP]] Request و Response از دید Backend و Production
-- طراحی [[REST]] API حول Resourceها با انتخاب دقیق HTTP Methods، Path/Query Parameters، Headers و Status Codes
-- تفکیک دقیق [[Authentication]] (`401`) و [[Authorization]] (`403`)
-- شناخت الگوهای قابلیت اطمینان شبکه در Production: **Timeout**، **Retry + Exponential Backoff**، **Rate Limiting** و **[[Idempotency]]**
-- درک نقش دوگانه [[FastAPI]] به‌عنوان Server (در برابر کلاینت) و Client (در برابر سرویس‌های بیرونی با [[httpx]])
+- درک چرخه کامل [[HTTP & REST|HTTP]] Request و Response از دید Backend و Production
+- طراحی [[HTTP & REST|REST]] API حول Resourceها با انتخاب دقیق HTTP Methods، Path/Query Parameters، Headers و Status Codes
+- تفکیک دقیق [[Authentication & Authorization|Authentication]] (`401`) و [[Authentication & Authorization|Authorization]] (`403`)
+- شناخت الگوهای قابلیت اطمینان شبکه در Production: **Timeout**، **Retry + [[Retry & Backoff|Exponential Backoff]]**، **Rate Limiting** و **[[Idempotency]]**
+- درک نقش دوگانه [[FastAPI]] به‌عنوان Server (در برابر کلاینت) و Client (در برابر سرویس‌های بیرونی با [[HTTP & REST|httpx]])
 - پیاده‌سازی یک REST API کامل با [[FastAPI]] و [[Pydantic]] (`Restaurant API`)
 
 ## Concepts
@@ -62,8 +70,8 @@ Accept: application/json
 - **موفقیت:** `200 OK`، `201 Created` (ساخت resource جدید)، `204 No Content` (موفق بدون Body، مثل `DELETE`).
 - **خطای Client:**
   - `400 Bad Request`: مشکل syntax/structure درخواست
-  - `401 Unauthorized`: مشکل [[Authentication]] (هویت نامشخص یا token نامعتبر)
-  - `403 Forbidden`: مشکل [[Authorization]] (هویت مشخص است ولی permission ندارد)
+  - `401 Unauthorized`: مشکل [[Authentication & Authorization|Authentication]] (هویت نامشخص یا token نامعتبر)
+  - `403 Forbidden`: مشکل Authorization (هویت مشخص است ولی permission ندارد)
   - `404 Not Found`: resource پیدا نشد
   - `409 Conflict`: تعارض با state فعلی (مثلاً نوبت تکراری)
   - `422 Unprocessable Entity`: خطای Validation (پاسخ استاندارد FastAPI برای خطای Pydantic)
@@ -83,7 +91,7 @@ Network retry ≠ duplicate business operation
 
 ### 5. نقش Server و Client در FastAPI
 
-[[FastAPI]] نسبت به اپلیکیشن موبایل ([[Android]]) نقش **Server** دارد و درخواست‌ها را دریافت می‌کند؛ اما وقتی خودش برای تکمیل کار به سرویس‌های بیرونی (مثل Weather API یا [[LLM]] API) درخواست می‌زند، نقش **Client** پیدا می‌کند و از کتابخانه‌هایی مثل [[httpx]] استفاده می‌کند:
+[[FastAPI]] نسبت به اپلیکیشن موبایل ([[Kotlin|Android]]) نقش **Server** دارد و درخواست‌ها را دریافت می‌کند؛ اما وقتی خودش برای تکمیل کار به سرویس‌های بیرونی (مثل Weather API یا [[LLM]] API) درخواست می‌زند، نقش **Client** پیدا می‌کند و از کتابخانه‌هایی مثل httpx استفاده می‌کند:
 
 ```text
                  ┌──────────────┐
@@ -96,9 +104,9 @@ Android ────────►│   FastAPI    │──────► Wea
 
 - **Routing:** اتصال مسیر و Method به تابع با Decorator (`@app.get`، `@app.post`، `@app.patch`، `@app.delete`).
 - **Request / Response Model:** تفکیک مدل ورودی (`CreateRestaurantRequest`) از مدل خروجی (`RestaurantResponse`) و اعمال قرارداد خروجی با `response_model` برای جلوگیری از نشت فیلدهای داخلی.
-- **Dependency Injection (`Depends`):** تزریق وابستگی‌های مشترک مثل `get_current_user` در سطح هر Request.
+- **[[Dependency Injection]] (`Depends`):** تزریق وابستگی‌های مشترک مثل `get_current_user` در سطح هر Request.
 - **Middleware:** اجرای منطق مشترک قبل و بعد از Endpoint (مثل Logging، Request ID، CORS، Metrics، Timing).
-- **[[OpenAPI]]:** تولید خودکار schema و مستندات تعاملی API از روی Type Hints.
+- **OpenAPI:** تولید خودکار schema و مستندات تعاملی API از روی [[Type Hints]].
 
 ## Why It Matters
 
@@ -106,7 +114,7 @@ Android ────────►│   FastAPI    │──────► Wea
 
 ## Connection to Existing Knowledge
 
-نگاشت ذهنی از [[Android]] / [[Kotlin]] به [[FastAPI]]:
+نگاشت ذهنی از [[Kotlin|Android]] / [[Kotlin]] به FastAPI:
 
 | Android / Kotlin | Python / FastAPI |
 |---|---|
@@ -262,7 +270,7 @@ async def delete_restaurant(restaurant_id: int):
 - retry کردن کورکورانه `POST` بدون `Idempotency-Key` که منجر به ثبت سفارش یا پرداخت تکراری می‌شود.
 - retry کردن خطاهای دائمی کلاینت (`400`، `401`، `403`، `404`).
 - اشتباه گرفتن `401 Unauthorized` (عدم احراز هویت) با `403 Forbidden` (عدم دسترسی).
-- خلط نقش Client و Server در [[FastAPI]] (تصور اینکه `@app.get` درخواست می‌فرستد، در حالی که Endpoint دریافت‌کننده درخواست است).
+- خلط نقش Client و Server در FastAPI (تصور اینکه `@app.get` درخواست می‌فرستد، در حالی که Endpoint دریافت‌کننده درخواست است).
 - استفاده از یک مدل یکسان برای Request و Response و افشای داده‌های داخلی.
 
 ## Exercises
@@ -295,6 +303,8 @@ async def delete_restaurant(restaurant_id: int):
 5. چگونه یک سرویس FastAPI می‌تواند هم‌زمان هم Server باشد و هم Client؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_08_async_python_asyncio]]
 - [[Session_10_fastapi_fundamentals]]

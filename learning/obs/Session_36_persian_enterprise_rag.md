@@ -1,7 +1,14 @@
 ---
 title: "Session 36 — Persian & Enterprise RAG"
 session: 36
+phase: "Phase 4 — Embeddings, Vector Search & RAG"
 type: learning-session
+status: in-progress
+aliases:
+  - "Session 36"
+  - "Persian & Enterprise RAG"
+moc: "[[MOC_Phase_4_Embeddings_RAG]]"
+prev: "[[Session_35_rag_evaluation_with_ragas]]"
 tags:
   - ai-learning
   - session
@@ -31,7 +38,7 @@ tags:
 ### 1. سرفصل کلی Session 36
 
 1. Persian Text Normalization *(پوشش‌داده‌شده در این گفتگو)*
-2. Persian Tokenization و Chunking *(آینده)*
+2. Persian Tokenization و [[Chunking]] *(آینده)*
 3. Retrieval برای اسناد فارسی *(آینده)*
 4. مدیریت اسناد سازمانی و Metadata *(آینده)*
 5. Multi-tenancy و کنترل دسترسی *(آینده)*
@@ -66,7 +73,7 @@ tags:
 - اگر `v2` فقط `3` واحد درصد `Recall@10` را بهتر کند (`92% → 95%`) اما هزینه را `3` برابر کند، به‌طور کلی فعال‌سازی آن توجیه ندارد.
 - اما اگر همان بهبود `3%` در میانگین باعث شود **درخواست‌های حساس کسب‌وکار از `70%` موفقیت به `99%` برسند** (مشروط به اثبات روی Dataset معتبر و به اندازه کافی بزرگ)، تصمیم مهندسی درست این است: `v2` را فعال کن، هزینه‌ها را تفکیک و اندازه‌گیری کن، و در `v3` بدون قربانی کردن کیفیت Queryهای حساس، هزینه را بهینه کن.
 
-### 6. `Cost Breakdown` در [[RAG]] و کاهش هزینه [[Reranking]]
+### 6. `Cost Breakdown` در RAG و کاهش هزینه Reranking
 
 پیش از هر بهینه‌سازی باید سهم دقیق هر مرحله از هزینه را اندازه‌گیری کرد:
 
@@ -216,6 +223,8 @@ Vector Database
 4. چرا قبل از تغییر ابعاد Embedding یا Chunking برای کاهش هزینه، باید `Cost Breakdown` هر مرحله را اندازه‌گیری کرد؟
 
 ## Related Notes
+
+- [[MOC_Phase_4_Embeddings_RAG]]
 
 - [[Session_30_embeddings_semantic_representation]]
 - [[Session_34_reranking_advanced_retrieval]]

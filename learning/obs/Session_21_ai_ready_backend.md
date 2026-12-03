@@ -1,7 +1,15 @@
 ---
 title: "Session 21 — AI-Ready Backend Architecture"
 session: 21
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 21"
+  - "AI-Ready Backend Architecture"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_20_docker_docker_compose]]"
+next: "[[Session_22_llm_mental_model]]"
 tags:
   - ai-learning
   - session
@@ -18,17 +26,17 @@ tags:
 ## Learning Objectives
 
 - طراحی معماری تمیز و نهایی Phase 1 برای یک Backend آماده اتصال به [[LLM]] بدون وابستگی مستقیم Business Logic به Provider خاص
-- تعریف مرز [[LLMClient]] با استفاده از [[Protocol]] و درک [[Structural Typing]] (Implicit Implementation) و کاربرد `...` (Ellipsis) در [[Python]]
+- تعریف مرز [[Protocol|LLMClient]] با استفاده از [[Protocol]] و درک [[Protocol|Structural Typing]] (Implicit Implementation) و کاربرد `...` (Ellipsis) در [[Python]]
 - جداسازی لایه‌ها: Route (`POST /chat`)، مدل‌های [[Pydantic]]، `ChatService`، `LLMClient` Protocol و `MockLLMClient`
-- اتصال لایه‌ها با [[FastAPI]] [[Dependency Injection]] (`Depends`) و محافظت از endpoint با [[JWT]] Authentication
+- اتصال لایه‌ها با [[FastAPI]] [[Dependency Injection]] (`Depends`) و محافظت از endpoint با [[Authentication & Authorization|JWT]] Authentication
 - شناخت مدل داده پایه برای تاریخچه گفتگو (`users → conversations → messages`)
-- درک نگرانی‌های Production که پشت لایه Abstraction [[LLMClient]] مدیریت می‌شوند
+- درک نگرانی‌های Production که پشت لایه Abstraction LLMClient مدیریت می‌شوند
 
 ## Concepts
 
-### 1. معماری کامل Request تا [[LLM]]
+### 1. معماری کامل Request تا LLM
 
-هدف Session 21 جمع‌بندی Phase 1 و ساخت زیرساختی است که بعداً بتوانیم بدون تغییر در Business Logic، مدل‌های واقعی (OpenAI، Gemini، Anthropic یا Local LLM)، [[RAG]]، Tool Calling و Agentها را به آن متصل کنیم:
+هدف Session 21 جمع‌بندی Phase 1 و ساخت زیرساختی است که بعداً بتوانیم بدون تغییر در Business Logic، مدل‌های واقعی (OpenAI، Gemini، Anthropic یا Local LLM)، [[RAG]]، [[Tool Calling]] و Agentها را به آن متصل کنیم:
 
 ```text
 Client (Android / Mobile)
@@ -50,7 +58,7 @@ MockLLMClient / OpenAIClient / GeminiClient / LocalLLMClient
 ChatResponse
 ```
 
-### 2. [[LLMClient]] Boundary با [[Protocol]]
+### 2. LLMClient Boundary با Protocol
 
 اصل معماری کلیدی این جلسه: **`ChatService` (Business Logic) نباید مستقیماً به OpenAI/Gemini/Anthropic وابسته باشد.**
 
@@ -70,7 +78,7 @@ class LLMClient(Protocol):
 
 - **`...` (Ellipsis):** در [[Python]] به معنای «این متد فقط قرارداد/امضا تعریف کرده و اینجا پیاده‌سازی ندارد» است (مشابه بدنه خالی متد در `interface` کاتلین). با `pass` دقیقاً یکی نیست اما در `Protocol` قرارداد رایج استفاده از `...` است.
 
-### 3. `MockLLMClient` و [[Structural Typing]]
+### 3. `MockLLMClient` و Structural Typing
 
 تا پیش از اتصال به API واقعی (Session 23)، یک پیاده‌سازی آزمایشی می‌سازیم:
 
@@ -89,7 +97,7 @@ class MockLLMClient:
 MockLLMClient    OpenAILLMClient   GeminiLLMClient   LocalLLMClient
 ```
 
-### 4. جداسازی Route، Schema و Service با [[Dependency Injection]]
+### 4. جداسازی Route، Schema و Service با Dependency Injection
 
 - **Schemas (`Pydantic`):** `ChatRequest` و `ChatResponse`
 - **Service:** `ChatService` فقط به `LLMClient` وابسته است و از پیاده‌سازی پشت آن بی‌خبر است.
@@ -102,7 +110,7 @@ MockLLMClient    OpenAILLMClient   GeminiLLMClient   LocalLLMClient
   ```text
   users → conversations → messages (User message / Assistant message)
   ```
-  این ساختار پایه کارهای بعدی مثل Conversation Management، Context Window، Summarization و Truncation است.
+  این ساختار پایه کارهای بعدی مثل Conversation Management، [[Context Window]]، Summarization و Truncation است.
 
 ### 6. چیزهایی که در این مرحله عمداً ساخته نمی‌شوند
 
@@ -110,7 +118,7 @@ MockLLMClient    OpenAILLMClient   GeminiLLMClient   LocalLLMClient
 
 ## Why It Matters
 
-لایه Abstraction برای [[LLMClient]] فقط برای زیبایی کد نیست؛ در Production تمام قابلیت‌های حیاتی زیر به همین مرز وابسته‌اند:
+لایه Abstraction برای LLMClient فقط برای زیبایی کد نیست؛ در Production تمام قابلیت‌های حیاتی زیر به همین مرز وابسته‌اند:
 - Retry، Timeout و Rate Limit
 - Logging و Token Tracking
 - Provider Fallback و تغییر مدل یا Provider بدون دست زدن به Business Logic
@@ -119,10 +127,10 @@ MockLLMClient    OpenAILLMClient   GeminiLLMClient   LocalLLMClient
 
 ## Connection to Existing Knowledge
 
-- این الگو دقیقاً معادل الگوی `Repository / DataSource / interface` در [[Android]] است.
+- این الگو دقیقاً معادل الگوی `Repository / DataSource / interface` در [[Kotlin|Android]] است.
 - تفاوت اصلی [[Python]] `Protocol` با `interface` در [[Kotlin]]:
   - در [[Kotlin]] پیاده‌سازی صریح است (`class MockLLMClient : LLMClient` با `override suspend fun generate(...)`).
-  - در [[Python]] با `Protocol` پیاده‌سازی ضمنی (Structural Typing) است؛ کافی است کلاس ساختار و امضای متد موردنیاز را داشته باشد.
+  - در Python با `Protocol` پیاده‌سازی ضمنی (Structural Typing) است؛ کافی است کلاس ساختار و امضای متد موردنیاز را داشته باشد.
 
 ## Practical Examples
 
@@ -213,15 +221,15 @@ app/
 
 ## Production Considerations
 
-- در طراحی نهایی، تمام پایه‌های جلسات قبل باید در نظر گرفته شوند: [[PostgreSQL]]، SQLAlchemy 2.x، Alembic، [[Redis]]، [[Docker Compose]]، Async، Timeout، Error Handling، Logging، Retry و Tests.
+- در طراحی نهایی، تمام پایه‌های جلسات قبل باید در نظر گرفته شوند: [[PostgreSQL]]، [[SQLAlchemy]] 2.x، Alembic، [[Redis]]، [[Docker Compose]]، Async، Timeout، Error Handling، Logging، Retry و Tests.
 - هرگز SDK یک Provider (مانند `openai.chat(...)`) را مستقیماً داخل `ChatService` یا Route صدا نزن.
 
 ## Common Mistakes
 
 - وابسته‌کردن مستقیم `ChatService` به یک Provider خاص (مثل OpenAI) که تعویض مدل، Fallback و تست‌نویسی را سخت می‌کند.
 - عمومی گذاشتن endpoint `/chat` بدون JWT Authentication.
-- تصور اینکه کلاس پیاده‌ساز در [[Python]] حتماً باید از `Protocol` ارث‌بری صریح کند (در حالی که با Structural Typing کار می‌کند).
-- قاطی‌کردن مباحث Phase 2 (مانند RAG، Agent و Prompt Engineering) با معماری پایه Phase 1.
+- تصور اینکه کلاس پیاده‌ساز در Python حتماً باید از `Protocol` ارث‌بری صریح کند (در حالی که با Structural Typing کار می‌کند).
+- قاطی‌کردن مباحث Phase 2 (مانند RAG، Agent و [[Prompt Engineering]]) با معماری پایه Phase 1.
 
 ## Exercises
 
@@ -237,15 +245,15 @@ POST /chat → JWT Authentication → ChatRequest validation → ChatService →
 
 - این یادداشت حاصل ترکیب دو گفت‌وگوی مرتبط به Session 21 (`Backend معماری LLM` و `Session 21 Backend Architecture`) است.
 - در گفت‌وگوی اول، کاربر دو سؤال دقیق درباره `MockLLMClient` پرسید:
-  1. «الان این چیو ایمپلیمنت کرده؟ اینترفیس داره؟» ← منتور مفهوم `Protocol` و Structural Typing (پیاده‌سازی ضمنی در برابر `implements` صریح در [[Kotlin]]) را توضیح داد.
+  1. «الان این چیو ایمپلیمنت کرده؟ اینترفیس داره؟» ← منتور مفهوم `Protocol` و Structural Typing (پیاده‌سازی ضمنی در برابر `implements` صریح در Kotlin) را توضیح داد.
   2. «`...` زیر `async def generate(...)` چیه؟» ← منتور مفهوم **Ellipsis** به‌عنوان placeholder برای تعریف Contract بدون بدنه را توضیح داد.
-- در گفت‌وگوی دوم، منتور کل معماری Session 21، مقایسه با Repository/DataSource در [[Android]] و لیست کامل Production Concerns (Retry، Timeout، Rate Limit، Logging، Token tracking، Provider fallback، Mock در تست، تغییر مدل/provider، Evaluation) را جمع‌بندی کرد.
+- در گفت‌وگوی دوم، منتور کل معماری Session 21، مقایسه با Repository/DataSource در Android و لیست کامل Production Concerns (Retry، Timeout، Rate Limit، Logging، Token tracking، Provider fallback، Mock در تست، تغییر مدل/provider، Evaluation) را جمع‌بندی کرد.
 - **Status:** طبق جمع‌بندی گفت‌وگوی دوم، «تقریباً تکمیل شده» و گام بعدی در roadmap، **Real LLM API Integration** (حرکت از `MockLLMClient` به Real LLM Provider) است.
 
 ## Key Takeaways
 
 - Business Logic (`ChatService`) باید به قرارداد `LLMClient(Protocol)` وابسته باشد، نه به SDK یک Provider خاص.
-- با [[Protocol]] در [[Python]]، سازگاری به‌صورت Structural Typing بررسی می‌شود و `...` (Ellipsis) نشان‌دهنده متد بدون پیاده‌سازی در قرارداد است.
+- با Protocol در Python، سازگاری به‌صورت Structural Typing بررسی می‌شود و `...` (Ellipsis) نشان‌دهنده متد بدون پیاده‌سازی در قرارداد است.
 - ترکیب `FastAPI + JWT + Pydantic + Depends + ChatService + LLMClient` یک Backend آماده Production و آماده ورود به Phase 2 (LLM Engineering) می‌سازد.
 
 ## Review Questions
@@ -256,6 +264,8 @@ POST /chat → JWT Authentication → ChatRequest validation → ChatService →
 4. جریان کامل یک درخواست `POST /chat` از Client تا پاسخ نهایی شامل چه لایه‌هایی است؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_04_type_hints_pyright]]
 - [[Session_17_llm_api_model_interaction]]

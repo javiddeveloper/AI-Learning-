@@ -1,7 +1,15 @@
 ---
 title: "Session 07 — Exceptions, Context Managers, Decorators & Configuration"
 session: 7
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 07"
+  - "Exceptions, Context Managers, Decorators & Configuration"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_06_modules_packages_uv]]"
+next: "[[Session_08_async_python_asyncio]]"
 tags:
   - ai-learning
   - session
@@ -17,11 +25,11 @@ tags:
 
 ## Learning Objectives
 
-- طراحی سلسله‌مراتب [[Custom Exceptions]] به‌جای استفاده از `Exception` عمومی
+- طراحی سلسله‌مراتب [[Exception Handling|Custom Exceptions]] به‌جای استفاده از `Exception` عمومی
 - استفاده دقیق از ساختار `try / except / else / finally`
 - درک مفهومی و عملی [[Context Managers]] (`with`، `@contextmanager` و `yield`)
 - درک مفهومی و عملی [[Decorators]] (`wrapper`، `*args`، `**kwargs` و `functools.wraps`)
-- مدیریت [[Configuration]] و فایل `.env` با `pydantic-settings`
+- مدیریت [[pydantic-settings|Configuration]] و فایل `.env` با `pydantic-settings`
 
 ## Concepts
 
@@ -387,6 +395,8 @@ Payment rejected: Insufficient balance: 800.0
 5. تفاوت `os.getenv()` با `pydantic-settings` در مدیریت تنظیمات پروژه چیست؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_06_modules_packages_uv]]
 - [[Session_08_async_python_asyncio]]

@@ -1,7 +1,15 @@
 ---
 title: "Session 15 — Python Type System & Generics"
 session: 15
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 15"
+  - "Python Type System & Generics"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_14_redis_basics_caching]]"
+next: "[[Session_16_packaging_project_structure]]"
 tags:
   - ai-learning
   - session
@@ -17,7 +25,7 @@ tags:
 
 ## Learning Objectives
 
-- درک عمیق [[TypeVar]] و [[Generic]] برای نوشتن کلاس‌ها و توابع قابل استفاده مجدد با Typeهای مختلف
+- درک عمیق [[Generics|TypeVar]] و [[Generics|Generic]] برای نوشتن کلاس‌ها و توابع قابل استفاده مجدد با Typeهای مختلف
 - ساخت مدل Generic `Result[T]` هم با [[Dataclasses|dataclass]] و هم با [[Pydantic]] `BaseModel`
 - تفکیک دقیق کاربرد `dataclass` از `BaseModel` در طراحی Generic Models برای [[FastAPI]]
 - درک دقیق تفاوت `self` و `cls` و کاربرد `@classmethod` در [[Python]]
@@ -25,9 +33,9 @@ tags:
 
 ## Concepts
 
-### 1. [[TypeVar]] و توابع Generic
+### 1. TypeVar و توابع Generic
 
-در [[Python]]، با [[TypeVar]] یک متغیر نوع (Type Variable) تعریف می‌کنیم که مثل یک placeholder برای Type عمل می‌کند و توسط [[Pyright]] از روی ورودی استنباط (infer) می‌شود:
+در [[Python]]، با [[Generics|TypeVar]] یک متغیر نوع (Type Variable) تعریف می‌کنیم که مثل یک placeholder برای Type عمل می‌کند و توسط [[Pyright]] از روی ورودی استنباط (infer) می‌شود:
 
 ```python
 from typing import TypeVar
@@ -123,10 +131,10 @@ class User:
 
 > نکته: `self` و `cls` کلمات رزروشده [[Python]] نیستند، بلکه قرارداد رایج و استاندارد هستند.
 
-### 5. `dataclass` در برابر [[Pydantic]] `BaseModel` برای Generic
+### 5. `dataclass` در برابر Pydantic `BaseModel` برای Generic
 
 - **`@dataclass` + `Generic[T]`:** مناسب برای ساختار داده داخلی (Domain / Internal Data Structure)؛ validation جدی در Runtime انجام نمی‌دهد.
-- **`BaseModel` + `Generic[T]`:** مدل معتبرسازی‌شده با قابلیت Validation، Parsing، Serialization، تولید JSON و سازگاری کامل با [[FastAPI]] و OpenAPI.
+- **`BaseModel` + `Generic[T]`:** مدل معتبرسازی‌شده با قابلیت Validation، Parsing، Serialization، تولید [[JSON]] و سازگاری کامل با [[FastAPI]] و OpenAPI.
 
 در [[Pydantic]] v2 برای ساخت Generic Model نیازی به `GenericModel` قدیمی نیست؛ همین `class Result(BaseModel, Generic[T]):` روش مدرن است.
 
@@ -195,14 +203,14 @@ class Failure(BaseModel):
 
 ## Connection to Existing Knowledge
 
-- `def first(items: list[T]) -> T` در [[Python]] معادل `fun <T> first(items: List<T>): T` در [[Kotlin]] است.
+- `def first(items: list[T]) -> T` در Python معادل `fun <T> first(items: List<T>): T` در [[Kotlin]] است.
 - `class Result(Generic[T])` شبیه `class Result<T>(val data: T?)` در [[Kotlin]] است.
-- `self` ≈ `this` در [[Kotlin]] و `cls` ≈ خود کلاس در بافت static/class-level.
-- برخلاف [[Kotlin]]، Type Annotationها در [[Python]] به‌تنهایی در Runtime جلوی ارسال مقدار اشتباه را نمی‌گیرند؛ این کار یا با Static Analysis ([[Pyright]]) انجام می‌شود یا در Runtime با [[Pydantic]].
+- `self` ≈ `this` در Kotlin و `cls` ≈ خود کلاس در بافت static/class-level.
+- برخلاف Kotlin، Type Annotationها در Python به‌تنهایی در Runtime جلوی ارسال مقدار اشتباه را نمی‌گیرند؛ این کار یا با Static Analysis ([[Pyright]]) انجام می‌شود یا در Runtime با Pydantic.
 
 ## Practical Examples
 
-### استفاده از `Result[User]` در [[FastAPI]]
+### استفاده از `Result[User]` در FastAPI
 
 ```python
 from typing import Generic, TypeVar
@@ -268,7 +276,7 @@ class ChatResponse(BaseModel):
 ## Common Mistakes
 
 - قاطی‌کردن سه مفهوم `T` (Type)، `self` (Instance) و `cls` (Class).
-- استفاده از `GenericModel` قدیمی در [[Pydantic]] v2 به‌جای ارث‌بری مستقیم از `(BaseModel, Generic[T])`.
+- استفاده از `GenericModel` قدیمی در Pydantic v2 به‌جای ارث‌بری مستقیم از `(BaseModel, Generic[T])`.
 - فرض اینکه `dataclass` مثل `BaseModel` در زمان اجرا ورودی‌ها را validate و parse می‌کند.
 - اجازه دادن به وضعیت نامعتبر در `Result` (هم `data` و هم `error` همزمان مقدار بگیرند).
 
@@ -282,24 +290,26 @@ class ChatResponse(BaseModel):
 ## My Answers and Review
 
 - کاربر از منتور خواست تمرین را حل کند، سپس درباره خط‌به‌خط سینتکس کد، علت استفاده از `dataclass` به‌جای `BaseModel`، و تفاوت `self` و `cls` سؤال پرسید.
-- سپس کاربر خواست کل مبحث دوباره با [[Pydantic]] `BaseModel` آموزش داده شود که منتور آن را با مثال‌های `User`، `Result[list[User]]`، [[FastAPI]] `response_model` و `Success`/`Failure` توضیح داد.
+- سپس کاربر خواست کل مبحث دوباره با Pydantic `BaseModel` آموزش داده شود که منتور آن را با مثال‌های `User`، `Result[list[User]]`، FastAPI `response_model` و `Success`/`Failure` توضیح داد.
 - **Status:** `PRACTICING` (طبق نظر منتور در پایان جلسه، هنوز `COMPLETED` نیست و نیاز به یک مرحله عملی با Generic + Pydantic + FastAPI + Literal + Union/Discriminated Union دارد).
 
 ## Key Takeaways
 
 - `T = TypeVar("T")` و `class Result(Generic[T])` اجازه می‌دهند یک کلاس را برای Typeهای مختلف بنویسیم.
 - `T` یعنی Type، `self` یعنی Instance فعلی، و `cls` یعنی خود Class در `@classmethod`.
-- در [[Pydantic]] v2 از `class Result(BaseModel, Generic[T]):` استفاده می‌شود و برای API Contractها در [[FastAPI]] مناسب‌تر از `dataclass` است.
+- در Pydantic v2 از `class Result(BaseModel, Generic[T]):` استفاده می‌شود و برای API Contractها در FastAPI مناسب‌تر از `dataclass` است.
 - جداسازی `Success[T]` و `Failure` با `Literal` از حالت‌های نامعتبر جلوگیری می‌کند.
 
 ## Review Questions
 
 1. تفاوت دقیق `T`، `self` و `cls` در `class Result(BaseModel, Generic[T])` چیست؟
 2. چرا استفاده از `return cls(data=data)` در `@classmethod` بهتر از `return Result(data=data)` است؟
-3. چه زمانی برای یک کلاس Generic از `dataclass` و چه زمانی از [[Pydantic]] `BaseModel` استفاده می‌کنیم؟
+3. چه زمانی برای یک کلاس Generic از `dataclass` و چه زمانی از Pydantic `BaseModel` استفاده می‌کنیم؟
 4. طراحی `Result(data: T | None = None, error: str | None = None)` چه ضعفی دارد و چگونه با `Success[T]` و `Failure` حل می‌شود؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_04_type_hints_pyright]]
 - [[Session_13_dataclasses_domain_models]]

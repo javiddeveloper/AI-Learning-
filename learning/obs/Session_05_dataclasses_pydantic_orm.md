@@ -1,7 +1,15 @@
 ---
 title: "Session 05 — Dataclasses, Pydantic & ORM Models"
 session: 5
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: practicing
+aliases:
+  - "Session 05"
+  - "Dataclasses, Pydantic & ORM Models"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_04_type_hints_pyright]]"
+next: "[[Session_06_modules_packages_uv]]"
 tags:
   - ai-learning
   - session
@@ -19,7 +27,7 @@ tags:
 
 - تفکیک دقیق سه مدل رایج در [[Python]] Backend: [[Dataclasses|dataclass]]، [[Pydantic]] `BaseModel` و [[SQLAlchemy]] ORM Model
 - درک مسئولیت هر مدل در معماری لایه‌ای (API Boundary، Domain / Business Logic و Database Persistence)
-- طراحی جریان تبدیل داده از ورودی JSON به مدل اعتبارسنجی‌شده، مدل دامنه و مدل دیتابیس
+- طراحی جریان تبدیل داده از ورودی [[JSON]] به مدل اعتبارسنجی‌شده، مدل دامنه و مدل دیتابیس
 - شناخت تفاوت API قدیمی و جدید در Pydantic (`@validator` در برابر `field_validator`) و SQLAlchemy (`declarative_base` در برابر `DeclarativeBase` و `Mapped`)
 
 ## Concepts
@@ -158,7 +166,7 @@ PostgreSQL
 
 ## Why It Matters
 
-در Backend و به‌خصوص [[FastAPI]]، یکی‌فرض‌کردن مدل API، مدل دامنه و مدل دیتابیس باعث coupling شدید و آسیب‌پذیری در مرز ورود داده می‌شود. در [[AI Engineering]] نیز خروجی [[LLM]] می‌تواند غیرقابل‌اعتماد باشد و باید پیش از ورود به Business Logic از مرز اعتبارسنجی [[Pydantic]] عبور کند:
+در Backend و به‌خصوص [[FastAPI]]، یکی‌فرض‌کردن مدل API، مدل دامنه و مدل دیتابیس باعث coupling شدید و آسیب‌پذیری در مرز ورود داده می‌شود. در [[AI Engineering]] نیز خروجی [[LLM]] می‌تواند غیرقابل‌اعتماد باشد و باید پیش از ورود به Business Logic از مرز اعتبارسنجی Pydantic عبور کند:
 
 ```text
 LLM
@@ -219,8 +227,8 @@ invalid_request_data = {
 
 ## Production Considerations
 
-- از **[[Pydantic]] v2** (`field_validator`) به‌جای API قدیمی v1 (`@validator`) استفاده کن.
-- از **[[SQLAlchemy]] 2.x** (`DeclarativeBase`، `Mapped[T]` و `mapped_column()`) به‌جای `declarative_base()` و `Column()` قدیمی استفاده کن.
+- از **Pydantic v2** (`field_validator`) به‌جای API قدیمی v1 (`@validator`) استفاده کن.
+- از **SQLAlchemy 2.x** (`DeclarativeBase`، `Mapped[T]` و `mapped_column()`) به‌جای `declarative_base()` و `Column()` قدیمی استفاده کن.
 - برای مبلغ در سیستم‌های مالی و پرداخت، `float` مناسب نیست (خطای دقت اعشاری مانند `0.1 + 0.2`)؛ باید از `Decimal` یا ذخیره به‌صورت `int` در کوچک‌ترین واحد پول (مثلاً `250000 IRR`) استفاده کرد.
 - قرار دادن متدهای تبدیل مثل `PaymentRequest.to_payment()` روی خود مدل‌ها برای پروژه آموزشی قابل قبول است، اما در Production بهتر است تبدیل بین لایه‌ها در یک **Service / Mapper** جداگانه انجام شود تا با رشد تعداد requestها و domain objectها، coupling مدل‌ها بالا نرود.
 
@@ -282,6 +290,8 @@ invalid_request_data = {
 5. چرا در معماری Production بهتر است تبدیل `PaymentRequest → Payment` در یک Mapper یا Service جداگانه باشد؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_04_type_hints_pyright]]
 - [[Session_06_modules_packages_uv]]

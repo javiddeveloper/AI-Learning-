@@ -1,7 +1,15 @@
 ---
 title: "Session 06 — Modules, Packages & uv"
 session: 6
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 06"
+  - "Modules, Packages & uv"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_05_dataclasses_pydantic_orm]]"
+next: "[[Session_07_exceptions_context_managers_decorators_config]]"
 tags:
   - ai-learning
   - session
@@ -18,7 +26,7 @@ tags:
 ## Learning Objectives
 
 - سازمان‌دهی پروژه [[Python]] با ساختار استاندارد `src` layout
-- درک تفاوت [[Python Modules|Module]] و [[Python Packages|Package]] و نقش `__init__.py` و `__all__`
+- درک تفاوت [[Modules & Packages|Module]] و [[Modules & Packages|Package]] و نقش `__init__.py` و `__all__`
 - استفاده درست از Absolute Import و Relative Import و جلوگیری از Circular Dependency
 - تسلط بر workflow مدرن مدیریت محیط و وابستگی با [[uv]]، `pyproject.toml` و `uv.lock`
 - درک دقیق تفاوت `pip + requirements.txt` با `uv + pyproject.toml + uv.lock`
@@ -117,7 +125,7 @@ main
 
 ## Connection to Existing Knowledge
 
-تشبیه به [[Android]] و Gradle (از نظر mental model):
+تشبیه به [[Kotlin|Android]] و Gradle (از نظر mental model):
 
 ```text
 Android:
@@ -318,6 +326,8 @@ uv run python main.py
 5. چگونه از ایجاد Circular Dependency بین `models` و `services` جلوگیری کنیم؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_05_dataclasses_pydantic_orm]]
 - [[Session_07_exceptions_context_managers_decorators_config]]

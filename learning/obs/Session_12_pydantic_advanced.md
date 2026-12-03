@@ -1,7 +1,15 @@
 ---
 title: "Session 12 — Pydantic Advanced"
 session: 12
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 12"
+  - "Pydantic Advanced"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_11_pydantic_validation]]"
+next: "[[Session_13_dataclasses_domain_models]]"
 tags:
   - ai-learning
   - session
@@ -140,7 +148,7 @@ class ChatService:
 
 ## Why It Matters
 
-تفکیک Request Model، Service Layer و Response Model پایه معماری [[AI Engineering]] برای [[LLM]] API، Structured Output و Tool Calling است:
+تفکیک Request Model، Service Layer و Response Model پایه معماری [[AI Engineering]] برای [[LLM]] API، Structured Output و [[Tool Calling]] است:
 
 ```text
 HTTP Request
@@ -159,7 +167,7 @@ HTTP Response
 ## Connection to Existing Knowledge
 
 - `model_dump()` از نظر کاربرد شبیه تبدیل `data class` در [[Kotlin]] به ساختار قابل ارسال است.
-- معماری لایه‌ای با `Application / Service` شبیه الگوی رایج در [[Android]] است:
+- معماری لایه‌ای با `Application / Service` شبیه الگوی رایج در [[Kotlin|Android]] است:
 
 ```text
 FastAPI Endpoint  ≈  UI / Controller
@@ -227,7 +235,7 @@ Client JSON → FastAPI → ChatRequest (Nested validation روی request.user) 
 ## Production Considerations
 
 - همیشه از `response_model` جداگانه استفاده کن تا فیلدهای داخلی یا حساس (مثل `password`، tokenها یا متادیتای داخلی) به‌اشتباه در خروجی API نشت نکنند؛ این یک **Security Boundary** است.
-- در [[FastAPI]] استفاده از Service Layer اجباری نیست، اما در سیستم‌های Production برای تفکیک منطق کسب‌وکار از لایه HTTP و سهولت تست و تزریق وابستگی (Dependency Injection) بسیار مفید است.
+- در [[FastAPI]] استفاده از Service Layer اجباری نیست، اما در سیستم‌های Production برای تفکیک منطق کسب‌وکار از لایه HTTP و سهولت تست و تزریق وابستگی ([[Dependency Injection]]) بسیار مفید است.
 
 ## Common Mistakes
 
@@ -241,14 +249,14 @@ Client JSON → FastAPI → ChatRequest (Nested validation روی request.user) 
 ## My Answers and Review
 
 - طبق قانون جلسه قبل، تمرین توسط منتور حل و توضیح داده شد.
-- کاربر درباره مفهوم و نقش `Application / Service` در نمودار معماری سؤال پرسید که با مثال `ChatService` و مقایسه با `ViewModel / UseCase / Repository` در [[Android]] توضیح داده شد.
+- کاربر درباره مفهوم و نقش `Application / Service` در نمودار معماری سؤال پرسید که با مثال `ChatService` و مقایسه با `ViewModel / UseCase / Repository` در [[Kotlin|Android]] توضیح داده شد.
 - **Status:** `COMPLETED` (پوشش کامل Nested Models، Defaults، Serialization، `model_dump()`، `model_dump_json()`، Request/Response Models و `response_model`).
 
 ## Key Takeaways
 
 - Nested Models اعتبارسنجی ساختارهای JSON پیچیده و تودرتو را خودکار می‌کنند.
 - `model_dump()` مدل را به `dict` و `model_dump_json()` آن را به رشته JSON تبدیل می‌کند.
-- `response_model` در [[FastAPI]] خروجی API را فیلتر می‌کند و به‌عنوان Security Boundary عمل می‌کند.
+- `response_model` در FastAPI خروجی API را فیلتر می‌کند و به‌عنوان Security Boundary عمل می‌کند.
 - لایه `Application / Service` منطق اصلی برنامه را از جزئیات HTTP جدا می‌کند.
 
 ## Review Questions
@@ -259,6 +267,8 @@ Client JSON → FastAPI → ChatRequest (Nested validation روی request.user) 
 4. نقش لایه `Application / Service` بین FastAPI Endpoint و LLM Provider چیست؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_11_pydantic_validation]]
 - [[Session_13_dataclasses_domain_models]]

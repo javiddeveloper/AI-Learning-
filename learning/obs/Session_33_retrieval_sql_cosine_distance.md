@@ -1,7 +1,15 @@
 ---
 title: "Session 33 — Retrieval, SQL & Cosine Distance in pgvector"
 session: 33
+phase: "Phase 4 — Embeddings, Vector Search & RAG"
 type: learning-session
+status: in-progress
+aliases:
+  - "Session 33"
+  - "Retrieval, SQL & Cosine Distance in pgvector"
+moc: "[[MOC_Phase_4_Embeddings_RAG]]"
+prev: "[[Session_32_rag_ingestion_pipeline]]"
+next: "[[Session_34_reranking_advanced_retrieval]]"
 tags:
   - ai-learning
   - session
@@ -20,8 +28,8 @@ tags:
 
 - خواندن و درک خط‌به‌خط کوئری SQL مرحله [[Retrieval]] در `postgres_store.py` (شامل `SELECT`، Alias، `INNER JOIN`، `WHERE`، `CAST`، `ORDER BY` و `LIMIT`)
 - استفاده امن از پارامترهای کوئری در [[SQLAlchemy]] (`:query_vector`، `:tenant_id`، `:top_k`) برای جلوگیری از SQL Injection
-- درک دقیق رابطه [[Cosine Similarity]] و [[Cosine Distance]] و عملگرهای مقایسه بردار در [[pgvector]] (`<=>`، `<->`، `<#>`)
-- محاسبه مرحله‌به‌مرحله و دستی `Dot Product`، طول بردار (Norm)، [[Cosine Similarity]] و [[Cosine Distance]]
+- درک دقیق رابطه [[Cosine Similarity]] و [[Cosine Similarity|Cosine Distance]] و عملگرهای مقایسه بردار در [[pgvector]] (`<=>`، `<->`، `<#>`)
+- محاسبه مرحله‌به‌مرحله و دستی `Dot Product`، طول بردار (Norm)، [[Cosine Similarity]] و Cosine Distance
 
 ## Concepts
 
@@ -33,11 +41,11 @@ tags:
 - **`FROM` و `INNER JOIN`:** یک `Document` می‌تواند چندین `Chunk` داشته باشد (رابطه `One-to-Many`). با `INNER JOIN documents AS d ON d.id = c.document_id` هر Chunk به Document متناظرش وصل می‌شود تا `source_name` قابل بازیابی باشد؛ فقط ردیف‌هایی که در هر دو جدول تطبیق دارند برگردانده می‌شوند.
 - **`WHERE` و `CAST`:** شرط `WHERE c.tenant_id = CAST(:tenant_id AS uuid)` داده‌ها را در خود دیتابیس به Tenant مجاز محدود می‌کند (تبدیل نوع به `uuid` با `CAST`).
 - **محاسبه فاصله برداری:** `c.embedding <=> CAST(:query_vector AS vector) AS distance` فاصله کسینوسی هر Chunk با بردار پرسش را محاسبه می‌کند.
-- **`ORDER BY distance ASC`:** مرتب‌سازی صعودی از کوچک به بزرگ؛ چون در [[Cosine Distance]] عدد کمتر یعنی شباهت بیشتر.
+- **`ORDER BY distance ASC`:** مرتب‌سازی صعودی از کوچک به بزرگ؛ چون در Cosine Distance عدد کمتر یعنی شباهت بیشتر.
 - **`LIMIT :top_k`:** بازگرداندن فقط `k` نتیجه برتر (`Top-K Retrieval`).
 - **پارامترهای `:` (Parameterized Query):** مقادیر `:query_vector`، `:tenant_id` و `:top_k` هنگام اجرا از طریق [[SQLAlchemy]] به کوئری متصل می‌شوند و از تزریق مستقیم ورودی کاربر به متن SQL (SQL Injection) جلوگیری می‌کنند.
 
-### 2. [[Cosine Similarity]] در مقابل [[Cosine Distance]]
+### 2. Cosine Similarity در مقابل Cosine Distance
 
 رابطه این دو معیار:
 $$\text{Cosine Distance} = 1 - \text{Cosine Similarity}$$
@@ -52,7 +60,7 @@ $$\text{Cosine Distance} = 1 - \text{Cosine Similarity}$$
 
 نکته کلیدی: Cosine به **زاویه** توجه می‌کند، نه طول بردار. برای مثال دو بردار `A = [1, 2]` و `B = [2, 4]` طول متفاوت اما جهت یکسان دارند، پس `Cosine Similarity = 1` و `Cosine Distance = 0` است.
 
-### 3. عملگرهای مقایسه بردار در [[pgvector]]
+### 3. عملگرهای مقایسه بردار در pgvector
 
 | عملگر | مفهوم |
 | --- | --- |
@@ -92,7 +100,7 @@ $$1 - 0.998 = 0.002$$
 
 ## Why It Matters
 
-لایه [[Retrieval]] قلب تپنده هر سیستم [[RAG]] است. تسلط بر کوئری SQL بازیابی، `JOIN` بین اسناد و قطعات، فیلتر امنیتی `tenant_id` در سطح دیتابیس و درک دقیق ریاضیات [[Cosine Distance]] باعث می‌شود بتوانی رفتار جست‌وجوی برداری را دیباگ، بهینه‌سازی و ایمن کنی.
+لایه [[Retrieval]] قلب تپنده هر سیستم [[RAG]] است. تسلط بر کوئری SQL بازیابی، `JOIN` بین اسناد و قطعات، فیلتر امنیتی `tenant_id` در سطح دیتابیس و درک دقیق ریاضیات Cosine Distance باعث می‌شود بتوانی رفتار جست‌وجوی برداری را دیباگ، بهینه‌سازی و ایمن کنی.
 
 ## Connection to Existing Knowledge
 
@@ -184,7 +192,7 @@ USING hnsw (embedding vector_cosine_ops);
 
 - **بازخوردها و درخواست‌های کاربر در جلسه:**
   1. کاربر اعلام کرد کوئری SQL را متوجه نشده و نیاز به تمرین روی مباحث SQL و نمایش مستقیم کوئری در چت دارد ← منتور کل کوئری `postgres_store.py` را بخش‌به‌بخش با مثال جدول توضیح داد.
-  2. کاربر خواست [[Cosine Distance]] در [[pgvector]] بیشتر توضیح داده شود ← منتور تفاوت Similarity/Distance، عملگرهای `<=>`، `<->`، `<#>` و نکات Production را شرح داد.
+  2. کاربر خواست Cosine Distance در [[pgvector]] بیشتر توضیح داده شود ← منتور تفاوت Similarity/Distance، عملگرهای `<=>`، `<->`، `<#>` و نکات Production را شرح داد.
   3. کاربر اعلام کرد محاسبات عددی را متوجه نشده ← منتور محاسبات `Dot Product`، طول بردار، `Cosine Similarity` و `Cosine Distance` را مرحله‌به‌مرحله و با اعداد دقیق توضیح داد و تمرین ساده محاسبه `Dot Product` را مطرح کرد.
 - **پاسخ به تمرین‌ها:** کاربر هنوز به تمرین‌های SQL، Cosine Distance و محاسبه Dot Product پاسخ نداده است.
 - **Status:** `IN_PROGRESS` — توضیح خط‌به‌خط SQL و محاسبات Cosine Distance انجام شد؛ پاسخ به تمرین‌های مفهومی/محاسباتی و تأیید اجرای تست‌های Session 33 باقی مانده است.
@@ -198,12 +206,14 @@ USING hnsw (embedding vector_cosine_ops);
 ## Review Questions
 
 1. در کوئری Retrieval، نقش `INNER JOIN documents AS d ON d.id = c.document_id` چیست؟
-2. چرا در [[pgvector]] نتایج `c.embedding <=> CAST(:query_vector AS vector)` را با `ASC` مرتب می‌کنیم؟
-3. تفاوت عملگرهای `<=>`، `<->` و `<#>` در [[pgvector]] چیست؟
+2. چرا در pgvector نتایج `c.embedding <=> CAST(:query_vector AS vector)` را با `ASC` مرتب می‌کنیم؟
+3. تفاوت عملگرهای `<=>`، `<->` و `<#>` در pgvector چیست؟
 4. حاصل `Dot Product` دو بردار `A = [0.5, 0.2, 0.3]` و `B = [0.4, 0.1, 0.2]` چقدر است؟
 5. چرا تعیین یک Threshold ثابت (مثلاً `0.7`) برای همه پروژه‌های [[RAG]] بدون ارزیابی داده واقعی اشتباه است؟
 
 ## Related Notes
+
+- [[MOC_Phase_4_Embeddings_RAG]]
 
 - [[Session_31_vector_search_postgresql_pgvector]]
 - [[Session_32_rag_ingestion_pipeline]]

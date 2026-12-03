@@ -1,8 +1,18 @@
 ---
 title: "Session 04 — Type Hints & Pyright"
 session: 4
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 04"
+  - "Type Hints & Pyright"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_03_functions_and_modules]]"
+next: "[[Session_05_dataclasses_pydantic_orm]]"
 tags:
+  - ai-learning
+  - session
   - python
   - typing
   - pyright
@@ -19,20 +29,20 @@ tags:
 - تعریف مقادیر محدود با `Literal` و ساختار Dictionary با `TypedDict`
 - تعریف قرارداد تابع با `Callable` و قرارداد رفتاری با `Protocol`
 - تفکیک Static Type Checking از Runtime Validation
-- آشنایی عملی با Pyright و تنظیم آن در `pyproject.toml`
+- آشنایی عملی با [[Pyright]] و تنظیم آن در `pyproject.toml`
 
 ## Concepts
 
 ### 1. Type Annotations
 
-در Python می‌توان نوع مورد انتظار پارامترها و مقدار بازگشتی را مشخص کرد:
+در [[Python]] می‌توان نوع مورد انتظار پارامترها و مقدار بازگشتی را مشخص کرد:
 
 ```python
 def add(a: int, b: int) -> int:
     return a + b
 ```
 
-`a: int` و `b: int` نوع پارامترها و `-> int` نوع خروجی را annotation می‌کنند. برخلاف Kotlin، این annotationها به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند.
+`a: int` و `b: int` نوع پارامترها و `-> int` نوع خروجی را annotation می‌کنند. برخلاف [[Kotlin]]، این annotationها به‌تنهایی در Runtime نوع ورودی را enforce نمی‌کنند.
 
 ### 2. Nullable Types و Union
 
@@ -149,7 +159,7 @@ def process_payment(processor: PaymentProcessor) -> bool:
 ### 9. Static Type Checking در برابر Runtime Validation
 
 - **Pyright:** کد را بدون اجرای برنامه تحلیل می‌کند و ناسازگاری‌های type را هنگام توسعه پیدا می‌کند.
-- **Pydantic:** داده را در زمان اجرای برنامه validate و در صورت نیاز parse می‌کند؛ برای مثال در مرز دریافت JSON از Client.
+- **[[Pydantic]]:** داده را در زمان اجرای برنامه validate و در صورت نیاز parse می‌کند؛ برای مثال در مرز دریافت [[JSON]] از Client.
 - این دو مکمل‌اند، نه جایگزین یکدیگر. Type Annotation به‌تنهایی ورودی نامعتبر شبکه را امن نمی‌کند.
 
 جریان ذهنی:
@@ -170,7 +180,7 @@ Type contracts خطاهای ناشی از فرض اشتباه درباره ور�
 
 | Python | نزدیک‌ترین مفهوم در Kotlin/Java |
 |---|---|
-| `str | None` | `String?` |
+| `str \| None` | `String?` |
 | `list[str]` | `List<String>` |
 | `dict[int, str]` | `Map<Int, String>` |
 | `TypeVar` | Generic type parameter |
@@ -189,7 +199,7 @@ Type contracts خطاهای ناشی از فرض اشتباه درباره ور�
 3. تابع Generic به نام `first(items)` با `TypeVar` و مدیریت لیست خالی از طریق `ValueError`.
 4. تابع `run_operation` با `Callable[[float, float], float]` و عملیات جمع، ضرب و تقسیم.
 5. `PaymentProcessor(Protocol)` با متد `process() -> bool`.
-6. دو implementation به نام‌های `CardPayment` و `CashPayment` بدون inheritance صریح از Protocol.
+6. دو implementation به نام‌های `CardPayment` و `CashPayment` بدون inheritance صریح از [[Protocol]].
 7. تابع `process_payment(processor: PaymentProcessor)` و مثال ترکیبی از کاربران و پرداخت‌ها.
 
 نمونه استفاده از Generic:
@@ -203,7 +213,7 @@ first_str = first(["apple", "banana", "cherry"])
 
 ## Production Considerations
 
-- Type Hints را قرارداد کد بدان، نه جایگزین اعتبارسنجی داده خارجی.
+- [[Type Hints]] را قرارداد کد بدان، نه جایگزین اعتبارسنجی داده خارجی.
 - در مرز API از ابزار Runtime Validation مانند Pydantic استفاده کن.
 - از `Protocol` برای وابستگی به قابلیت موردنیاز به‌جای کلاس concrete استفاده کن؛ این کار تست با fake implementation را ساده‌تر می‌کند.
 - برای کد جدید از built-in generics مانند `list[T]` استفاده کن.
@@ -268,5 +278,7 @@ uv run pyright main.py
 
 ## Related Notes
 
-- [[Session_03_functions_oop]]
+- [[MOC_Phase_1_Python_Backend]]
+
+- [[Session_03_functions_and_modules]]
 - [[Session_05_dataclasses_pydantic_orm]]

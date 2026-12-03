@@ -1,7 +1,15 @@
 ---
 title: "Session 13 — Python dataclass & Domain Models"
 session: 13
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 13"
+  - "Python dataclass & Domain Models"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_12_pydantic_advanced]]"
+next: "[[Session_14_redis_basics_caching]]"
 tags:
   - ai-learning
   - session
@@ -97,7 +105,7 @@ class ShoppingCart:
 
 ## Why It Matters
 
-در سیستم‌های Backend و [[AI Engineering]]، [[Pydantic]] برای مرز سیستم (API، JSON، ورودی خارجی) ایده‌آل است؛ اما درون Business Logic همیشه به سربار Validation مربوط به HTTP و JSON نیاز نداریم. در این لایه `dataclass` سبک‌تر، ساده‌تر و مناسب‌تر برای Domain Model است:
+در سیستم‌های Backend و [[AI Engineering]]، [[Pydantic]] برای مرز سیستم (API، [[JSON]]، ورودی خارجی) ایده‌آل است؛ اما درون Business Logic همیشه به سربار Validation مربوط به HTTP و JSON نیاز نداریم. در این لایه `dataclass` سبک‌تر، ساده‌تر و مناسب‌تر برای Domain Model است:
 
 ```text
 HTTP JSON
@@ -188,14 +196,14 @@ Payment(amount=100, currency='USD', status='pending')
 
 ## Production Considerations
 
-- از [[Pydantic]] در مرزهای ورود و خروج سیستم (HTTP Request/Response، خروجی LLM، ورودی‌های خارجی) و از `dataclass` برای مدل‌های سبک داخلی در Business Logic استفاده کن (به‌عنوان قاعده عملی، نه قانون مطلق).
+- از Pydantic در مرزهای ورود و خروج سیستم (HTTP Request/Response، خروجی [[LLM]]، ورودی‌های خارجی) و از `dataclass` برای مدل‌های سبک داخلی در Business Logic استفاده کن (به‌عنوان قاعده عملی، نه قانون مطلق).
 - برای Value Objectهایی مانند `Money` که نباید پس از ساخت تغییر کنند، از `@dataclass(frozen=True)` استفاده کن.
 - برای فیلدهای مجموعه‌ای با مقدار پیش‌فرض، همیشه از `field(default_factory=...)` استفاده کن.
 
 ## Common Mistakes
 
 - استفاده از مقدار پیش‌فرض mutable مستقیم مانند `items: list[str] = []` در `dataclass` به‌جای `field(default_factory=list)`.
-- انتظار Runtime Validation از `dataclass` صرفاً به خاطر داشتن Type Hints.
+- انتظار Runtime Validation از `dataclass` صرفاً به خاطر داشتن [[Type Hints]].
 - استفاده از `dataclass` به‌طور مستقیم به‌جای `Pydantic` برای دریافت داده خام از API خارجی.
 
 ## Exercises
@@ -217,7 +225,7 @@ Payment(amount=100, currency='USD', status='pending')
 - `@dataclass` ساخت Data Object را ساده می‌کند و `__init__` و `__repr__` را خودکار تولید می‌کند.
 - `@dataclass(frozen=True)` مدل Immutable می‌سازد.
 - `field(default_factory=list)` روش امن برای mutable default است.
-- قاعده عملی: داده خارجی ← [[Pydantic]] ← منطق دامنه ← `dataclass`.
+- قاعده عملی: داده خارجی ← Pydantic ← منطق دامنه ← `dataclass`.
 
 ## Review Questions
 
@@ -227,6 +235,8 @@ Payment(amount=100, currency='USD', status='pending')
 4. اگر به یک `dataclass` با فیلد `age: int` مقدار `"30"` بدهیم، در زمان اجرا چه اتفاقی می‌افتد؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_05_dataclasses_pydantic_orm]]
 - [[Session_12_pydantic_advanced]]

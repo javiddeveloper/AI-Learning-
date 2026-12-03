@@ -1,7 +1,15 @@
 ---
 title: "Session 35 — RAG Evaluation with RAGAS & Production Considerations"
 session: 35
+phase: "Phase 4 — Embeddings, Vector Search & RAG"
 type: learning-session
+status: in-progress
+aliases:
+  - "Session 35"
+  - "RAG Evaluation with RAGAS & Production Considerations"
+moc: "[[MOC_Phase_4_Embeddings_RAG]]"
+prev: "[[Session_34_reranking_advanced_retrieval]]"
+next: "[[Session_36_persian_enterprise_rag]]"
 tags:
   - ai-learning
   - session
@@ -24,7 +32,7 @@ tags:
 - درک چرایی و چگونگی ارزیابی سیستم [[RAG]] در Production با [[RAGAS]] و معیارهای `Context Precision`، `Context Recall`، `Faithfulness` و `Answer Relevancy`
 - شناخت ۵ ملاحظه کلیدی Production در ارزیابی RAG: `Regression`، `Cost`، `Latency`، `Reproducibility` و `Threshold`
 - تحلیل Trade-off بین معیارها (به‌ویژه چرایی حیاتی بودن `Context Recall` در دامنه‌هایی مانند بانکداری و خطر پاسخ وفادار اما ناقص)
-- درک جایگاه [[RAG Evaluation]] در چرخه CI/CD (`Golden Dataset → Evaluation → Baseline Comparison → Threshold Check → Deploy / Reject`)
+- درک جایگاه [[RAGAS|RAG Evaluation]] در چرخه CI/CD (`Golden Dataset → Evaluation → Baseline Comparison → Threshold Check → Deploy / Reject`)
 
 ## Concepts
 
@@ -150,7 +158,7 @@ evaluation_run = {
 
 - **تمرین تصمیم‌گیری Production (انجام‌شده در چت):** تحلیل سناریوی Reranker جدید با `Context Precision: 0.70 → 0.95`، `Context Recall: 0.90 → 0.60` و `Faithfulness: 0.80 → 0.92` در سیستم پاسخ‌گویی بانکی.
 - **سؤال باز مانده:** اگر `Retriever` فقط ۵ سند اول را برگرداند و سند ششم حاوی شرط اصلی وام باشد، آیا `Reranker` می‌تواند آن شرط را نجات دهد؟ چرا؟
-- **تمرین عملی (باقی‌مانده):** پیاده‌سازی و اجرای تست‌های ارزیابی [[RAG]] با [[RAGAS]].
+- **تمرین عملی (باقی‌مانده):** پیاده‌سازی و اجرای تست‌های ارزیابی [[RAG]] با RAGAS.
 
 ## My Answers and Review
 
@@ -161,8 +169,8 @@ evaluation_run = {
    - پاسخ کاربر: «نه اصلا به درد نمیخوره اصل کار همون recall هست»
    - بازخورد منتور: **دقیقاً؛ تصمیم درستی است. ✅** تأکید بر اینکه در این سناریو `Recall` معیار حیاتی است و نسخه جدید باید فعلاً `Reject` شود.
 3. **درخواست `/obs` و ثبت در GitHub:** کاربر خواست خروجی مستقیماً در مخزن Git باشد نه فایل دانلودی؛ منتور فایل `docs/learning/sessions/SESSION_35_RAG_EVALUATION_WITH_RAGAS.md` را در کامیت `4b640a79` ثبت کرد بدون آنکه `PROGRESS.md` یا `CURRENT_STATE.md` را تغییر دهد.
-- **بخش‌های باز مانده:** پاسخ به سؤال آخر (سند ششم و ناتوانی Reranker در نجات آن) و پیاده‌سازی و تست عملی [[RAGAS]].
-- **Status:** `IN_PROGRESS` — مفاهیم Production Considerations و تصمیم‌گیری مبتنی بر ریسک محصول (اهمیت Recall) درک شد، اما پیاده‌سازی و تست [[RAGAS]] هنوز انجام نشده است.
+- **بخش‌های باز مانده:** پاسخ به سؤال آخر (سند ششم و ناتوانی Reranker در نجات آن) و پیاده‌سازی و تست عملی RAGAS.
+- **Status:** `IN_PROGRESS` — مفاهیم Production Considerations و تصمیم‌گیری مبتنی بر ریسک محصول (اهمیت Recall) درک شد، اما پیاده‌سازی و تست RAGAS هنوز انجام نشده است.
 
 ## Key Takeaways
 
@@ -178,6 +186,8 @@ evaluation_run = {
 4. برای کنترل هزینه و زمان اجرای `LLM-as-a-Judge` روی ترافیک بالا چه راهکارهایی وجود دارد؟
 
 ## Related Notes
+
+- [[MOC_Phase_4_Embeddings_RAG]]
 
 - [[Session_08_async_python_asyncio]]
 - [[Session_26_llm_reliability_cost_latency]]

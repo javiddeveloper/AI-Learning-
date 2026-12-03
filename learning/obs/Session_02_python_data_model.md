@@ -1,24 +1,39 @@
 ---
 title: "Session 02 — Python Data Model"
 session: 2
-type: learning
-tags: [python, data-model, collections, ai-engineering, session-02]
+phase: "Phase 1 — Python & Backend"
+type: learning-session
+status: completed
+aliases:
+  - "Session 02"
+  - "Python Data Model"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_01_Python_Fundamentals]]"
+next: "[[Session_03_functions_and_modules]]"
+tags:
+  - ai-learning
+  - session
+  - python
+  - data-model
+  - collections
+  - ai-engineering
+  - session-02
 ---
 
-# Session 02 — [[Python Data Model]]
+# Session 02 — Python Data Model
 
-> [[Phase 1]] — [[Python]] & [[FastAPI]] Backend Foundation
+> [[MOC_Phase_1_Python_Backend|Phase 1]] — [[Python]] & [[FastAPI]] Backend Foundation
 
 ## Learning Objectives
 
 - شناخت ساختارهای داده‌ی اصلی در [[Python]]
-- درک تفاوت [[Mutable]] و [[Immutable]]
+- درک تفاوت [[Python|Mutable]] و Immutable
 - انتخاب درست بین `list`، `tuple`، `dict` و `set`
-- استفاده از [[Type Hint]] و نوشتن توابع ساده
+- استفاده از [[Type Hints|Type Hint]] و نوشتن توابع ساده
 
 ## Concepts
 
-### 1. [[Variables]] و [[Primitive Types]]
+### 1. Variables و Primitive Types
 
 ```python
 age: int = 25
@@ -34,7 +49,7 @@ active: bool = True
 val age: Int = 25
 ```
 
-### 2. [[list]]
+### 2. list
 
 `list` مجموعه‌ای مرتب و قابل تغییر (`Mutable`) است.
 
@@ -44,7 +59,7 @@ skills.append("Docker")
 skills[0] = "Java"
 ```
 
-### 3. [[tuple]]
+### 3. tuple
 
 `tuple` مجموعه‌ای مرتب و غیرقابل تغییر (`Immutable`) است.
 
@@ -70,7 +85,7 @@ resolution = (1920, 1080)
 - داده‌ای که ممکن است تغییر کند: معمولاً `list`
 - داده‌ی ثابت با ساختار مشخص: معمولاً `tuple`
 
-### 4. [[dict]]
+### 4. dict
 
 `dict` داده‌ها را به شکل `key -> value` نگه می‌دارد.
 
@@ -79,9 +94,9 @@ user = {"name": "Javid", "age": 30, "active": True}
 print(user["name"])
 ```
 
-در [[Backend]]، داده‌های [[JSON]] پس از parse شدن معمولاً به ساختارهایی شبیه `dict` تبدیل می‌شوند.
+در [[AI Engineering|Backend]]، داده‌های [[JSON]] پس از parse شدن معمولاً به ساختارهایی شبیه `dict` تبدیل می‌شوند.
 
-### 5. [[set]]
+### 5. set
 
 `set` فقط مقادیر یکتا را نگه می‌دارد.
 
@@ -98,7 +113,7 @@ skills = ["Python", "JavaScript", "Python", "Django"]
 unique_skills = list(dict.fromkeys(skills))
 ```
 
-### 6. [[Functions]]
+### 6. Functions
 
 ```python
 def add(a: int, b: int) -> int:
@@ -112,7 +127,7 @@ def print_user(name: str) -> None:
     print(name)
 ```
 
-### 7. [[f-string]]
+### 7. f-string
 
 ```python
 name = "Javid"
@@ -183,9 +198,9 @@ if __name__ == "__main__":
 
 ## Production Considerations
 
-### [[Any]] و Type Safety
+### Any و Type Safety
 
-`dict[str, Any]` انعطاف‌پذیر است، اما قرارداد داده را ضعیف می‌کند. در ادامه [[TypedDict]] را برای type checking و [[Pydantic]] را برای runtime validation یاد می‌گیریم.
+`dict[str, Any]` انعطاف‌پذیر است، اما قرارداد داده را ضعیف می‌کند. در ادامه [[Type Hints|TypedDict]] را برای type checking و [[Pydantic]] را برای runtime validation یاد می‌گیریم.
 
 ### حذف تکراری‌ها
 
@@ -255,15 +270,15 @@ unique_skills = list(dict.fromkeys(skills))
 ## Related Notes
 
 - [[Python]]
-- [[Python Data Model]]
-- [[Mutable]]
-- [[Immutable]]
-- [[Type Hint]]
-- [[TypedDict]]
+- [[Python|Python Data Model]]
+- [[Python|Mutable]]
+- [[Python|Immutable]]
+- [[Type Hints|Type Hint]]
+- [[Type Hints|TypedDict]]
 - [[Pydantic]]
 - [[FastAPI]]
 - [[JSON]]
-- [[Session 3]]
+- [[Session_03_functions_and_modules]]
 
 ---
 

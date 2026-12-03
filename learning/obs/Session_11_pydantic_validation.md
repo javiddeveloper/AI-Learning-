@@ -1,7 +1,15 @@
 ---
 title: "Session 11 — Pydantic & Request Validation"
 session: 11
+phase: "Phase 1 — Python & Backend"
 type: learning-session
+status: completed
+aliases:
+  - "Session 11"
+  - "Pydantic & Request Validation"
+moc: "[[MOC_Phase_1_Python_Backend]]"
+prev: "[[Session_10_fastapi_fundamentals]]"
+next: "[[Session_12_pydantic_advanced]]"
 tags:
   - ai-learning
   - session
@@ -25,7 +33,7 @@ tags:
 
 ### 1. Pydantic چیست؟
 
-[[Pydantic]] کتابخانه‌ای برای تعریف مدل داده و اعتبارسنجی (Validation) در [[Python]] است. اگر ورودی JSON با نوع فیلدها سازگار نباشد (مثلاً `"age": "abc"` برای `age: int`)، [[FastAPI]] پیش از رسیدن درخواست به منطق Endpoint آن را reject می‌کند.
+[[Pydantic]] کتابخانه‌ای برای تعریف مدل داده و اعتبارسنجی (Validation) در [[Python]] است. اگر ورودی [[JSON]] با نوع فیلدها سازگار نباشد (مثلاً `"age": "abc"` برای `age: int`)، [[FastAPI]] پیش از رسیدن درخواست به منطق Endpoint آن را reject می‌کند.
 
 ### 2. Validation با `Field`
 
@@ -87,7 +95,7 @@ JSON → Pydantic → CreateUserRequest → Endpoint
 
 ## Why It Matters
 
-در سیستم‌های [[AI Engineering]] نباید اجازه داد هر داده خامی مستقیم وارد pipeline مربوط به [[LLM]]، [[RAG]] یا [[AI Agents|Agent]] شود. Validation یکی از اولین لایه‌های Reliability در سرویس‌های AI است:
+در سیستم‌های [[AI Engineering]] نباید اجازه داد هر داده خامی مستقیم وارد pipeline مربوط به [[LLM]]، [[RAG]] یا [[AI Engineering|Agent]] شود. Validation یکی از اولین لایه‌های Reliability در سرویس‌های AI است:
 
 ```text
 Mobile App
@@ -203,9 +211,9 @@ LLM / Database / External API
 
 ## Key Takeaways
 
-- [[Pydantic]] `BaseModel` و `Field` ورودی‌های نامعتبر را پیش از رسیدن به منطق Endpoint رد می‌کنند.
+- Pydantic `BaseModel` و `Field` ورودی‌های نامعتبر را پیش از رسیدن به منطق Endpoint رد می‌کنند.
 - فیلدهای اختیاری با `T | None = None` تعریف می‌شوند.
-- در [[FastAPI]]، Type Hint پارامتر Endpoint (`request: ChatRequest`) مستقیماً رفتار Runtime برای parsing و validation را مشخص می‌کند.
+- در FastAPI، Type Hint پارامتر Endpoint (`request: ChatRequest`) مستقیماً رفتار Runtime برای parsing و validation را مشخص می‌کند.
 - قرار دادن Validation در مرز API، Business Logic را تمیز و قابل‌اعتماد نگه می‌دارد.
 
 ## Review Questions
@@ -216,6 +224,8 @@ LLM / Database / External API
 4. چرا اعتبارسنجی `temperature` و `max_tokens` پیش از فراخوانی LLM در Production اهمیت دارد؟
 
 ## Related Notes
+
+- [[MOC_Phase_1_Python_Backend]]
 
 - [[Session_05_dataclasses_pydantic_orm]]
 - [[Session_10_fastapi_fundamentals]]

@@ -1,9 +1,14 @@
 ---
 title: "AI Engineer Roadmap & Learning System Overview"
 type: learning-roadmap
+aliases:
+  - "AI Engineer Roadmap"
+  - "نقشه راه مهندس هوش مصنوعی"
+moc: "[[MOC_AI_Learning]]"
 tags:
   - ai-learning
   - roadmap
+  - moc
   - learning-system
   - obsidian-rules
   - guidelines
@@ -11,7 +16,7 @@ tags:
 
 # AI Engineer Roadmap & Learning System Overview
 
-> مستند مرجع نقشه راه یادگیری، پیش‌زمینه مهندسی نرم‌افزار، اصول تدریس، فناوری‌های ترجیحی و قوانین استاندارد `/obs` برای خروجی یادداشت‌های [[Obsidian]].
+> مستند مرجع نقشه راه یادگیری، پیش‌زمینه مهندسی نرم‌افزار، اصول تدریس، فناوری‌های ترجیحی و قوانین استاندارد `/obs` برای خروجی یادداشت‌های [[AI Engineering|Obsidian]].
 
 ## 1. Learning Goal & Long-Term Roadmap
 
@@ -19,8 +24,8 @@ tags:
 
 **مسیر بلندمدت یادگیری:**
 1. Python & Backend Foundation (`FastAPI`, `Pydantic`, `asyncio`, `PostgreSQL`, `Redis`, `pytest`, `Docker`)
-2. LLM Engineering
-3. Structured Outputs & [[Tool Calling]]
+2. [[LLM]] Engineering
+3. [[Structured Outputs]] & [[Tool Calling]]
 4. [[Embeddings]] & [[RAG]]
 5. AI Workflows & Agents (`LangGraph`)
 6. AI Security
@@ -80,11 +85,11 @@ tags:
 
 قانون استاندارد تعریف‌شده در این گفتگو (در دو نسخه فارسی-محور و انگلیسی فشرده زیر ۸۰۰۰ کاراکتر برای قرار دادن در Project Instructions):
 
-- **Trigger و محدوده:** با ارسال `/obs`، فقط جلسه جاری (Session) به یک فایل Markdown مستقل و آماده برای [[Obsidian]] تبدیل می‌شود؛ بدون افزودن مطالب نامرتبط از جلسات دیگر و بدون ساختن/حدس زدن محتوای غایب.
+- **Trigger و محدوده:** با ارسال `/obs`، فقط جلسه جاری (Session) به یک فایل Markdown مستقل و آماده برای [[AI Engineering|Obsidian]] تبدیل می‌شود؛ بدون افزودن مطالب نامرتبط از جلسات دیگر و بدون ساختن/حدس زدن محتوای غایب.
 - **نام‌گذاری فایل:** `session_XX_topic_name.md` (یا هماهنگ با قرارداد Vault، مثل `Session_XX_topic_name.md`) با شماره دو‌رقمی و نام انگلیسی `snake_case`.
 - **ساختار استاندارد یادداشت:** YAML Frontmatter (`title`, `session`, `type: learning-session`, `tags`) + بخش‌های `Learning Objectives`، `Concepts`، `Why It Matters`، `Connection to Existing Knowledge`، `Practical Examples`، `Production Considerations`، `Common Mistakes`، `Exercises`، `My Answers and Review`، `Key Takeaways`، `Review Questions` و `Related Notes`.
-- **دقت محتوا و امانت‌داری:** حفظ پاسخ‌های واقعی کاربر، اشتباهات، اصلاحات، بازخوردها و تلاش‌های پیاده‌سازی؛ عدم جعل تست موفق یا تکمیل تمرین؛ قرار دادن کدها، SQL، JSON و دستورات در Code Fence قابل کپی.
-- **Wikilinks:** استفاده معنادار از `[[Note Name]]` برای لینک به جلسات و مفاهیم مرتبط بدون لینک‌دهی افراطی و بدون اختراع نام فایل‌های ناموجود.
+- **دقت محتوا و امانت‌داری:** حفظ پاسخ‌های واقعی کاربر، اشتباهات، اصلاحات، بازخوردها و تلاش‌های پیاده‌سازی؛ عدم جعل تست موفق یا تکمیل تمرین؛ قرار دادن کدها، SQL، [[JSON]] و دستورات در Code Fence قابل کپی.
+- **Wikilinks:** استفاده معنادار از `Note Name` برای لینک به جلسات و مفاهیم مرتبط بدون لینک‌دهی افراطی و بدون اختراع نام فایل‌های ناموجود.
 - **یکپارچگی وضعیت یادگیری:** تولید فایل Obsidian به معنای `COMPLETED` شدن جلسه نیست و نباید به‌طور خودکار `PROGRESS.md`، `CURRENT_STATE.md` یا `KNOWLEDGE.md` را تغییر دهد یا روی GitHub کامیت/پوش کند، مگر با درخواست صریح کاربر و شواهد کافی.
 
 ## 6. Related Notes
@@ -94,3 +99,11 @@ tags:
 - [[Session_30_embeddings_semantic_representation]]
 - [[Session_35_rag_evaluation_with_ragas]]
 - [[Session_36_persian_enterprise_rag]]
+
+## Related Notes
+
+- [[MOC_AI_Learning]]
+- [[MOC_Phase_1_Python_Backend]]
+- [[MOC_Phase_2_LLM_Engineering]]
+- [[MOC_Phase_3_Structured_Outputs_Tools]]
+- [[MOC_Phase_4_Embeddings_RAG]]
