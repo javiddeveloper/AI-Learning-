@@ -221,7 +221,10 @@ def test_normalize_arabic_kaf():
 
 
 def test_preserve_half_space():
-    assert normalize_persian("میرود") == "میرود"
+    text_with_zwnj = "می\u200cرود"  # شامل نیم‌فاصله واقعی (U+200C)
+    normalized = normalize_persian(text_with_zwnj)
+    assert normalized == "می\u200cرود"
+    assert "\u200c" in normalized
 ```
 
 ## Production Considerations

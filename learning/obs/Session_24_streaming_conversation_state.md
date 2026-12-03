@@ -150,6 +150,8 @@ async def stream_chat():
     )
 ```
 
+> **نکته Production (قالب SSE):** طبق استاندارد SSE، یک فاصله (space) بلافاصله بعد از `data:` توسط کلاینت حذف می‌شود و وجود `\n` خام داخل `chunk` فریم‌بندی SSE را می‌شکند. بنابراین در محیط Production باید payload را با JSON کدگذاری کرد (مثلاً `yield f"data: {json.dumps({'delta': chunk})}\n\n"`).
+
 اجرا و تست با `curl -N` (بدون بافر کردن خروجی):
 
 ```bash
@@ -171,6 +173,8 @@ def truncate_history(
     messages: list[dict[str, str]],
     max_messages: int,
 ) -> list[dict[str, str]]:
+    if max_messages <= 0:
+        return []  # در پایتون messages[-0:] معادل messages[0:] است و کل لیست را برمی‌گرداند
     return messages[-max_messages:]
 
 

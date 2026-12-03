@@ -184,16 +184,19 @@ await redis.delete("user:100")
 ```text
 rate_limit:192.168.x.x → 7
 
-هر Request:
-INCR rate_limit:key
-TTL = 60 seconds
+هر Request (Fixed Window):
+count = INCR rate_limit:key
+if count == 1:
+    EXPIRE rate_limit:key 60   # تنظیم TTL فقط هنگام ایجاد کلید، نه در هر درخواست
 
-Request 1 → 1
-Request 2 → 2
+Request 1 → 1  (EXPIRE 60s تنظیم می‌شود)
+Request 2 → 2  (TTL بدون تغییر باقی می‌ماند)
 ...
 Request 100 → 100
-بعد از 60 ثانیه → key deleted
+بعد از 60 ثانیه از اولین درخواست → key deleted
 ```
+
+> **نکته Production:** اگر `EXPIRE` روی هر درخواست اجرا شود، پنجره ثابت (Fixed Window) به یک قفل لغزان (Sliding Lockout) تبدیل می‌شود و با ادامه درخواست‌ها کلید هیچ‌وقت منقضی نمی‌شود. همچنین در محیط Production باید `INCR` و `EXPIRE` شرطی را به‌صورت Atomic با یک **Lua Script** اجرا کرد تا در صورت کرش میان این دو دستور، کلیدی بدون TTL در Redis باقی نماند.
 
 ### 9. اتصال Redis به FastAPI و Docker Compose
 

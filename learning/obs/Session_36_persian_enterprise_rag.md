@@ -29,7 +29,7 @@ tags:
 - پیاده‌سازی نرمال‌سازی استاندارد متن فارسی (`Persian Text Normalization`) با حفظ متن اصلی و مدیریت صحیح نیم‌فاصله (`U+200C`)
 - درک ضرورت سازگاری و نسخه‌بندی Normalization بین Ingestion، Retrieval و Evaluation
 - طراحی مهاجرت بدون توقف (`Blue-Green Index Migration` / `Versioned Embedding Migration`) همراه با مدیریت تغییرات حین Migration (`Change Log` + `Backfill`)
-- استفاده از `Shadow Testing` روی `Golden Dataset` و انجام `Root Cause Analysis` هنگام افت `Recall`
+- تمایز بین `Offline Evaluation` روی `Golden Dataset` و `Shadow Testing` روی ترافیک واقعی، و انجام `Root Cause Analysis` هنگام افت `Recall`
 - تصمیم‌گیری مهندسی در Trade-off بین کیفیت و هزینه (`Cost vs. Quality`) با تفکیک میانگین کل Queryها از Queryهای حساس کسب‌وکار
 - تحلیل `Cost Breakdown` در [[RAG]] و راهکارهای کاهش هزینه [[Reranking]] بدون افت شدید `Recall`
 
@@ -61,11 +61,12 @@ tags:
 3. **مدیریت تغییرات حین Migration:** چون در طول ساخت `v2` ممکن است اسناد جدید وارد یا اسناد قبلی ویرایش شوند، نباید به یک Snapshot اولیه بسنده کرد؛ باید تغییرات را در `Change Log` ثبت کرد و پس از `Backfill` اولیه، تغییرات جدید را روی `v2` اعمال کرد تا قبل از Cutover همگام باشد.
 4. **ارزیابی و `Cutover`:** پس از تأیید معیارهایی مثل `Recall@K` و `Faithfulness`، مسیر جست‌وجو به `v2` منتقل می‌شود و در صورت بروز مشکل امکان `Rollback` به `v1` وجود دارد.
 
-### 4. `Shadow Testing` و `Root Cause Analysis`
+### 4. `Shadow Testing`، `Offline Evaluation` و `Root Cause Analysis`
 
 اگر پس از Re-Embedding، معیار `Recall@10` در `v2` از `92%` به `78%` افت کند:
 - **در Production:** روی `v1` می‌مانیم (ریسک فعال‌سازی `v2` بالاست).
-- **در Evaluation / `Shadow Testing`:** درخواست‌های واقعی را به هر دو نسخه `v1` و `v2` می‌فرستیم، اما فقط پاسخ `v1` به کاربر نمایش داده می‌شود تا مقایسه منصفانه‌ای روی `Golden Dataset` ثابت انجام شود.
+- **`Offline Evaluation` روی `Golden Dataset`:** پیش از انتشار (یا هم‌زمان با آن)، مجموعه ثابت و برچسب‌گذاری‌شده‌ی سؤالات (`Golden Dataset`) را روی هر دو نسخه `v1` و `v2` اجرا می‌کنیم تا معیارهایی مانند `Recall@10` و `Faithfulness` را به‌صورت کنترل‌شده و تکرارپذیر مقایسه کنیم.
+- **`Shadow Testing` (تست سایه):** ترافیک واقعی (live production traffic) به‌صورت غیرهمگام (asynchronously) به `v2` آینه‌سازی (mirror) می‌شود بدون اینکه پاسخ `v2` به کاربر برگردانده شود (کاربر همچنان فقط پاسخ `v1` را می‌بیند). این تکنیک برای مشاهده رفتار، خطاها، Latency و کیفیت `v2` روی کوئری‌های واقعی کاربران است و نباید با `Offline Evaluation` روی `Golden Dataset` یکی گرفته شود.
 - **`Root Cause Analysis`:** بررسی می‌کنیم افت `Recall` ناشی از Normalization، Chunking، Embedding Model یا تنظیمات Retrieval بوده است.
 
 ### 5. `Cost vs. Quality Trade-off` بر اساس ارزش کسب‌وکار
@@ -128,10 +129,19 @@ def normalize_persian(text: str) -> str:
 
 text = "كتاب  يک  ميرود"
 result = normalize_persian(text)
-print(result)  # کتاب یک ميرود
+print(result)  # کتاب یک میرود
 ```
 
-> نکته: این نسخه هنوز کامل نیست (تبدیل «مي» به «می» انجام نشده و نیم‌فاصله عمداً حفظ شده است).
+> نکته ۱: تبدیل `"ي": "ی"` (`U+064A → U+06CC`) در `str.maketrans` حرف `ي` را در `"ميرود"` نیز به `ی` فارسی تبدیل می‌کند (`میرود`)؛ آنچه در این نسخه هنوز پیاده‌سازی نشده، درج نیم‌فاصله (`U+200C`) برای تبدیل `میرود` به `می‌رود` (و در صورت نیاز، نرمال‌سازی ارقام عربی/فارسی یا حذف اعراب) است. نیم‌فاصله‌های موجود در متن نیز در این پیاده‌سازی عمداً حفظ می‌شوند.
+>
+> نکته ۲ (محدودیت `" ".join(text.split())`): استفاده از `text.split()` تمام `\n`ها را به فاصله تبدیل می‌کند و مرزهای پاراگراف و تیترها را از بین می‌برد که با **Structure-aware Chunking** در تضاد است. در اسناد چندپاراگرافی بهتر است فاصله‌های افقی را با حفظ خط‌شکنی و پاراگراف‌ها نرمال‌سازی کرد:
+> ```python
+> import re
+>
+> # نرمال‌سازی فاصله‌ها و تب‌ها با حفظ مرز پاراگراف‌ها (\n\n)
+> text = re.sub(r"[ \t]+", " ", text)
+> text = re.sub(r"\n{3,}", "\n\n", text).strip()
+> ```
 
 ### جریان پیشنهادی پردازش اسناد فارسی
 

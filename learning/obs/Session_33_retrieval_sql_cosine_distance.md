@@ -39,7 +39,7 @@ tags:
 
 - **`SELECT` و Alias:** انتخاب ستون‌های موردنیاز (`c.id AS chunk_id`، `c.document_id`، `c.content`، `d.source_name AS source`، `c.page_number AS page`). نام‌های `c` و `d` اسم مستعار (Alias) جدول‌ها هستند و `AS` نام خروجی ستون را مشخص می‌کند.
 - **`FROM` و `INNER JOIN`:** یک `Document` می‌تواند چندین `Chunk` داشته باشد (رابطه `One-to-Many`). با `INNER JOIN documents AS d ON d.id = c.document_id` هر Chunk به Document متناظرش وصل می‌شود تا `source_name` قابل بازیابی باشد؛ فقط ردیف‌هایی که در هر دو جدول تطبیق دارند برگردانده می‌شوند.
-- **`WHERE` و `CAST`:** شرط `WHERE c.tenant_id = CAST(:tenant_id AS uuid)` داده‌ها را در خود دیتابیس به Tenant مجاز محدود می‌کند (تبدیل نوع به `uuid` با `CAST`).
+- **`WHERE` و `CAST`:** شرط `WHERE c.tenant_id = CAST(:tenant_id AS uuid)` نتایج کوئری را به Tenant مجاز محدود می‌کند (تبدیل نوع به `uuid` با `CAST`). توجه داشته باش که `WHERE tenant_id` یک **فیلتر در لایه اپلیکیشن** است و فقط تا زمانی از داده‌ها محافظت می‌کند که همه‌ی کوئری‌ها این شرط را فراموش نکنند؛ اعمال واقعی ایزوله‌سازی در سطح دیتابیس نیازمند **[[PostgreSQL]] Row-Level Security (RLS)** است (ترکیب `WHERE tenant_id` + `RLS` دفاع چندلایه یا defense-in-depth ایجاد می‌کند).
 - **محاسبه فاصله برداری:** `c.embedding <=> CAST(:query_vector AS vector) AS distance` فاصله کسینوسی هر Chunk با بردار پرسش را محاسبه می‌کند.
 - **`ORDER BY distance ASC`:** مرتب‌سازی صعودی از کوچک به بزرگ؛ چون در Cosine Distance عدد کمتر یعنی شباهت بیشتر.
 - **`LIMIT :top_k`:** بازگرداندن فقط `k` نتیجه برتر (`Top-K Retrieval`).
@@ -161,11 +161,11 @@ USING hnsw (embedding vector_cosine_ops);
 ## Production Considerations
 
 1. **سازگاری مدل Embedding:** بردار Query و بردار اسناد باید با یک مدل Embedding سازگار تولید شوند؛ مقایسه بردارهای دو مدل مختلف حتی با ابعاد یکسان معتبر نیست.
-2. **فیلتر امنیتی در دیتابیس:** فیلتر `tenant_id` باید در خود SQL اعمال شود، نه اینکه ابتدا داده همه شرکت‌ها خوانده و سپس در [[Python]] فیلتر شود.
+2. **ایزوله‌سازی Tenant (Defense-in-Depth):** فیلتر `WHERE tenant_id = :tenant_id` باید در خود SQL اعمال شود (نه پس از خواندن داده همه شرکت‌ها در [[Python]])، اما به‌تنهایی یک **فیلتر لایه اپلیکیشن** است و اگر در کوئری‌ای فراموش شود، محافظتی ایجاد نمی‌کند؛ برای تضمین واقعی در سطح دیتابیس باید از **[[PostgreSQL]] Row-Level Security (RLS)** در کنار `WHERE tenant_id` استفاده کرد.
 3. **جلوگیری از SQL Injection:** همیشه از Parameterized Queries (`:query_vector`، `:tenant_id`، `:top_k`) استفاده کن.
 4. **Similarity به معنای قطعیت نیست:** امتیاز `0.85` به معنی ۸۵٪ احتمال مرتبط بودن نیست؛ یک امتیاز هندسی است.
 5. **عدم تعیین Threshold ثابت بدون ارزیابی:** حذف نتایج زیر آستانه‌ای مثل `0.7` بدون ارزیابی روی داده واقعی درست نیست؛ Threshold باید با مجموعه سؤال و پاسخ واقعی تعیین شود.
-6. **ایندکس برای مقیاس بالا:** در دیتابیس بزرگ استفاده از [[HNSW]] جست‌وجو را سریع‌تر می‌کند، اما به جای جست‌وجوی دقیق از Approximate Nearest Neighbor استفاده می‌شود.
+6. **ایندکس برای مقیاس بالا و محدودیت ابعاد:** در دیتابیس بزرگ استفاده از [[HNSW]] جست‌وجو را سریع‌تر می‌کند، اما به جای جست‌وجوی دقیق از Approximate Nearest Neighbor استفاده می‌شود. همچنین در [[pgvector]]، ایندکس `HNSW` (و `IVFFlat`) روی ستون `vector` حداکثر تا **۲٬۰۰۰ بُعد** و روی ستون `halfvec` حداکثر تا **۴٬۰۰۰ بُعد** پشتیبانی می‌شود.
 
 ## Common Mistakes
 
@@ -199,7 +199,7 @@ USING hnsw (embedding vector_cosine_ops);
 
 ## Key Takeaways
 
-- در کوئری Retrieval با [[pgvector]]، `INNER JOIN` بین `document_chunks` و `documents` منبع سند را برمی‌گرداند، `WHERE c.tenant_id = ...` امنیت Tenant را در دیتابیس تضمین می‌کند و `ORDER BY distance ASC LIMIT :top_k` نزدیک‌ترین قطعات را انتخاب می‌کند.
+- در کوئری Retrieval با [[pgvector]]، `INNER JOIN` بین `document_chunks` و `documents` منبع سند را برمی‌گرداند، `WHERE c.tenant_id = ...` فیلتر لایه اپلیکیشن برای محدود کردن نتایج به Tenant مجاز است (که برای تضمین واقعی در سطح دیتابیس باید با **PostgreSQL RLS** همراه شود)، و `ORDER BY distance ASC LIMIT :top_k` نزدیک‌ترین قطعات را انتخاب می‌کند.
 - `Cosine Distance = 1 - Cosine Similarity` است و فقط زاویه دو بردار را می‌سنجد نه طول آن‌ها را.
 - محاسبه `Cosine Similarity` از تقسیم `Dot Product` بر حاصل‌ضرب طول دو بردار به دست می‌آید.
 

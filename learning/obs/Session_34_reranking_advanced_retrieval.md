@@ -101,7 +101,11 @@ Context Builder ──► LLM Generation
 جست‌وجوی صرفاً معنایی (`Dense Search`) ممکن است در یافتن کدهای دقیق و کلیدواژه‌های خاص (مثلاً `Error Code: ISO-8583-051`) ضعیف عمل کند. راه‌حل، **[[Hybrid Search]]** است:
 - **Dense Search:** پیدا کردن اسناد بر اساس معنای متن ([[Embeddings]]).
 - **Sparse Search / BM25:** پیدا کردن اسناد بر اساس تطابق دقیق کلمات.
-- **RRF (Reciprocal Rank Fusion):** ترکیب نتایج چند سیستم جست‌وجو بر اساس رتبه آن‌ها و سپس ارسال نتایج ترکیبی به `Cross-Encoder`:
+- **RRF (Reciprocal Rank Fusion):** ترکیب نتایج چند سیستم جست‌وجو بر اساس رتبه آن‌ها و سپس ارسال نتایج ترکیبی به `Cross-Encoder`. فرمول استاندارد RRF:
+
+$$\text{RRF\_score}(d) = \sum_{i} \frac{1}{k + \text{rank}_i(d)}$$
+
+(معمولاً با ثابت هموارسازی `k = 60`؛ `rank_i(d)` رتبه سند `d` در فهرست بازیابی `i`ام است). ادغام دو فهرست `Top 50` (از Dense Search و BM25) **تا ۱۰۰ کاندیدای یکتا (up to 100 unique candidates)** تولید می‌کند که پس از امتیازدهی با RRF برش می‌خورند (مثلاً `Top K` / `Top 50`) و به Reranker ارسال می‌شوند:
 
 ```text
                  Query
@@ -116,10 +120,10 @@ Context Builder ──► LLM Generation
           +--------+--------+
                    |
                    v
-              RRF Fusion
+       RRF Fusion (up to 100 unique candidates)
                    |
                    v
-              Top 50 Results
+          Slice to Top K (e.g., Top 50)
                    |
                    v
               Cross-Encoder

@@ -3,7 +3,7 @@ title: "Session 02 — Python Data Model"
 session: 2
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: practicing
 aliases:
   - "Session 02"
   - "Python Data Model"
@@ -72,6 +72,12 @@ point = (10, 20)
 ```python
 point[0] = 30  # TypeError
 ```
+
+> **نکته فنی (Shallow Immutability):** تغییرناپذیری `tuple` سطحی (shallow) است؛ یعنی ارجاع‌های (references) داخل `tuple` قابل بازنشانی نیستند، اما اگر یکی از اعضای آن خودش یک شیء `mutable` (مثل `list`) باشد، محتوای آن شیء داخلی همچنان می‌تواند درجا (in-place) تغییر کند:
+> ```python
+> t = ([1, 2], "a")
+> t[0].append(3)  # مجاز است → ([1, 2, 3], 'a')
+> ```
 
 مثال‌های کاربردی:
 
@@ -263,7 +269,7 @@ unique_skills = list(dict.fromkeys(skills))
 
 ## Learning Status
 
-**Status: Completed in the learning conversation; reinforcement remains.**
+**Status: Practicing — core concepts were reviewed in the learning conversation, but open exercises remain before full completion.**
 
 **Confidence: 9/10** بر اساس پیاده‌سازی بررسی‌شده و توضیح تفاوت `list` و `tuple`. این امتیاز به معنی تسلط کامل بر تمام موضوعات Pythonic Programming نیست.
 

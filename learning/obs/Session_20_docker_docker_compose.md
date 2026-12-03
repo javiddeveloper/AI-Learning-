@@ -152,9 +152,13 @@ RUN pip install uv
 
 COPY pyproject.toml uv.lock ./
 
-RUN uv sync --frozen
+# مرحله ۱: نصب وابستگی‌ها بدون نصب خود پروژه (حفظ Layer Cache)
+RUN uv sync --frozen --no-install-project --no-dev
 
 COPY app ./app
+
+# مرحله ۲: نصب خود پروژه پس از کپی شدن سورس‌کد
+RUN uv sync --frozen --no-dev
 
 EXPOSE 8000
 
@@ -170,6 +174,8 @@ CMD [
     "8000"
 ]
 ```
+
+> **نکته Production:** در پروژه‌های قابل نصب (installable packages)، اجرای مستقیم `uv sync --frozen` پیش از `COPY app ./app` با خطا مواجه می‌شود چون سورس‌کد هنوز کپی نشده است. الگوی دو مرحله‌ای (`--no-install-project --no-dev` پیش از کپی سورس و `uv sync --frozen --no-dev` پس از آن) هم از این خطا جلوگیری می‌کند و هم Docker Layer Cache را برای وابستگی‌ها حفظ می‌کند.
 
 ### `compose.yaml` (FastAPI + PostgreSQL + Redis)
 

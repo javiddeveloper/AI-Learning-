@@ -179,6 +179,7 @@ from openai import AsyncOpenAI
 
 class OpenAIClient:
     def __init__(self, settings: Settings) -> None:
+        self._model = settings.openai_model
         self._client = AsyncOpenAI(
             api_key=settings.openai_api_key,
             timeout=settings.openai_timeout_seconds,

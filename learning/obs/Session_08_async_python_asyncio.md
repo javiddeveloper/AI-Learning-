@@ -122,7 +122,8 @@ except asyncio.CancelledError:
 | `await` | Suspension point مثل `delay()` |
 | `asyncio` | `kotlinx.coroutines` |
 | `Event Loop` | Coroutine runtime + dispatcher scheduling (اما روی یک Thread به‌جای Thread Pool مثل `Dispatchers.IO`) |
-| `asyncio.gather` | `coroutineScope { awaitAll(async { ... }, ...) }` |
+| `asyncio.TaskGroup` (Python 3.11+) | `coroutineScope { awaitAll(async { ... }, ...) }` (دارای Structured Concurrency و لغو خودکار siblingها هنگام خطا) |
+| `asyncio.gather` | اجرای هم‌زمان چند awaitable؛ هنگام خطا siblingهای در حال اجرا را خودکار cancel نمی‌کند (از نظر لغو نشدن siblingها به `supervisorScope` نزدیک‌تر است) |
 | `ProcessPoolExecutor` | `Executors.newFixedThreadPool` در Java یا `Parallel.For` در .NET برای CPU parallelism |
 
 ## Practical Examples
@@ -265,11 +266,13 @@ async def book_appointment(
 
     # Phase 4: Handle results explicitly
     for result in results:
-        if isinstance(result, Exception):
+        if isinstance(result, BaseException):
             print(f"Background operation failed: {result}")
 
     return appointment_id
 ```
+
+> **نکته:** از Python 3.8 به بعد، `asyncio.CancelledError` از `BaseException` ارث می‌برد (نه `Exception`)؛ بنابراین هنگام استفاده از `return_exceptions=True`، بررسی صرف `isinstance(result, Exception)` تسک‌های cancel شده را بی‌سروصدا نادیده می‌گیرد.
 
 ### 3. مثال Threading و Multiprocessing
 
