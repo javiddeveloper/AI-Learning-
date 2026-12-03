@@ -3,7 +3,7 @@ title: "Session 26 — LLM Reliability, Cost & Latency"
 session: 26
 phase: "Phase 2 — LLM Engineering"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 26"
   - "LLM Reliability, Cost & Latency"
@@ -124,7 +124,7 @@ Controlled Error
 
 ## Connection to Existing Knowledge
 
-- در [[Kotlin|Android]]، زمان انتظار کاربر پس از کلیک روی دکمه Login تا دریافت پاسخ API دقیقاً همان مفهوم Latency است.
+- در [[Android]]، زمان انتظار کاربر پس از کلیک روی دکمه Login تا دریافت پاسخ API دقیقاً همان مفهوم Latency است.
 - این جلسه مستقیماً روی زیرساخت [[Session_23_direct_llm_apis]] (`OpenAIClient` با `max_retries=0` و `LLMError`) و [[Session_24_streaming_conversation_state]] (Streaming و TTFT) سوار می‌شود.
 
 ## Practical Examples
@@ -257,7 +257,7 @@ uv run pytest -q
 ## My Answers and Review
 
 - این یادداشت حاصل ترکیب سه گفت‌وگوی Session 26 (`Session 26 Reliability`، `Session 26 Summary (Oct 17)` و `Session 26 Summary (Oct 18)`) است.
-- در گفت‌وگوی ۱۸ اکتبر، کاربر صراحتاً پرسید: «بخش latency رو متوجه نشدم بیشتر بازش کن» ← منتور Latency را از پایه با مثال چت‌بات و مقایسه با Login در [[Kotlin|Android]]، Timeline مقایسه TTFT و Total Latency، توضیح خط‌به‌خط `time.perf_counter()` و مفهوم Percentileها (`p50`, `p95`, `p99`) شرح داد.
+- در گفت‌وگوی ۱۸ اکتبر، کاربر صراحتاً پرسید: «بخش latency رو متوجه نشدم بیشتر بازش کن» ← منتور Latency را از پایه با مثال چت‌بات و مقایسه با Login در [[Android]]، Timeline مقایسه TTFT و Total Latency، توضیح خط‌به‌خط `time.perf_counter()` و مفهوم Percentileها (`p50`, `p95`, `p99`) شرح داد.
 - در انتهای توضیح Latency یک سؤال چهارگزینه‌ای مطرح شد (اولین بخش پس از `300ms` و کل پاسخ پس از `2.5s` ← کدام مقدار TTFT و کدام Total Latency است؟) که پاسخی از سوی کاربر در این چت ثبت نشده است.
 - **Status:** `IN_PROGRESS` — فایل‌های اولیه تمرین در Git ثبت شده‌اند، اما اجرای تست‌ها، تکمیل چک‌لیست Production و Review نهایی باقی مانده است.
 

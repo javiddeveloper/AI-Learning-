@@ -26,7 +26,7 @@ tags:
 ## Learning Objectives
 
 - درک [[Streaming & SSE|Streaming]] و بهبود [[Latency & Cost|Time to First Token]] (TTFT) در اپلیکیشن‌های چت
-- آشنایی با [[Streaming & SSE|SSE]] (Server-Sent Events) و مقایسه آن با HTTP معمولی و [[HTTP & REST|WebSocket]]
+- آشنایی با [[Streaming & SSE|SSE]] (Server-Sent Events) و مقایسه آن با HTTP معمولی و [[WebSocket]]
 - پیاده‌سازی Streaming در [[FastAPI]] با `StreamingResponse` و [[Asyncio|Async Generator]] (`async def` + `yield`)
 - درک [[Context Window|Conversation State]] و چرایی ارسال تاریخچه مکالمه (`messages`) در هر درخواست
 - شناخت سه روش مدیریت [[Context Window]]: [[Context Window|Truncation]]، Summarization و Context Compaction
@@ -57,7 +57,7 @@ data: [DONE]
 | --- | --- |
 | HTTP معمولی | دریافت پاسخ کامل |
 | [[Streaming & SSE\|SSE]] | ارسال تدریجی داده از سرور به کلاینت (مناسب چت‌بات) |
-| [[HTTP & REST\|WebSocket]] | ارتباط دوطرفه و مداوم |
+| [[WebSocket]] | ارتباط دوطرفه و مداوم |
 
 ### 3. Conversation State
 
@@ -101,12 +101,12 @@ Android Client → FastAPI Endpoint → Conversation Service (Load History + Man
 
 ## Why It Matters
 
-در یک اپلیکیشن چت واقعی (مثل کلاینت [[Kotlin|Android]])، بدون Streaming کاربر با تأخیر چندثانیه‌ای مواجه می‌شود و بدون مدیریت Conversation State و [[Tokens|Token Budgeting]]، گفتگو یا حافظه ندارد یا خیلی زود دچار خطای Context Overflow و افزایش شدید هزینه می‌شود.
+در یک اپلیکیشن چت واقعی (مثل کلاینت [[Android]])، بدون Streaming کاربر با تأخیر چندثانیه‌ای مواجه می‌شود و بدون مدیریت Conversation State و [[Tokens|Token Budgeting]]، گفتگو یا حافظه ندارد یا خیلی زود دچار خطای Context Overflow و افزایش شدید هزینه می‌شود.
 
 ## Connection to Existing Knowledge
 
-- نگهداری `messages` مفهومی شبیه مدیریت UI/App State در [[Kotlin|Android]] دارد، با این تفاوت که باید به قالب پیام‌های قابل‌فهم برای مدل تبدیل شود.
-- در کلاینت [[Kotlin|Android]] می‌توان جریان SSE را با یک HTTP streaming client خواند و UI را به‌تدریج به‌روزرسانی کرد.
+- نگهداری `messages` مفهومی شبیه مدیریت UI/App State در [[Android]] دارد، با این تفاوت که باید به قالب پیام‌های قابل‌فهم برای مدل تبدیل شود.
+- در کلاینت [[Android]] می‌توان جریان SSE را با یک HTTP streaming client خواند و UI را به‌تدریج به‌روزرسانی کرد.
 - تمرین این جلسه از `MockLLMClient` جداگانه استفاده می‌کند تا دقیقاً مطابق معماری [[Session_23_direct_llm_apis]] بعداً با Provider واقعی جایگزین شود.
 
 ## Practical Examples
@@ -227,7 +227,7 @@ docs/learning/exercises/session-24-streaming-conversation-state/
 
 ## Review Questions
 
-1. تفاوت SSE با HTTP معمولی و [[HTTP & REST|WebSocket]] چیست و چرا برای چت‌بات مناسب است؟
+1. تفاوت SSE با HTTP معمولی و [[WebSocket]] چیست و چرا برای چت‌بات مناسب است؟
 2. `yield` داخل یک تابع `async def` چه نقشی در `StreamingResponse` دارد؟
 3. تفاوت Truncation، Summarization و Context Compaction چیست و هرکدام چه مزایا و محدودیت‌هایی دارند؟
 4. چرا هنگام Token Budgeting نباید فقط توکن‌های پیام کاربر را بشماریم؟

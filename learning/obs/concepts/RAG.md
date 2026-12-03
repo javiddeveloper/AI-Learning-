@@ -4,7 +4,6 @@ type: concept
 moc: "[[MOC_Phase_4_Embeddings_RAG]]"
 aliases:
   - "Retrieval-Augmented Generation"
-  - "Metadata"
   - "pypdf"
 tags:
   - ai-learning

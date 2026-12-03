@@ -28,7 +28,7 @@ tags:
 
 - خواندن و درک خط‌به‌خط کوئری SQL مرحله [[Retrieval]] در `postgres_store.py` (شامل `SELECT`، Alias، `INNER JOIN`، `WHERE`، `CAST`، `ORDER BY` و `LIMIT`)
 - استفاده امن از پارامترهای کوئری در [[SQLAlchemy]] (`:query_vector`، `:tenant_id`، `:top_k`) برای جلوگیری از SQL Injection
-- درک دقیق رابطه [[Cosine Similarity]] و [[Cosine Similarity|Cosine Distance]] و عملگرهای مقایسه بردار در [[pgvector]] (`<=>`، `<->`، `<#>`)
+- درک دقیق رابطه [[Cosine Similarity]] و [[Cosine Distance]] و عملگرهای مقایسه بردار در [[pgvector]] (`<=>`، `<->`، `<#>`)
 - محاسبه مرحله‌به‌مرحله و دستی `Dot Product`، طول بردار (Norm)، [[Cosine Similarity]] و Cosine Distance
 
 ## Concepts

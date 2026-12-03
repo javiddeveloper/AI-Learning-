@@ -3,7 +3,7 @@ title: "Session 07 — Exceptions, Context Managers, Decorators & Configuration"
 session: 7
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: practicing
 aliases:
   - "Session 07"
   - "Exceptions, Context Managers, Decorators & Configuration"

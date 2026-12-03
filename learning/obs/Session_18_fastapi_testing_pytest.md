@@ -146,9 +146,9 @@ async def test_get_user():
 
 ## Connection to Existing Knowledge
 
-- `pytest` ≈ `JUnit` در [[Kotlin]] / [[Kotlin|Android]].
+- `pytest` ≈ `JUnit` در [[Kotlin]] / [[Android]].
 - `pytest + pytest-asyncio` ≈ `JUnit + Coroutines`.
-- Mocking در [[Python]] دقیقاً همان ذهنیت جایگزینی `Real Repository` با `Fake/Mock Repository` (مثل `class FakeUserRepository : UserRepository`) در تست‌های [[Kotlin|Android]] است.
+- Mocking در [[Python]] دقیقاً همان ذهنیت جایگزینی `Real Repository` با `Fake/Mock Repository` (مثل `class FakeUserRepository : UserRepository`) در تست‌های [[Android]] است.
 
 ## Practical Examples
 

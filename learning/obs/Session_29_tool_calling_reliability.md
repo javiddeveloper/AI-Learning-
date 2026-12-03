@@ -3,7 +3,7 @@ title: "Session 29 — Reliable Tool-Using AI"
 session: 29
 phase: "Phase 3 — Structured Outputs & Tool Calling"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 29"
   - "Reliable Tool-Using AI"
@@ -28,7 +28,7 @@ tags:
 
 - امن، قابل‌اعتماد و قابل‌کنترل کردن اجرای ابزارها در سیستم‌های [[Tool Calling]]
 - شناخت سه مشکل اصلی اجرای ابزارها: شکست سرویس بیرونی، ورودی نامعتبر مدل و عملیات حساس
-- درک عمیق [[Idempotency]] (هم‌توانی) در عملیات مالی و چرایی ناکافی بودن حافظه (`dict` در [[Python]]) در برابر [[Idempotency|Race Condition]]
+- درک عمیق [[Idempotency]] (هم‌توانی) در عملیات مالی و چرایی ناکافی بودن حافظه (`dict` در [[Python]]) در برابر [[Race Condition]]
 - استفاده از قید `UNIQUE` در [[PostgreSQL]]، تراکنش‌ها و ارسال `idempotency_key` به سرویس پرداخت بیرونی
 - اعتبارسنجی یکسان بودن پارامترها هنگام استفاده مجدد از یک `idempotency_key` و تست آن با [[pytest]]
 
@@ -53,7 +53,7 @@ tags:
 بررسی `if idempotency_key in refund_results:` در حافظه (یا حتی الگوی ساده `find_refund` سپس `create_refund` بدون قید دیتابیس) در برابر درخواست‌های هم‌زمان امن نیست:
 - درخواست A کلید را بررسی می‌کند ← وجود ندارد.
 - درخواست B پیش از ثبت نتیجه A، کلید را بررسی می‌کند ← چیزی پیدا نمی‌کند.
-- هر دو درخواست `process_refund()` را اجرا می‌کنند ← **دو بار پول برگردانده می‌شود!** ([[Idempotency|Race Condition]]).
+- هر دو درخواست `process_refund()` را اجرا می‌کنند ← **دو بار پول برگردانده می‌شود!** ([[Race Condition]]).
 - علاوه بر این، حافظه با Restart سرور پاک می‌شود.
 
 ### 4. راهکار Production برای Idempotency

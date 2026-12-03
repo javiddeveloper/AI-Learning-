@@ -16,7 +16,7 @@ tags:
 
 # AI Engineer Roadmap & Learning System Overview
 
-> مستند مرجع نقشه راه یادگیری، پیش‌زمینه مهندسی نرم‌افزار، اصول تدریس، فناوری‌های ترجیحی و قوانین استاندارد `/obs` برای خروجی یادداشت‌های [[AI Engineering|Obsidian]].
+> مستند مرجع نقشه راه یادگیری، پیش‌زمینه مهندسی نرم‌افزار، اصول تدریس، فناوری‌های ترجیحی و قوانین استاندارد `/obs` برای خروجی یادداشت‌های Obsidian.
 
 ## 1. Learning Goal & Long-Term Roadmap
 
@@ -85,7 +85,7 @@ tags:
 
 قانون استاندارد تعریف‌شده در این گفتگو (در دو نسخه فارسی-محور و انگلیسی فشرده زیر ۸۰۰۰ کاراکتر برای قرار دادن در Project Instructions):
 
-- **Trigger و محدوده:** با ارسال `/obs`، فقط جلسه جاری (Session) به یک فایل Markdown مستقل و آماده برای [[AI Engineering|Obsidian]] تبدیل می‌شود؛ بدون افزودن مطالب نامرتبط از جلسات دیگر و بدون ساختن/حدس زدن محتوای غایب.
+- **Trigger و محدوده:** با ارسال `/obs`، فقط جلسه جاری (Session) به یک فایل Markdown مستقل و آماده برای Obsidian تبدیل می‌شود؛ بدون افزودن مطالب نامرتبط از جلسات دیگر و بدون ساختن/حدس زدن محتوای غایب.
 - **نام‌گذاری فایل:** `session_XX_topic_name.md` (یا هماهنگ با قرارداد Vault، مثل `Session_XX_topic_name.md`) با شماره دو‌رقمی و نام انگلیسی `snake_case`.
 - **ساختار استاندارد یادداشت:** YAML Frontmatter (`title`, `session`, `type: learning-session`, `tags`) + بخش‌های `Learning Objectives`، `Concepts`، `Why It Matters`، `Connection to Existing Knowledge`، `Practical Examples`، `Production Considerations`، `Common Mistakes`، `Exercises`، `My Answers and Review`، `Key Takeaways`، `Review Questions` و `Related Notes`.
 - **دقت محتوا و امانت‌داری:** حفظ پاسخ‌های واقعی کاربر، اشتباهات، اصلاحات، بازخوردها و تلاش‌های پیاده‌سازی؛ عدم جعل تست موفق یا تکمیل تمرین؛ قرار دادن کدها، SQL، [[JSON]] و دستورات در Code Fence قابل کپی.

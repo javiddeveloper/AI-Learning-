@@ -116,7 +116,7 @@ Developer → pre-commit (Ruff, Pyright, pytest) → Git → GitHub Actions (Ruf
 
 ## Connection to Existing Knowledge
 
-- Ruff ≈ ترکیبی از `ktlint` + `detekt` + بخشی از قابلیت‌های formatting/import optimization در [[Kotlin|Android]]/[[Kotlin]] (البته معادل دقیق نیست).
+- Ruff ≈ ترکیبی از `ktlint` + `detekt` + بخشی از قابلیت‌های formatting/import optimization در [[Android]]/[[Kotlin]] (البته معادل دقیق نیست).
 - Pyright حس ایمنی نزدیک به compile-time type checking در [[Kotlin]] را به [[Python]] می‌آورد.
 - Git Hooks از نظر مدل ذهنی شبیه lifecycle callbackها در Android است (`onSomething { validate(); log() }`).
 

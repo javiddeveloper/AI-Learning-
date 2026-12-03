@@ -3,7 +3,7 @@ title: "Session 16 — Python Packaging, Project Structure & Settings"
 session: 16
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 16"
   - "Python Packaging, Project Structure & Settings"
@@ -200,8 +200,8 @@ def get_settings() -> Settings:
 ## Connection to Existing Knowledge
 
 - `uv.lock` از نظر هدف (reproducible dependencies) شبیه `gradle.lockfile` در [[uv|Gradle]] است.
-- ساختار پوشه‌بندی `src/app/` صرفاً یک convention است؛ مثل `app/`، `feature/`، `core/`، `build-logic/` در پروژه‌های [[Kotlin|Android]].
-- جهت وابستگی `API → Service → Repository → Database` مشابه [[Dependency Injection|Clean Architecture]] در [[Kotlin|Android]] است و Circular Dependency شبیه چرخه معیوب `ViewModel A → UseCase B → Repository C → ViewModel A` است.
+- ساختار پوشه‌بندی `src/app/` صرفاً یک convention است؛ مثل `app/`، `feature/`، `core/`، `build-logic/` در پروژه‌های [[Android]].
+- جهت وابستگی `API → Service → Repository → Database` مشابه [[Dependency Injection|Clean Architecture]] در [[Android]] است و Circular Dependency شبیه چرخه معیوب `ViewModel A → UseCase B → Repository C → ViewModel A` است.
 
 ## Practical Examples
 
@@ -299,7 +299,7 @@ src/app/
   1. باز کردن کامل `BaseSettings` در `pydantic_settings`.
   2. توضیح ساده‌تر درباره `src/` layout.
   3. نحوه ایجاد و تشخیص Circular Dependency و محل فراخوانی `settings = Settings()`.
-- منتور همه موارد را با مثال کد و مقایسه با [[Kotlin|Android]] پاسخ داد و تمرین ساختاری را نیز خودش تشریح کرد.
+- منتور همه موارد را با مثال کد و مقایسه با [[Android]] پاسخ داد و تمرین ساختاری را نیز خودش تشریح کرد.
 - **Status:** در این گفتگو هنوز `COMPLETED` نشد (قرار شد این ساختار در یک پروژه کوچک پیاده‌سازی و بررسی شود؛ Confidence هدف: 8/10).
 
 ## Key Takeaways

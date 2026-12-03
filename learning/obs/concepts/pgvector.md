@@ -14,7 +14,7 @@ tags:
 
 # pgvector
 
-افزونه جستجوی برداری برای [[PostgreSQL]] با پشتیبانی از ستون `vector`، عملگر `<=>` ([[Cosine Similarity|Cosine Distance]]) و ایندکس‌های [[HNSW]] برای پیاده‌سازی [[RAG]] در کنار داده‌های رابطه‌ای.
+افزونه جستجوی برداری برای [[PostgreSQL]] با پشتیبانی از ستون `vector`، عملگر `<=>` ([[Cosine Distance]]) و ایندکس‌های [[HNSW]] برای پیاده‌سازی [[RAG]] در کنار داده‌های رابطه‌ای.
 
 ## Related Concepts
 

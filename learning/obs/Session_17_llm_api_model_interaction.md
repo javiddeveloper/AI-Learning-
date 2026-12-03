@@ -3,7 +3,7 @@ title: "Session 17 — LLM API & Model Interaction"
 session: 17
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 17"
   - "LLM API & Model Interaction"
@@ -255,7 +255,7 @@ async def call_llm():
   2. توضیح `JSON generation`، `classification` و `data extraction`.
   3. معرفی Tenacity و نحوه کار Jitter با `wait_random_exponential`.
   4. باز کردن جریان `LLM output → Validation → Grounding / Tools / RAG → Business Logic`.
-  5. مقایسه Tenacity با `Ktor` و `OkHttp` در [[Kotlin]]/[[Kotlin|Android]].
+  5. مقایسه Tenacity با `Ktor` و `OkHttp` در [[Kotlin]]/[[Android]].
 - **Status:** مفاهیم کامل پوشش داده شد؛ تمرین عملی در این گفتگو اجرا نشد (منتور تأکید کرد برای `COMPLETED` شدن باید پیاده‌سازی عملی انجام شود).
 
 ## Key Takeaways

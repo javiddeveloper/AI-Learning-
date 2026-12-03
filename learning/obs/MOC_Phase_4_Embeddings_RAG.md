@@ -37,6 +37,10 @@ tags:
 - [[Hallucination]]
 - [[Latency & Cost]]
 
+- [[Cosine Distance]]
+
+- [[Metadata]]
+
 ## Related MOCs
 
 - [[MOC_AI_Learning]]

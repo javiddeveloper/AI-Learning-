@@ -17,7 +17,7 @@ tags:
 
 # Session 01 — Python Fundamentals
 
-> هدف این جلسه آشنایی عملی با مبانی [[Python]] موردنیاز برای [[AI Engineering|Backend]] و [[AI Engineering]] و مقایسه آن‌ها با [[Kotlin]]/[[Kotlin|Java]] بود.
+> هدف این جلسه آشنایی عملی با مبانی [[Python]] موردنیاز برای [[AI Engineering|Backend]] و [[AI Engineering]] و مقایسه آن‌ها با [[Kotlin]]/Java بود.
 
 ## Learning Objectives
 

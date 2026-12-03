@@ -3,7 +3,7 @@ title: "Session 22 — LLM Mental Model"
 session: 22
 phase: "Phase 2 — LLM Engineering"
 type: learning-session
-status: completed
+status: practicing
 aliases:
   - "Session 22"
   - "LLM Mental Model"
@@ -177,7 +177,7 @@ Temperature روی میزان تصادفی‌بودن و تنوع generation ا�
 
 ## Connection to Existing Knowledge
 
-- در ذهنیت [[Kotlin|Android]] / [[Kotlin]]، چرخه Tokenization شبیه تبدیل `String → List<Token> → Model → List<Token> → String` است.
+- در ذهنیت [[Android]] / [[Kotlin]]، چرخه Tokenization شبیه تبدیل `String → List<Token> → Model → List<Token> → String` است.
 - در معماری Backend که در [[Session_21_ai_ready_backend]] ساختیم:
   - الگوی سنتی: `FastAPI → Service → External API → Response → Validation → Business Logic`
   - الگوی AI: `FastAPI → Chat Service → LLM Client (Protocol) → Provider Adapter → LLM Provider → LLM Response → Structured / Semantic Validation → Grounding / RAG / Tools → Business Logic`

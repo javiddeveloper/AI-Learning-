@@ -8,7 +8,6 @@ aliases:
   - "OpenAPI"
   - "Swagger"
   - "httpx"
-  - "WebSocket"
 tags:
   - ai-learning
   - concept

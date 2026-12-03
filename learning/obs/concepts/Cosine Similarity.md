@@ -3,7 +3,6 @@ title: "Cosine Similarity"
 type: concept
 moc: "[[MOC_Phase_4_Embeddings_RAG]]"
 aliases:
-  - "Cosine Distance"
   - "Euclidean Distance"
 tags:
   - ai-learning
@@ -15,10 +14,11 @@ tags:
 
 # Cosine Similarity
 
-معیار سنجش شباهت زاویه‌ای بین دو بردار [[Embeddings]] (و معادل فاصله آن Cosine Distance با عملگر `<=>` در [[pgvector]]) برای رتبه‌بندی اسناد در [[Retrieval]].
+معیار سنجش شباهت زاویه‌ای بین دو بردار [[Embeddings]] در بازه `[-1, 1]` برای رتبه‌بندی اسناد در [[Retrieval]]. مفهوم متمایز اما مرتبط با آن [[Cosine Distance]] است که برابر `1 - Cosine Similarity` تعریف می‌شود (عملگر `<=>` در [[pgvector]]).
 
 ## Related Concepts
 
+- [[Cosine Distance]]
 - [[Embeddings]]
 - [[pgvector]]
 - [[Retrieval]]

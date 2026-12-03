@@ -91,7 +91,7 @@ Network retry ≠ duplicate business operation
 
 ### 5. نقش Server و Client در FastAPI
 
-[[FastAPI]] نسبت به اپلیکیشن موبایل ([[Kotlin|Android]]) نقش **Server** دارد و درخواست‌ها را دریافت می‌کند؛ اما وقتی خودش برای تکمیل کار به سرویس‌های بیرونی (مثل Weather API یا [[LLM]] API) درخواست می‌زند، نقش **Client** پیدا می‌کند و از کتابخانه‌هایی مثل httpx استفاده می‌کند:
+[[FastAPI]] نسبت به اپلیکیشن موبایل ([[Android]]) نقش **Server** دارد و درخواست‌ها را دریافت می‌کند؛ اما وقتی خودش برای تکمیل کار به سرویس‌های بیرونی (مثل Weather API یا [[LLM]] API) درخواست می‌زند، نقش **Client** پیدا می‌کند و از کتابخانه‌هایی مثل httpx استفاده می‌کند:
 
 ```text
                  ┌──────────────┐
@@ -114,7 +114,7 @@ Android ────────►│   FastAPI    │──────► Wea
 
 ## Connection to Existing Knowledge
 
-نگاشت ذهنی از [[Kotlin|Android]] / [[Kotlin]] به FastAPI:
+نگاشت ذهنی از [[Android]] / [[Kotlin]] به FastAPI:
 
 | Android / Kotlin | Python / FastAPI |
 |---|---|

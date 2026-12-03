@@ -3,7 +3,7 @@ title: "Session 21 — AI-Ready Backend Architecture"
 session: 21
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: practicing
 aliases:
   - "Session 21"
   - "AI-Ready Backend Architecture"
@@ -26,7 +26,7 @@ tags:
 ## Learning Objectives
 
 - طراحی معماری تمیز و نهایی Phase 1 برای یک Backend آماده اتصال به [[LLM]] بدون وابستگی مستقیم Business Logic به Provider خاص
-- تعریف مرز [[Protocol|LLMClient]] با استفاده از [[Protocol]] و درک [[Protocol|Structural Typing]] (Implicit Implementation) و کاربرد `...` (Ellipsis) در [[Python]]
+- تعریف مرز `LLMClient` با استفاده از [[Protocol]] و درک [[Protocol|Structural Typing]] (Implicit Implementation) و کاربرد `...` (Ellipsis) در [[Python]]
 - جداسازی لایه‌ها: Route (`POST /chat`)، مدل‌های [[Pydantic]]، `ChatService`، `LLMClient` Protocol و `MockLLMClient`
 - اتصال لایه‌ها با [[FastAPI]] [[Dependency Injection]] (`Depends`) و محافظت از endpoint با [[Authentication & Authorization|JWT]] Authentication
 - شناخت مدل داده پایه برای تاریخچه گفتگو (`users → conversations → messages`)
@@ -127,7 +127,7 @@ MockLLMClient    OpenAILLMClient   GeminiLLMClient   LocalLLMClient
 
 ## Connection to Existing Knowledge
 
-- این الگو دقیقاً معادل الگوی `Repository / DataSource / interface` در [[Kotlin|Android]] است.
+- این الگو دقیقاً معادل الگوی `Repository / DataSource / interface` در [[Android]] است.
 - تفاوت اصلی [[Python]] `Protocol` با `interface` در [[Kotlin]]:
   - در [[Kotlin]] پیاده‌سازی صریح است (`class MockLLMClient : LLMClient` با `override suspend fun generate(...)`).
   - در Python با `Protocol` پیاده‌سازی ضمنی (Structural Typing) است؛ کافی است کلاس ساختار و امضای متد موردنیاز را داشته باشد.

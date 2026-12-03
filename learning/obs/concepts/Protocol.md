@@ -5,7 +5,6 @@ moc: "[[MOC_Phase_1_Python_Backend]]"
 aliases:
   - "Structural Typing"
   - "Adapter Pattern"
-  - "LLMClient"
 tags:
   - ai-learning
   - concept

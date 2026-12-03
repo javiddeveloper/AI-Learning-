@@ -32,7 +32,7 @@ tags:
 - آشنایی با [[Embeddings|Dense Vector]] (بردار متراکم)، ابعاد بردار (Dimension) و محاسبه [[Cosine Similarity]] (شباهت کسینوسی) در [[Python]]
 - شناخت جایگاه [[Embeddings]] در معماری [[RAG]] و معیارهای ارزیابی مدل Embedding (`Recall@K`، `Latency`، `Cost`)
 - درک [[Chunking]] (تفاوت `Fixed-size Chunking` و `Semantic Chunking` و نقش `Overlap`) و رویکرد Baseline-first در Production
-- طراحی [[RAG|Metadata]] و پیاده‌سازی کنترل دسترسی اجباری در Multi-tenant RAG
+- طراحی [[Metadata]] و پیاده‌سازی کنترل دسترسی اجباری در Multi-tenant RAG
 - پیاده‌سازی نرمال‌سازی هدفمند متن فارسی (`Persian Text Normalization`) با حفظ متن اصلی و تست آن
 
 ## Concepts

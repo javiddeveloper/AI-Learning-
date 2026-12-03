@@ -3,8 +3,6 @@ title: "Kotlin"
 type: concept
 moc: "[[MOC_Phase_1_Python_Backend]]"
 aliases:
-  - "Java"
-  - "Android"
   - "JVM"
 tags:
   - ai-learning

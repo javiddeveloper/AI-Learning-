@@ -3,7 +3,7 @@ title: "Session 28 — Function & Tool Calling"
 session: 28
 phase: "Phase 3 — Structured Outputs & Tool Calling"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 28"
   - "Function & Tool Calling"

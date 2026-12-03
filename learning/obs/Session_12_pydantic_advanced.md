@@ -167,7 +167,7 @@ HTTP Response
 ## Connection to Existing Knowledge
 
 - `model_dump()` از نظر کاربرد شبیه تبدیل `data class` در [[Kotlin]] به ساختار قابل ارسال است.
-- معماری لایه‌ای با `Application / Service` شبیه الگوی رایج در [[Kotlin|Android]] است:
+- معماری لایه‌ای با `Application / Service` شبیه الگوی رایج در [[Android]] است:
 
 ```text
 FastAPI Endpoint  ≈  UI / Controller
@@ -249,7 +249,7 @@ Client JSON → FastAPI → ChatRequest (Nested validation روی request.user) 
 ## My Answers and Review
 
 - طبق قانون جلسه قبل، تمرین توسط منتور حل و توضیح داده شد.
-- کاربر درباره مفهوم و نقش `Application / Service` در نمودار معماری سؤال پرسید که با مثال `ChatService` و مقایسه با `ViewModel / UseCase / Repository` در [[Kotlin|Android]] توضیح داده شد.
+- کاربر درباره مفهوم و نقش `Application / Service` در نمودار معماری سؤال پرسید که با مثال `ChatService` و مقایسه با `ViewModel / UseCase / Repository` در [[Android]] توضیح داده شد.
 - **Status:** `COMPLETED` (پوشش کامل Nested Models، Defaults، Serialization، `model_dump()`، `model_dump_json()`، Request/Response Models و `response_model`).
 
 ## Key Takeaways

@@ -3,7 +3,7 @@ title: "Session 15 — Python Type System & Generics"
 session: 15
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: practicing
 aliases:
   - "Session 15"
   - "Python Type System & Generics"

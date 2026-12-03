@@ -125,7 +125,7 @@ main
 
 ## Connection to Existing Knowledge
 
-تشبیه به [[Kotlin|Android]] و Gradle (از نظر mental model):
+تشبیه به [[Android]] و Gradle (از نظر mental model):
 
 ```text
 Android:

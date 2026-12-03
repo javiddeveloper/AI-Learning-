@@ -3,7 +3,7 @@ title: "Session 14 — Redis Basics & Caching"
 session: 14
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: completed
+status: in-progress
 aliases:
   - "Session 14"
   - "Redis Basics & Caching"
@@ -239,7 +239,7 @@ User Request → FastAPI → Redis (cache hit → return)
 ## Connection to Existing Knowledge
 
 - Redis را می‌توان تقریباً مانند یک `Map<K, V>` بسیار سریع و اشتراکی (shared) بین چند instance از Backend در نظر گرفت (البته با قابلیت‌های بسیار بیشتر).
-- الگوی نام‌گذاری کلیدها با Namespace (`user:100`، `weather:Baku`) از نظر ذهنی مشابه ساختار مسیرها (`user/{id}`) یا Cache Keyها در [[Kotlin|Android]] است.
+- الگوی نام‌گذاری کلیدها با Namespace (`user:100`، `weather:Baku`) از نظر ذهنی مشابه ساختار مسیرها (`user/{id}`) یا Cache Keyها در [[Android]] است.
 
 ## Practical Examples
 

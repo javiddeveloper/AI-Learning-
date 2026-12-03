@@ -66,6 +66,10 @@ tags:
 - [[Docker Compose]]
 - [[Kotlin]]
 
+- [[Android]]
+
+- [[WebSocket]]
+
 ## Related MOCs
 
 - [[MOC_AI_Learning]]

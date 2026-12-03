@@ -28,7 +28,7 @@ tags:
 ## Learning Objectives
 
 - درک [[LLM|LLM API]] به‌عنوان یک HTTP API و چرخه کامل Request / Response
-- پیاده‌سازی مرز [[Protocol|LLMClient]] با [[Protocol]] و الگوی [[Protocol|Adapter Pattern]] (`OpenAIClient`، `MockLLMClient` و قابلیت افزودن `GeminiClient`)
+- پیاده‌سازی مرز `LLMClient` با [[Protocol]] و الگوی [[Protocol|Adapter Pattern]] (`OpenAIClient`، `MockLLMClient` و قابلیت افزودن `GeminiClient`)
 - اتصال واقعی [[FastAPI]] به [[LLM|OpenAI]] Responses API با `AsyncOpenAI` و `responses.create()`
 - مدیریت تنظیمات و API Key با [[pydantic-settings]] بدون Hardcode کردن Secret
 - پیاده‌سازی [[Exception Handling|Error Normalization]] برای تبدیل خطاهای اختصاصی Provider به خطاهای داخلی پروژه (`LLMError` hierarchy)
@@ -120,7 +120,7 @@ LLMError
 
 ## Connection to Existing Knowledge
 
-- معادل مستقیم **Clean Architecture** و **Dependency Inversion** در [[Kotlin]] / [[Kotlin|Android]]:
+- معادل مستقیم **Clean Architecture** و **Dependency Inversion** در [[Kotlin]] / [[Android]]:
   - `class LLMClient(Protocol)` معادل `interface LLMClient { suspend fun generate(message: String): String }`
   - `await self._client.responses.create(...)` از نظر مفهومی معادل فراخوانی یک تابع `suspend` در [[Asyncio|Kotlin Coroutines]] است.
 
