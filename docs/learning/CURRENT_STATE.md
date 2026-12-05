@@ -227,7 +227,7 @@ Verify the Session 33 exercise locally, then add hybrid search only after the de
 
 ## Session 37 — Workflow vs Agent
 
-**Status:** PRACTICING (Explained + Practiced; not Completed).
+**Status:** IN_PROGRESS — conceptual checkpoint COMPLETED (Explained + Practiced); implementation and tests remain.
 
 Covered:
 - Workflow vs Agent and deterministic vs dynamic control flow.
@@ -240,6 +240,8 @@ Learner review:
 - Chose Hybrid for the transaction investigation scenario. The Refund decision was refined so eligibility and execution remain controlled by Business Policy/Application.
 - Initial answer about Timeout responsibilities was incomplete. After feedback, the boundary was clarified: Application enforces Timeout/Retry policy; Agent interprets the result and chooses a permitted next action.
 - Correctly identified Application as the owner of the retry limit and the component that blocks a fourth attempt.
+
+Conceptual checkpoint: COMPLETED — all conceptual topics and scenario-based review covered so far.
 
 Evidence status:
 - Explained: yes
