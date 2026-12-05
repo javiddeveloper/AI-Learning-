@@ -10,7 +10,7 @@ Phase 5 — AI Workflows & Agents
 Session 37 — Workflow vs Agent
 
 ## Current Status
-PRACTICING — conceptual explanations and scenario-based review completed; no implementation or runtime tests yet
+CONCEPTUAL CHECKPOINT COMPLETED — Explained + Practiced. Overall Session remains IN_PROGRESS because practical implementation, tests and implementation review are still pending.
 
 ## Current Goal
 Understand when to use deterministic Workflows, when Agent-driven decisions add value, and how to enforce safe boundaries in a Hybrid architecture.
