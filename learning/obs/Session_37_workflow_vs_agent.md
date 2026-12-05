@@ -380,11 +380,12 @@ async def check_with_retry(transaction_id: str):
 
 ## Session Status
 
+- **Conceptual checkpoint:** `COMPLETED` — مباحث مفهومی و تمرین‌های تصمیم‌گیری انجام‌شده تا این مرحله مرور شدند.
 - **Explained:** تفاوت Workflow و Agent، معماری Hybrid و مرز مسئولیت Agent/Application.
 - **Practiced:** تحلیل سناریوی Banking، مدیریت Timeout و محدودیت Retry از طریق پرسش و پاسخ.
 - **Implemented:** در این Session پیاده‌سازی عملی انجام نشده است.
 - **Tested:** تست اجرایی انجام نشده است.
-- **Overall:** `IN_PROGRESS` — درک مفهومی اولیه تمرین شده، اما طراحی و پیاده‌سازی عملی Hybrid Workflow + Agent و ارزیابی آن باقی مانده است.
+- **Overall:** `IN_PROGRESS` — بخش مفهومی تا این مرحله تکمیل شده است؛ طراحی و پیاده‌سازی عملی Hybrid Workflow + Agent، تست و Review آن باقی مانده است.
 
 ## Related Notes
 
