@@ -4,16 +4,16 @@
 Senior AI Engineer — prioritize practical Machine Learning, NLP, Deep Learning, Transformer fine-tuning, model serving, inference optimization, and production MLOps in addition to the existing LLM/RAG track. This strategic change does not reset current learning progress.
 
 ## Current Phase
-Phase 4 — Embeddings, Vector Search & RAG
+Phase 5 — AI Workflows & Agents
 
 ## Current Topic
-Session 33 — RAG Retrieval Pipeline
+Session 37 — Workflow vs Agent
 
 ## Current Status
-IN_PROGRESS — retrieval exercise and tests authored; local execution and learner review remain
+PRACTICING — conceptual explanations and scenario-based review completed; no implementation or runtime tests yet
 
 ## Current Goal
-Build a tenant-safe retrieval pipeline that finds relevant chunks and assembles a bounded, attributable context for an LLM.
+Understand when to use deterministic Workflows, when Agent-driven decisions add value, and how to enforce safe boundaries in a Hybrid architecture.
 
 ## Session 27 — Historical Work
 
@@ -223,3 +223,35 @@ Next actions:
 ## Next Recommended Step
 
 Verify the Session 33 exercise locally, then add hybrid search only after the dense baseline is understood and tested.
+
+
+## Session 37 — Workflow vs Agent
+
+**Status:** PRACTICING (Explained + Practiced; not Completed).
+
+Covered:
+- Workflow vs Agent and deterministic vs dynamic control flow.
+- Hybrid architecture for a banking transaction assistant.
+- Agent responsibilities: interpreting Tool results, recognizing missing information and selecting the next permitted action.
+- Application responsibilities: Tool execution, Timeout, bounded Retry, error normalization, Authorization and enforcement of guardrails.
+- Production concerns: Maximum Iterations, Idempotency, Human Approval, Observability and Cost Control.
+
+Learner review:
+- Chose Hybrid for the transaction investigation scenario. The Refund decision was refined so eligibility and execution remain controlled by Business Policy/Application.
+- Initial answer about Timeout responsibilities was incomplete. After feedback, the boundary was clarified: Application enforces Timeout/Retry policy; Agent interprets the result and chooses a permitted next action.
+- Correctly identified Application as the owner of the retry limit and the component that blocks a fourth attempt.
+
+Evidence status:
+- Explained: yes
+- Practiced: yes
+- Implemented: no
+- Tested: no
+
+Remaining:
+- Design and implement a bounded Hybrid Workflow + Agent example.
+- Add tests for Tool errors, retry limits, authorization boundaries and side-effect safety.
+- Review the implementation before marking the topic Completed.
+
+**Next session:** Session 38 — LangChain Fundamentals (per `SESSION_GUIDE.md`).
+
+**Historical note:** Session 33's local runtime verification and review remain unresolved in the existing learning records; starting Session 37 does not imply that Session 33 was verified or completed.
