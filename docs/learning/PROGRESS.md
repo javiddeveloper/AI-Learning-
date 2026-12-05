@@ -271,7 +271,9 @@ Implemented:
 
 
 ### Session 37 — Workflow vs Agent
-**Status:** PRACTICING — conceptual explanation and scenario-based review completed; implementation and tests remain
+**Status:** IN_PROGRESS — conceptual checkpoint COMPLETED; practical implementation and tests remain
+
+**Conceptual checkpoint:** COMPLETED (Explained + Practiced). This records completion of the theory and reviewed decision-making exercises only; it does not mark the full Session as COMPLETED.
 
 Covered:
 - Deterministic Workflow vs dynamic Agent control flow
@@ -286,6 +288,8 @@ Covered:
 - Correctly identified Application as the component that must prevent a fourth retry after the retry limit is reached.
 
 **Status detail:**
+- Conceptual checkpoint: COMPLETED
+- Overall Session: IN_PROGRESS
 - Explained: yes
 - Practiced: yes
 - Implemented: no
