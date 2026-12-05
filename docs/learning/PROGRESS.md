@@ -11,10 +11,10 @@
 - COMPLETED
 
 ## Current Phase
-**Phase 4 — Embeddings, Vector Search & RAG**
+**Phase 5 — AI Workflows & Agents**
 
 ## Current Topic
-**Session 33 — RAG Retrieval Pipeline**
+**Session 37 — Workflow vs Agent**
 
 ## Phase 1 Progress
 | Topic | Status | Confidence | Notes |
@@ -268,3 +268,28 @@ Implemented:
 **Schema alignment:** The SQL adapter was checked against Session 32 `schema.sql`: it joins `documents` for `source_name`, reads `document_chunks.id` and `page_number`, and filters on `tenant_id`.
 
 **Scope note:** Hybrid search, query expansion, reranking and model-based compression remain follow-up topics; this implementation establishes a dense-retrieval baseline.
+
+
+### Session 37 — Workflow vs Agent
+**Status:** PRACTICING — conceptual explanation and scenario-based review completed; implementation and tests remain
+
+Covered:
+- Deterministic Workflow vs dynamic Agent control flow
+- Hybrid architecture for a banking transaction assistant
+- Separation of Agent decision-making from Application execution and infrastructure responsibilities
+- Timeout, normalized tool errors, bounded Retry and Application-enforced retry limits
+- Production boundaries: Authorization, Idempotency, Human Approval, Observability and Cost Control
+
+**Learner evidence:**
+- Selected Hybrid for the transaction/account lookup and analysis scenario; the Refund eligibility check and execution were refined to remain under deterministic Business Policy and Application control.
+- Initially gave an incomplete responsibility split for a Tool Timeout; after review, identified Application as the owner of bounded Retry/Timeout enforcement and Agent as the owner of interpreting results and choosing the next permitted action.
+- Correctly identified Application as the component that must prevent a fourth retry after the retry limit is reached.
+
+**Status detail:**
+- Explained: yes
+- Practiced: yes
+- Implemented: no
+- Tested: no
+- Do not mark COMPLETED until a practical implementation and review provide evidence.
+
+**Next:** Session 38 — LangChain Fundamentals, following the Session Guide. Session 33's previously recorded local runtime verification remains an outstanding historical item and has not been declared complete.
