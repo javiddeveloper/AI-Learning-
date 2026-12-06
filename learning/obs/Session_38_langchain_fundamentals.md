@@ -41,7 +41,7 @@ tags:
 
 هدف استفاده از Framework نباید صرفاً کوتاه‌تر شدن کد باشد. باید بررسی کنیم آیا abstractionهای آن واقعاً پیچیدگی Integration و Composition را کاهش می‌دهند یا فقط یک لایه غیرضروری به سیستم اضافه می‌کنند.
 
-**وضعیت:** در محدوده آموزشی Session قرار دارد؛ توضیح و ارزیابی عملی هنوز ثبت نشده است.
+**وضعیت:** `Explained` — نقش LangChain به‌عنوان Framework برای اتصال اجزای LLM و ضرورت ارزیابی ارزش واقعی abstraction توضیح داده شد.
 
 ### 2. Runnable
 
@@ -55,7 +55,7 @@ tags:
 - تفاوت اجرای ترتیبی و اجرای موازی در APIهای مربوط
 - نحوه عبور داده از یک مرحله به مرحله بعد
 
-**وضعیت:** نیازمند توضیح و پیاده‌سازی.
+**وضعیت:** `Explained` در سطح مقدماتی — Runnable به‌عنوان قرارداد مشترک برای اجزای قابل اجرا معرفی شد. ترکیب اجزا با LCEL و عملگر `|` توضیح داده شد. بررسی کامل متدها و اجرای عملی هنوز باقی است.
 
 ### 3. Prompt Templates
 
@@ -69,7 +69,7 @@ tags:
 - مدیریت ورودی‌های ناقص یا نامعتبر
 - جداسازی دستورهای ثابت از داده‌های ورودی کاربر
 
-**وضعیت:** نیازمند توضیح و پیاده‌سازی.
+**وضعیت:** `Explained` در سطح مقدماتی — نقش Prompt Template و عبور ورودی‌های پارامتری معرفی شد؛ تمرین و اجرای مستقل هنوز باقی است.
 
 ### 4. Model Integrations
 
@@ -84,7 +84,7 @@ Model Integration لایه اتصال Framework به Provider یا مدل است
 - Timeout و محدودیت‌های عملیاتی
 - تفاوت abstraction مدل در Framework با فراخوانی مستقیم SDK
 
-**وضعیت:** نیازمند بررسی عملی.
+**وضعیت:** `Explained` در سطح مقدماتی — Model به‌عنوان یک Component در زنجیره معرفی شد. نمونه اتصال `ChatOpenAI` به Pipeline ارائه شد؛ اجرای واقعی و بررسی خطاها هنوز تأیید نشده است.
 
 ### 5. Document Abstractions و Retrievers
 
@@ -175,23 +175,141 @@ Frameworkهایی مانند LangChain تلاش می‌کنند قرارداده
 
 ## Practical Examples
 
-### وضعیت پیاده‌سازی در شروع Session
+### 1. اولین Runnable Pipeline — نمونه ارائه‌شده
 
-در شروع Session 38، مسیر آموزشی LangChain Fundamentals از روی Session Guide مشخص شد و رویکرد انتخاب‌شده برای ادامه، شروع با کدنویسی بود.
+برای شروع کدنویسی، ساختار پروژه زیر پیشنهاد شد:
 
-جزئیات کد، فایل‌های ایجادشده، خروجی اجرا یا نتیجه تست در محتوای قابل استناد این یادداشت ثبت نشده‌اند؛ بنابراین هیچ پیاده‌سازی یا تستی به‌عنوان انجام‌شده گزارش نمی‌شود.
+```text
+session-38/
+├── main.py
+├── pyproject.toml
+└── .env
+```
 
-### پیاده‌سازی‌هایی که باید در Session ثبت شوند
+نصب وابستگی‌ها با `uv`:
 
-- یک Prompt Template با ورودی مشخص
-- اتصال Template به یک Chat Model
+```bash
+uv init
+uv add langchain-openai python-dotenv
+```
+
+محتوای فایل `.env`:
+
+```env
+OPENAI_API_KEY=your_api_key
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+فایل `.env` باید در `.gitignore` قرار بگیرد و نباید وارد Git شود.
+
+نمونه `main.py` ارائه‌شده:
+
+```python
+import os
+
+from dotenv import load_dotenv
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+
+load_dotenv()
+
+model = ChatOpenAI(
+    model=os.environ["OPENAI_MODEL"],
+    temperature=0,
+    timeout=30,
+    max_retries=2,
+)
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a professional Python instructor."),
+    ("human", "Explain {topic} in Persian with one practical example."),
+])
+
+output_parser = StrOutputParser()
+
+chain = prompt | model | output_parser
+
+
+def main() -> None:
+    result = chain.invoke({
+        "topic": "Python AsyncIO"
+    })
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+این کد یک نمونه آموزشی برای اتصال سه Component است:
+
+```text
+Input
+  ↓
+ChatPromptTemplate
+  ↓
+ChatOpenAI
+  ↓
+StrOutputParser
+  ↓
+Final string
+```
+
+جریان نوع داده در این Pipeline:
+
+- ورودی Chain: یک Dictionary شامل مقدار `topic`
+- خروجی Prompt: یک PromptValue شامل پیام‌های ساخته‌شده
+- خروجی Chat Model: یک `AIMessage`
+- خروجی `StrOutputParser`: یک `str`
+
+ترکیب با عملگر `|` یک زنجیره از Runnableها می‌سازد؛ خروجی هر مرحله به ورودی مرحله بعد منتقل می‌شود.
+
+### 2. بررسی جداگانه خروجی هر Component
+
+کد بررسی پیشنهادی:
+
+```python
+prompt_result = prompt.invoke({"topic": "AsyncIO"})
+print(type(prompt_result))
+
+model_result = model.invoke(prompt_result)
+print(type(model_result))
+
+final_result = output_parser.invoke(model_result)
+print(type(final_result))
+```
+
+**وضعیت:** کد و دستور اجرا ارائه شده‌اند؛ هنوز از کاربر خروجی اجرای واقعی دریافت نشده است. بنابراین اجرای موفق، نصب وابستگی‌ها یا صحت Runtime تأیید نشده‌اند.
+
+### 3. Model replacement و Loose Coupling
+
+Pipeline زیر:
+
+```python
+chain = prompt | model | output_parser
+```
+
+از نظر طراحی امکان می‌دهد Model Component با پیاده‌سازی سازگار دیگری جایگزین شود، بدون آنکه الزاماً کل Pipeline بازنویسی شود.
+
+این ویژگی به مفهوم **Loose Coupling** نزدیک است: اجزا به قرارداد مشترک وابسته‌اند، نه جزئیات پیاده‌سازی داخلی یکدیگر.
+
+با این حال جایگزینی Provider تضمین‌کننده سازگاری کامل نیست. تفاوت در قابلیت‌ها، پارامترها، Tool Calling، Structured Output، خطاها و شکل خروجی ممکن است به تغییر Adapter یا تنظیمات نیاز داشته باشد.
+
+**وضعیت:** مفهوم توضیح داده شد؛ تعویض واقعی Provider هنوز پیاده‌سازی نشده است.
+
+### پیاده‌سازی‌های باقی‌مانده در Session
+
+- بررسی کامل متدهای Runnable مانند `invoke`, `ainvoke`, `batch`, `stream`
+- یک Prompt Template مستقل با ورودی اعتبارسنجی‌شده
 - Composition چند Runnable و بررسی ورودی/خروجی هر مرحله
 - اتصال یک Retriever به جریان پردازش
 - تعریف و اجرای یک Tool با ورودی اعتبارسنجی‌شده
 - دریافت Structured Output و مدیریت Validation Failure
 - مقایسه یک جریان ساده LangChain با Direct SDK
 
-**وضعیت همه موارد:** Pending — تا زمان ثبت کد و Review.
+**وضعیت موارد بالا:** Pending — تا زمان ثبت کد، اجرا و Review.
 
 ## Production Considerations
 
@@ -277,14 +395,27 @@ Frameworkهایی مانند LangChain تلاش می‌کنند قرارداده
 
 ## My Answers and Review
 
-در اطلاعات ثبت‌شده برای این یادداشت، پاسخ نهایی تمرین‌ها یا کد قابل Review وجود ندارد.
+### پرسش مفهومی — جایگزینی Model در Pipeline
 
-- پاسخ‌های تمرین: هنوز ثبت نشده
-- Code Review: انجام نشده
-- Runtime Verification: انجام نشده
-- Test Results: ثبت نشده
+**پرسش:** اگر Model از OpenAI به Anthropic تغییر کند، در معماری مبتنی بر Runnable چه مزیتی داریم؟
 
-این بخش پس از دریافت پاسخ‌ها و بررسی پیاده‌سازی واقعی تکمیل می‌شود.
+**پاسخ کاربر:** «گزینه ۲» — فقط Component مربوط به Model را جایگزین می‌کنیم.
+
+**Review:** پاسخ از نظر مفهوم Composition و Loose Coupling درست است. قرارداد مشترک Runnable کمک می‌کند ساختار کلی Pipeline حفظ شود؛ اما باید سازگاری قابلیت‌ها، پارامترها، Tool Calling، Structured Output و خروجی Provider جدید بررسی شود. تعویض Model همیشه بدون تغییر Adapter یا تنظیمات نیست.
+
+### پرسش ارتباط با دانش قبلی
+
+**پرسش:** این مفهوم در Kotlin به کدام مورد نزدیک‌تر است؟
+
+**وضعیت:** پاسخ هنوز ثبت نشده است.
+
+### وضعیت پاسخ‌ها و پیاده‌سازی
+
+- پاسخ مفهومی Model replacement: داده شده و Review شده است.
+- تمرین‌های کدنویسی: هنوز پاسخ یا خروجی اجرایی از کاربر دریافت نشده است.
+- Code Review: انجام نشده است.
+- Runtime Verification: انجام نشده است.
+- Test Results: ثبت نشده است.
 
 ## Key Takeaways
 
@@ -307,12 +438,12 @@ Frameworkهایی مانند LangChain تلاش می‌کنند قرارداده
 
 ## Session Status
 
-- **Explained:** در حال انجام؛ توضیح کامل مفاهیم و Lifecycle APIها هنوز ثبت نشده است.
-- **Practiced:** انجام‌نشده؛ تمرین‌های عملی هنوز ثبت و Review نشده‌اند.
-- **Implemented:** در اطلاعات قابل استناد این یادداشت، پیاده‌سازی تأییدشده‌ای ثبت نشده است.
+- **Explained:** بخشی از مباحث مقدماتی شامل نقش LangChain، Runnable، LCEL، Prompt/Model/Parser و Loose Coupling توضیح داده شده است؛ Lifecycle کامل APIها و سایر موضوعات Session باقی است.
+- **Practiced:** یک پرسش مفهومی درباره تعویض Model پاسخ داده و Review شده است؛ تمرین عملی هنوز انجام/Review نشده است.
+- **Implemented:** کد نمونه ارائه شده، اما اجرای آن توسط کاربر تأیید نشده است.
 - **Tested:** انجام‌نشده؛ خروجی تست ثبت نشده است.
 - **Overall:** `IN_PROGRESS`.
-- **Next:** پیاده‌سازی گام‌به‌گام LangChain Fundamentals و ثبت کد، اجرای تست و Review واقعی.
+- **Next:** اجرای نمونه `main.py`، ثبت خروجی `type()` در هر مرحله و پاسخ به پرسش ارتباط Runnable با Kotlin Interface/Dependency Injection.
 
 ## Related Notes
 
