@@ -14,7 +14,7 @@
 **Phase 5 — AI Workflows & Agents**
 
 ## Current Topic
-**Session 37 — Workflow vs Agent**
+**Session 40 — Tool-Using Agents**
 
 ## Phase 1 Progress
 | Topic | Status | Confidence | Notes |
@@ -297,3 +297,20 @@ Covered:
 - Do not mark COMPLETED until a practical implementation and review provide evidence.
 
 **Next:** Session 38 — LangChain Fundamentals, following the Session Guide. Session 33's previously recorded local runtime verification remains an outstanding historical item and has not been declared complete.
+
+
+### Session 40 — Tool-Using Agents
+**Status:** IN_PROGRESS — session started; no Session 40 concepts have yet been explained, practiced, implemented, or tested.
+
+**Scope from `docs/learning/SESSION_GUIDE.md`:**
+- Build an agent using multiple tools with validation and error handling.
+
+**Initial status:**
+- Explained: not yet
+- Practiced: not yet
+- Implemented: not yet
+- Tested: not yet
+
+**Next:** Establish the tool-calling lifecycle and the responsibility boundary between the model, tool definitions, and application-side execution; then implement a bounded multi-tool agent with validation and error handling.
+
+**Historical status note:** Sessions 37, 38, and 39 remain IN_PROGRESS. Starting Session 40 does not imply completion of those sessions or resolve their outstanding practical/runtime work.
