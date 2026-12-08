@@ -7,13 +7,13 @@ Senior AI Engineer — prioritize practical Machine Learning, NLP, Deep Learning
 Phase 5 — AI Workflows & Agents
 
 ## Current Topic
-Session 37 — Workflow vs Agent
+Session 40 — Tool-Using Agents
 
 ## Current Status
-CONCEPTUAL CHECKPOINT COMPLETED — Explained + Practiced. Overall Session remains IN_PROGRESS because practical implementation, tests and implementation review are still pending.
+IN_PROGRESS — Session started. No Session 40 explanation, practice, implementation, or tests have been completed yet.
 
 ## Current Goal
-Understand when to use deterministic Workflows, when Agent-driven decisions add value, and how to enforce safe boundaries in a Hybrid architecture.
+Build a multi-tool agent and understand the tool-calling lifecycle, schema/input validation, application-side execution boundaries, and safe error handling. Preserve the IN_PROGRESS status of Sessions 37–39 until their remaining work is reviewed.
 
 ## Session 27 — Historical Work
 
@@ -257,3 +257,20 @@ Remaining:
 **Next session:** Session 38 — LangChain Fundamentals (per `SESSION_GUIDE.md`).
 
 **Historical note:** Session 33's local runtime verification and review remain unresolved in the existing learning records; starting Session 37 does not imply that Session 33 was verified or completed.
+
+
+## Session 40 — Tool-Using Agents
+
+**Status:** IN_PROGRESS — started, no learning or implementation evidence recorded yet.
+
+**Scope:** Build an agent using multiple tools with validation and error handling, following `docs/learning/SESSION_GUIDE.md`.
+
+**Next step:** Explain the tool-calling lifecycle and clearly separate model tool selection from application-side validation, authorization, and execution. Then build and test a bounded multi-tool example.
+
+**Status tracking:**
+- Explained: not yet
+- Practiced: not yet
+- Implemented: not yet
+- Tested: not yet
+
+Sessions 37, 38, and 39 remain IN_PROGRESS; Session 40 does not supersede their outstanding practical work.
