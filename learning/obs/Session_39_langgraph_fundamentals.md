@@ -7,6 +7,8 @@ status: in-progress
 aliases:
   - "Session 39"
   - "LangGraph Fundamentals"
+moc: "[[MOC_Phase_5_Workflows_Agents]]"
+prev: "[[Session_38_langchain_fundamentals]]"
 tags:
   - ai-learning
   - session
@@ -555,6 +557,12 @@ new_state = {
 
 ## Related Notes
 
+- [[MOC_Phase_5_Workflows_Agents]]
 - [[MOC_AI_Learning]]
+- [[LangGraph]]
+- [[LangChain]]
+- [[Workflow vs Agent]]
+- [[AI Agents]]
+- [[Type Hints]]
 - [[Session_37_workflow_vs_agent]]
 - [[Session_38_langchain_fundamentals]]

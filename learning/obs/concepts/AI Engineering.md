@@ -5,9 +5,6 @@ moc: "[[MOC_AI_Learning]]"
 aliases:
   - "Backend Engineering"
   - "Production Engineering"
-  - "AI Agents"
-  - "LangChain"
-  - "LangGraph"
 tags:
   - ai-learning
   - concept
@@ -25,6 +22,10 @@ tags:
 - [[RAG]]
 - [[Tool Calling]]
 - [[Structured Outputs]]
+- [[Workflow vs Agent]]
+- [[AI Agents]]
+- [[LangChain]]
+- [[LangGraph]]
 - [[Latency & Cost]]
 - [[RAGAS]]
 - [[Dependency Injection]]
@@ -50,4 +51,4 @@ tags:
 ## Map of Content
 
 - [[MOC_AI_Learning]]
-- [[MOC_AI_Learning]]
+- [[MOC_Phase_5_Workflows_Agents]]

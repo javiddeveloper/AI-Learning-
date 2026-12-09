@@ -7,6 +7,9 @@ status: in-progress
 aliases:
   - "Session 37"
   - "Workflow vs Agent"
+moc: "[[MOC_Phase_5_Workflows_Agents]]"
+prev: "[[Session_36_persian_enterprise_rag]]"
+next: "[[Session_38_langchain_fundamentals]]"
 tags:
   - ai-learning
   - session
@@ -389,10 +392,16 @@ async def check_with_retry(transaction_id: str):
 
 ## Related Notes
 
+- [[MOC_Phase_5_Workflows_Agents]]
 - [[MOC_AI_Learning]]
+- [[Workflow vs Agent]]
+- [[AI Agents]]
+- [[Tool Calling]]
+- [[Retry & Backoff]]
+- [[Idempotency]]
+- [[Session_26_llm_reliability_cost_latency]]
 - [[Session_28_function_tool_calling]]
-- [[Session_29_reliable_tool_using_ai]]
+- [[Session_29_tool_calling_reliability]]
 - [[Session_38_langchain_fundamentals]]
 - [[Session_39_langgraph_fundamentals]]
-- [[Session_42_agent_reliability]]
-- [[Session_16_retry_timeout_resilience]]
+- Session 42 — Agent Reliability (آینده)

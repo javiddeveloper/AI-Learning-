@@ -27,7 +27,7 @@ tags:
 2. [[LLM]] Engineering
 3. [[Structured Outputs]] & [[Tool Calling]]
 4. [[Embeddings]] & [[RAG]]
-5. AI Workflows & Agents (`LangGraph`)
+5. AI Workflows & Agents ([[LangGraph]])
 6. AI Security
 7. Production AI Engineering
 8. Evaluation, Observability & LLMOps
@@ -94,16 +94,17 @@ tags:
 
 ## 6. Related Notes
 
-- [[Session_01_Python_Fundamentals]]
-- [[Session_29_tool_calling_reliability]]
-- [[Session_30_embeddings_semantic_representation]]
-- [[Session_35_rag_evaluation_with_ragas]]
-- [[Session_36_persian_enterprise_rag]]
-
-## Related Notes
-
 - [[MOC_AI_Learning]]
 - [[MOC_Phase_1_Python_Backend]]
 - [[MOC_Phase_2_LLM_Engineering]]
 - [[MOC_Phase_3_Structured_Outputs_Tools]]
 - [[MOC_Phase_4_Embeddings_RAG]]
+- [[MOC_Phase_5_Workflows_Agents]]
+- [[Session_01_Python_Fundamentals]]
+- [[Session_29_tool_calling_reliability]]
+- [[Session_30_embeddings_semantic_representation]]
+- [[Session_35_rag_evaluation_with_ragas]]
+- [[Session_36_persian_enterprise_rag]]
+- [[Session_37_workflow_vs_agent]]
+- [[Session_38_langchain_fundamentals]]
+- [[Session_39_langgraph_fundamentals]]

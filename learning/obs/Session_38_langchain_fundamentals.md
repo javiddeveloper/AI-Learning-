@@ -7,6 +7,9 @@ status: in-progress
 aliases:
   - "Session 38"
   - "LangChain Fundamentals"
+moc: "[[MOC_Phase_5_Workflows_Agents]]"
+prev: "[[Session_37_workflow_vs_agent]]"
+next: "[[Session_39_langgraph_fundamentals]]"
 tags:
   - ai-learning
   - session
@@ -447,6 +450,11 @@ chain = prompt | model | output_parser
 
 ## Related Notes
 
+- [[MOC_Phase_5_Workflows_Agents]]
 - [[MOC_AI_Learning]]
+- [[LangChain]]
+- [[AI Agents]]
+- [[Tool Calling]]
+- [[Structured Outputs]]
 - [[Session_37_workflow_vs_agent]]
 - [[Session_39_langgraph_fundamentals]]

@@ -3,7 +3,7 @@ title: "Session 05 — Dataclasses, Pydantic & ORM Models"
 session: 5
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: practicing
+status: completed
 aliases:
   - "Session 05"
   - "Dataclasses, Pydantic & ORM Models"
@@ -271,7 +271,9 @@ invalid_request_data = {
 3. استفاده از `float` و `Column(Float)` برای مبلغ پرداخت؛ باید از `Decimal` یا integer در کوچک‌ترین واحد پول استفاده شود.
 4. استفاده از syntax قدیمی SQLAlchemy (`declarative_base` و `Column`) به‌جای سبک 2.x (`DeclarativeBase`، `Mapped`، `mapped_column`).
 
-**Status:** `PRACTICING — 8.5/10` (نیازمند ارسال نسخه اصلاح‌شده `models.py` با Pydantic v2، SQLAlchemy 2.x و `Decimal` پیش از ثبت `COMPLETED`).
+**Status (در زمان چت اولیه):** `PRACTICING — 8.5/10` (نیازمند ارسال نسخه اصلاح‌شده `models.py` با Pydantic v2، SQLAlchemy 2.x و `Decimal` پیش از ثبت `COMPLETED`).
+
+**Synced Status (`PROGRESS.md`):** `COMPLETED` (confidence `8.8/10`) — پیاده‌سازی و Review جریان پرداخت با Dataclass، Pydantic v2 و SQLAlchemy 2.x تکمیل شد.
 
 ## Key Takeaways
 

@@ -3,7 +3,7 @@ title: "Session 07 — Exceptions, Context Managers, Decorators & Configuration"
 session: 7
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: practicing
+status: completed
 aliases:
   - "Session 07"
   - "Exceptions, Context Managers, Decorators & Configuration"
@@ -377,7 +377,8 @@ Payment rejected: Insufficient balance: 800.0
 
 - در این گفتگو ابتدا تمرین کامل توسط منتور طراحی و حل شد.
 - سپس کاربر اعلام کرد که کد Decorator (`log_execution`) و مفهوم Context Manager را عمیقاً متوجه نشده است؛ بنابراین هر دو مفهوم قدم‌به‌قدم (نحوه جایگزینی تابع با `wrapper`، دلیل `*args`/`**kwargs`، نقش `@wraps`، مقایسه با `try/finally` در Kotlin و نقش `yield` در `@contextmanager`) باز و توضیح داده شدند.
-- **Status:** `PRACTICING — 7/10` (نیازمند تمرین/مرور بیشتر روی Decorator و ساخت Context Manager با `__enter__` و `__exit__` پیش از `COMPLETED`).
+- **Status (در زمان چت اولیه):** `PRACTICING — 7/10` (نیازمند تمرین/مرور بیشتر روی Decorator و ساخت Context Manager با `__enter__` و `__exit__` پیش از `COMPLETED`).
+- **Synced Status (`PROGRESS.md`):** `COMPLETED` (confidence `8/10`).
 
 ## Key Takeaways
 

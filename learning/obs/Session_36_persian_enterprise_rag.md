@@ -9,6 +9,7 @@ aliases:
   - "Persian & Enterprise RAG"
 moc: "[[MOC_Phase_4_Embeddings_RAG]]"
 prev: "[[Session_35_rag_evaluation_with_ragas]]"
+next: "[[Session_37_workflow_vs_agent]]"
 tags:
   - ai-learning
   - session

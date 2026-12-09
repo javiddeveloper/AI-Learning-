@@ -3,7 +3,7 @@ title: "Session 22 — LLM Mental Model"
 session: 22
 phase: "Phase 2 — LLM Engineering"
 type: learning-session
-status: practicing
+status: completed
 aliases:
   - "Session 22"
   - "LLM Mental Model"
@@ -237,7 +237,8 @@ User → LLM → Validation → Grounding / RAG / Tools → Business Logic
 
 - در این گفتگو کاربر پس از دریافت درس، پرسید: «خیلی کلی توضیح دادی اینا رو در ادامه باز میکنی یا چیزی نمیگی دیگه؟»
 - منتور تأیید کرد که Session 22 عمداً در سطح **Mental Model** بوده و در جلسات بعدی هر مبحث (از جمله BPE، مصرف توکن فارسی، `top_p` و `max_tokens`، Truncation/Summarization، Failure Modes و معماری Production) به صورت عملی و با پیاده‌سازی باز می‌شود.
-- **Status:** پاسخ تمرین ۶ سؤالی در این چت ثبت نشده است (جلسه در سطح Mental Model بررسی شده و پیش‌نیاز ورود به [[Session_23_direct_llm_apis]] بوده است).
+- **Status (در زمان چت اولیه):** پاسخ تمرین ۶ سؤالی در این چت ثبت نشده است (جلسه در سطح Mental Model بررسی شده و پیش‌نیاز ورود به [[Session_23_direct_llm_apis]] بوده است).
+- **Synced Status (`PROGRESS.md`):** `COMPLETED` (confidence `8/10`).
 
 ## Key Takeaways
 

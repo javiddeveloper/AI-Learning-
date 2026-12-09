@@ -3,7 +3,7 @@ title: "Session 26 — LLM Reliability, Cost & Latency"
 session: 26
 phase: "Phase 2 — LLM Engineering"
 type: learning-session
-status: in-progress
+status: completed
 aliases:
   - "Session 26"
   - "LLM Reliability, Cost & Latency"
@@ -45,7 +45,7 @@ tags:
 
 $$\text{Cost} = \frac{\text{input\_tokens} \times \text{input\_price\_per\_million}}{1{,}000{,}000} + \frac{\text{output\_tokens} \times \text{output\_price\_per\_million}}{1{,}000{,}000}$$
 
-مثال آموزشی: با `2,000` توکن ورودی (\$2 به ازای هر میلیون) و `500` توکن خروجی (\$8 به ازای هر میلیون)، هزینه درخواست برابر `\$0.008` است.
+مثال آموزشی: با `2,000` توکن ورودی (\$2 به ازای هر میلیون) و `500` توکن خروجی (\$8 به ازای هر میلیون)، هزینه درخواست برابر `$0.008` است.
 
 ### 2. Latency؛ تفکیک TTFT و Total Latency
 
@@ -259,7 +259,8 @@ uv run pytest -q
 - این یادداشت حاصل ترکیب سه گفت‌وگوی Session 26 (`Session 26 Reliability`، `Session 26 Summary (Oct 17)` و `Session 26 Summary (Oct 18)`) است.
 - در گفت‌وگوی ۱۸ اکتبر، کاربر صراحتاً پرسید: «بخش latency رو متوجه نشدم بیشتر بازش کن» ← منتور Latency را از پایه با مثال چت‌بات و مقایسه با Login در [[Android]]، Timeline مقایسه TTFT و Total Latency، توضیح خط‌به‌خط `time.perf_counter()` و مفهوم Percentileها (`p50`, `p95`, `p99`) شرح داد.
 - در انتهای توضیح Latency یک سؤال چهارگزینه‌ای مطرح شد (اولین بخش پس از `300ms` و کل پاسخ پس از `2.5s` ← کدام مقدار TTFT و کدام Total Latency است؟) که پاسخی از سوی کاربر در این چت ثبت نشده است.
-- **Status:** `IN_PROGRESS` — فایل‌های اولیه تمرین در Git ثبت شده‌اند، اما اجرای تست‌ها، تکمیل چک‌لیست Production و Review نهایی باقی مانده است.
+- **Status (در زمان چت اولیه):** `IN_PROGRESS` — فایل‌های اولیه تمرین در Git ثبت شده‌اند، اما اجرای تست‌ها، تکمیل چک‌لیست Production و Review نهایی باقی مانده بود.
+- **Synced Status (`PROGRESS.md` / `CURRENT_STATE.md`):** `COMPLETED` (confidence `8/10`) — Cost Guard پیش از فراخوانی Provider پیاده‌سازی شد و ۲۳ تست pytest در ارزیابی ایزوله پاس شدند.
 
 ## Key Takeaways
 

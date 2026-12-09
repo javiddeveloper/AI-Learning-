@@ -3,7 +3,7 @@ title: "Session 21 — AI-Ready Backend Architecture"
 session: 21
 phase: "Phase 1 — Python & Backend"
 type: learning-session
-status: practicing
+status: completed
 aliases:
   - "Session 21"
   - "AI-Ready Backend Architecture"
@@ -248,7 +248,8 @@ POST /chat → JWT Authentication → ChatRequest validation → ChatService →
   1. «الان این چیو ایمپلیمنت کرده؟ اینترفیس داره؟» ← منتور مفهوم `Protocol` و Structural Typing (پیاده‌سازی ضمنی در برابر `implements` صریح در Kotlin) را توضیح داد.
   2. «`...` زیر `async def generate(...)` چیه؟» ← منتور مفهوم **Ellipsis** به‌عنوان placeholder برای تعریف Contract بدون بدنه را توضیح داد.
 - در گفت‌وگوی دوم، منتور کل معماری Session 21، مقایسه با Repository/DataSource در Android و لیست کامل Production Concerns (Retry، Timeout، Rate Limit، Logging، Token tracking، Provider fallback، Mock در تست، تغییر مدل/provider، Evaluation) را جمع‌بندی کرد.
-- **Status:** طبق جمع‌بندی گفت‌وگوی دوم، «تقریباً تکمیل شده» و گام بعدی در roadmap، **Real LLM API Integration** (حرکت از `MockLLMClient` به Real LLM Provider) است.
+- **Status (در زمان چت اولیه):** طبق جمع‌بندی گفت‌وگوی دوم، «تقریباً تکمیل شده» و گام بعدی در roadmap، **Real LLM API Integration** (حرکت از `MockLLMClient` به Real LLM Provider) است.
+- **Synced Status (`PROGRESS.md`):** `COMPLETED` (confidence `8/10`).
 
 ## Key Takeaways
 
