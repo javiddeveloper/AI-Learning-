@@ -32,6 +32,9 @@ tags:
 - فهمیدن اینکه Approval باید به عملیات مشخص و داده‌های تأییدشده متصل باشد
 - آشنایی با ریسک Retry در عملیات دارای Side Effect و نقش **Idempotency**
 - آشنایی با **TOCTOU** و **Optimistic Concurrency Control** در سناریوهای تغییر داده
+- درک **LangGraph Checkpointing** و بازیابی اجرای Graph پس از Restart
+- شناخت `thread_id`، Persistence و الگوی توقف/ادامه با `interrupt()` و `Command(resume=...)`
+- تفکیک **Tool Approval Policy** از تصمیم‌گیری خود مدل
 
 ## Concepts
 
@@ -52,7 +55,7 @@ conversation_state = {
 
 این داده‌ها برای ادامه اجرای همان جریان کاربرد دارند. لازم نیست هر مقدار موقتی برای همیشه نگهداری شود.
 
-در LangGraph، State می‌تواند در طول اجرای Graph بین Nodeها منتقل شود و با Checkpointing امکان بازیابی وضعیت اجرا فراهم شود. جزئیات پیاده‌سازی Checkpointer در این Session هنوز بررسی نشده است.
+در LangGraph، State بین Nodeها منتقل می‌شود. برای بازیابی اجرای Graph بعد از توقف یا Restart، به **Checkpointing** نیاز داریم؛ یعنی ذخیره Snapshotهای وضعیت اجرا به‌همراه اطلاعات لازم برای ادامه Graph.
 
 ### 2. Long-term Memory
 
@@ -205,6 +208,100 @@ WHERE transaction_id = 'txn_456'
 
 **وضعیت فهم در گفتگو:** مفهوم Version توضیح داده شد، اما کاربر هنوز به سؤال محل enforce کردن این کنترل پاسخ نداده است.
 
+### پرسش درباره بازیابی Graph بعد از Restart
+
+سناریوی مطرح‌شده: Graph در وضعیت `WAITING_FOR_APPROVAL` است و سرور Restart می‌شود. سؤال این است که آیا State به‌تنهایی کافی است یا برای ادامه اجرای همان Graph اطلاعات دیگری نیز باید ذخیره شود.
+
+**وضعیت:** سؤال مطرح شده و هنوز پاسخ کاربر دریافت نشده است.
+
+### 9. LangGraph Checkpointing و بازیابی اجرا
+
+**Checkpointing** یعنی ذخیره وضعیت اجرای Graph در نقاط مشخص، به‌طوری‌که اجرای متوقف‌شده بتواند بعداً ادامه پیدا کند.
+
+فرض کن Graph به این وضعیت رسیده است:
+
+```python
+{
+    "transaction_id": "txn_456",
+    "status": "WAITING_FOR_APPROVAL"
+}
+```
+
+این State به‌تنهایی لزوماً برای Resume کافی نیست. سیستم باید بداند این State متعلق به کدام جریان اجرای Graph است و Graph در کدام نقطه متوقف شده است.
+
+اجزای اصلی:
+
+- **thread_id:** شناسه پایدار یک جریان اجرای Graph؛ هنگام Resume باید همان شناسه استفاده شود تا Checkpointer اجرای درست را پیدا کند.
+- **Checkpointer:** مؤلفه‌ای که Checkpointها را ذخیره و بازیابی می‌کند.
+- **Persistent Checkpointer:** برای دوام بعد از Restart باید Checkpoint در Storage پایدار مانند PostgreSQL ذخیره شود؛ حافظه Process کافی نیست.
+- **Checkpoint data:** شامل State ذخیره‌شده و اطلاعات اجرایی لازم برای ادامه Graph، مانند موقعیت اجرای Graph و Metadata مربوط به آن است.
+- **Resume:** اجرای مجدد Graph با همان `thread_id` و ورودی Resume مناسب، تا از Checkpoint ذخیره‌شده ادامه پیدا کند.
+
+نمونه مفهومی اتصال Checkpointer:
+
+```python
+from langgraph.checkpoint.postgres import PostgresSaver
+
+checkpointer = PostgresSaver.from_conn_string(DB_URI)
+graph = builder.compile(checkpointer=checkpointer)
+
+config = {
+    "configurable": {
+        "thread_id": "refund-flow-456"
+    }
+}
+```
+
+این نمونه شکل کلی اتصال Checkpointer پایدار را نشان می‌دهد؛ جزئیات نصب، Context Manager و API دقیق باید با نسخه LangGraph مورد استفاده تطبیق داده شود.
+
+**نکته مهم:** Checkpointing جایگزین ذخیره‌سازی Business State نیست. Checkpoint برای بازیابی اجرای Graph است؛ رکورد Refund، وضعیت Approval، Idempotency Key و نتیجه Provider باید در Storage دامنه نیز نگهداری شوند.
+
+#### توقف و ادامه با Human Approval
+
+در LangGraph می‌توان از `interrupt()` برای متوقف کردن اجرای Graph و درخواست تصمیم بیرونی استفاده کرد. پس از دریافت تصمیم، Graph با `Command(resume=...)` ادامه پیدا می‌کند.
+
+```python
+from langgraph.types import interrupt
+
+def approval_node(state):
+    decision = interrupt({
+        "action": "REFUND",
+        "transaction_id": state["transaction_id"],
+        "amount": state["amount"],
+    })
+    return {"approved": decision["approved"]}
+```
+
+پس از ثبت تصمیم اپراتور، همان Thread با داده Resume ادامه داده می‌شود. پاسخ اپراتور باید از Backend معتبر دریافت و اعتبارسنجی شود؛ ورودی Resume صرفاً به دلیل رسیدن به Graph معتبر نیست.
+
+**نکته اجرایی مهم:** Nodeای که `interrupt()` در آن فراخوانی شده ممکن است هنگام Resume از ابتدای همان Node دوباره اجرا شود. بنابراین قبل از نقطه Interrupt نباید Side Effect غیرقابل‌تکرار و بدون Idempotency انجام شود.
+
+#### Checkpoint با Business State چه تفاوتی دارد؟
+
+| مورد | هدف | نمونه |
+|---|---|---|
+| Graph Checkpoint | ادامه اجرای Workflow | State و نقطه توقف Graph |
+| Business State | حقیقت پایدار دامنه | Refund با وضعیت `WAITING_FOR_APPROVAL` |
+| Approval Record | ثبت تصمیم مجاز انسانی | اپراتور، زمان، Action و پارامترهای تأییدشده |
+| Idempotency Record | جلوگیری از اثر تکراری | کلید و نتیجه اجرای Refund |
+
+پس از Restart، Graph با Checkpoint و همان `thread_id` بازیابی می‌شود؛ اما پیش از اجرای عملیات حساس، وضعیت واقعی Refund و اعتبار Approval باید از منبع معتبر دامنه بررسی شود.
+
+### 10. Tool Approval Policies
+
+**Tool Approval Policy** مشخص می‌کند کدام Toolها با چه سطحی از مجوز قابل اجرا هستند.
+
+| نوع Tool | نمونه | Policy متداول |
+|---|---|---|
+| Read-only | مشاهده وضعیت تراکنش | ممکن است بدون تأیید جداگانه اجرا شود، با رعایت Authorization |
+| Reversible / Low impact | ساخت پیش‌نویس گزارش | معمولاً نیازمند تأیید انسانی نیست |
+| Side-effecting | ارسال پیام یا ثبت تغییر | بر اساس ریسک و Policy نیازمند تأیید |
+| High-impact / Financial | Refund یا انتقال وجه | Approval صریح، Authorization و کنترل‌های دامنه |
+
+این دسته‌بندی نقطه شروع است؛ Policy واقعی باید بر اساس ریسک، مقررات و دسترسی‌ها تعریف شود.
+
+**اصل Production:** مدل نباید تعیین‌کننده مجوز نهایی اجرای Tool حساس باشد. Backend باید هویت درخواست‌کننده، Authorization، نیاز به Approval، اعتبار و Binding تأیید، وضعیت فعلی Business State و Idempotency را پیش از اجرا بررسی کند.
+
 ## Why It Matters
 
 Memory به Agent کمک می‌کند اطلاعات مرتبط را در زمان مناسب در اختیار داشته باشد؛ اما در سیستم‌های مالی، نگهداری State و اجرای عملیات حساس نیازمند مرزهای قابل اتکاتری است.
@@ -217,11 +314,15 @@ Memory به Agent کمک می‌کند اطلاعات مرتبط را در زم�
 - Authorization و Approval باید در مرز Application enforce شوند.
 - Retry عملیات مالی باید با Idempotency همراه باشد.
 - مشخصات تأییدشده باید هنگام اجرای عملیات همچنان معتبر باشند.
+- Checkpoint باید در Storage پایدار باشد تا اجرای Graph بعد از Restart قابل بازیابی شود.
+- Tool Approval Policy باید در Backend enforce شود؛ Checkpoint یا Prompt به‌تنهایی مجوز اجرای عملیات نیست.
 
 ## Connection to Existing Knowledge
 
 - **LangGraph State:** داده‌ای که بین Nodeها در یک اجرای Graph منتقل می‌شود، به Short-term State نزدیک است.
-- **LangGraph Checkpointing:** برای ذخیره و بازیابی وضعیت اجرای Graph کاربرد دارد؛ اما جایگزین Database دامنه برای ثبت وضعیت مالی نیست.
+- **LangGraph Checkpointing:** State و اطلاعات اجرای Graph را برای Resume ذخیره می‌کند؛ با `thread_id` اجرای مربوطه پیدا می‌شود. برای دوام بعد از Restart باید از Checkpointer پایدار مانند PostgreSQL استفاده کرد؛ این Checkpoint جایگزین Database دامنه برای ثبت وضعیت مالی نیست.
+- **LangGraph interrupt/resume:** `interrupt()` اجرای Graph را برای دریافت تصمیم بیرونی متوقف می‌کند و `Command(resume=...)` آن را ادامه می‌دهد. Node دارای Interrupt ممکن است هنگام Resume از ابتدا اجرا شود؛ پس Side Effect باید امن و Idempotent باشد.
+- **Tool Approval Policy:** تصمیم نهایی درباره مجاز بودن اجرای Tool باید خارج از مدل و در Backend enforce شود.
 - **Kotlin Data Class:** می‌توان Approval و Refund Operation را با مدل‌های typed نمایش داد؛ ولی اعتبار و دوام آن‌ها به Storage و قواعد Backend وابسته است.
 - **Kotlin Coroutines:** Retry و توقف/ادامه یک جریان async از نظر کنترل اجرای کار به Coroutineها نزدیک است؛ اما دوام بعد از Process Restart با نگهداری پایدار State حل می‌شود.
 - **SQL / Database:** شرط Version در UPDATE یک نمونه از کنترل هم‌زمانی در لایه Persistence است.
@@ -276,6 +377,22 @@ WHERE transaction_id = :transaction_id
 
 Application باید تعداد ردیف‌های تغییرکرده را بررسی کند. اگر صفر باشد، رکورد از زمان Approval تغییر کرده یا شرط دیگری برقرار نیست؛ در نتیجه نباید عملیات را موفق اعلام کرد.
 
+### مثال ۴ — توقف Graph برای Approval
+
+```python
+from langgraph.types import interrupt
+
+def approval_node(state):
+    decision = interrupt({
+        "action": "REFUND",
+        "refund_id": state["refund_id"],
+        "amount": state["amount"],
+    })
+    return {"approval_decision": decision}
+```
+
+این Node صرفاً الگوی توقف برای دریافت تصمیم را نشان می‌دهد. اعتبارسنجی اپراتور، Binding تصمیم به پارامترهای Refund و ثبت Approval باید در Backend انجام شود. اجرای Graph نیز باید با Checkpointer پایدار و همان `thread_id` قابل بازیابی باشد.
+
 ## Production Considerations
 
 | موضوع | ملاحظه |
@@ -291,6 +408,11 @@ Application باید تعداد ردیف‌های تغییرکرده را برر
 | Concurrency | Version یا Conditional Update می‌تواند تغییر هم‌زمان رکورد را تشخیص دهد. |
 | External Side Effects | Database و Provider خارجی یک تراکنش اتمیک مشترک ندارند؛ نتیجه نامشخص، Reconciliation و ثبت وضعیت عملیات باید طراحی شوند. |
 | Observability | Approval، تصمیم Policy، Retry، Idempotency Key و نتیجه Tool باید با شناسه‌های قابل ردیابی ثبت شوند؛ اطلاعات حساس نباید در Log افشا شوند. |
+| Checkpoint Persistence | برای Resume پس از Restart از Checkpointer پایدار استفاده کن؛ InMemory Checkpointer برای دوام Process مناسب نیست. |
+| Thread Isolation | `thread_id` باید به جریان صحیح تعلق داشته باشد؛ دسترسی به Threadهای دیگران باید کنترل شود. |
+| Resume Validation | داده Resume باید از مسیر معتبر Backend بیاید و با هویت، Approval و عملیات مورد انتظار تطبیق داده شود. |
+| Interrupt Side Effects | Node دارای `interrupt()` ممکن است از ابتدا اجرا شود؛ Side Effect قبل از Interrupt باید حذف، جابه‌جا یا Idempotent شود. |
+| Checkpoint vs Domain DB | Checkpoint اجرای Graph را بازیابی می‌کند؛ حقیقت وضعیت مالی باید در Database دامنه باقی بماند. |
 
 ## Common Mistakes
 
@@ -304,6 +426,12 @@ Application باید تعداد ردیف‌های تغییرکرده را برر
 - تصور اینکه Version به‌تنهایی عملیات خارجی را اتمیک می‌کند.
 - فرض اینکه مبلغ اصلی هر تراکنش بانکی در سیستم واقعی آزادانه تغییر می‌کند؛ باید بین مبلغ ثبت‌شده تراکنش و مبلغ/وضعیت قابل‌استرداد تمایز گذاشت.
 - قرار دادن کنترل Authorization و Approval فقط در Prompt یا منطق تصمیم‌گیری مدل.
+- تصور اینکه نگهداری آخرین State به‌تنهایی برای Resume کردن Graph کافی است.
+- استفاده از InMemory Checkpointer با انتظار دوام بعد از Restart سرور.
+- شروع Thread جدید هنگام Resume به‌جای استفاده از `thread_id` اجرای متوقف‌شده.
+- انجام Side Effect قبل از `interrupt()` بدون در نظر گرفتن احتمال اجرای دوباره Node.
+- یکی دانستن Graph Checkpoint با Business State یا رکورد پایدار Refund.
+- اعتماد به داده Resume بدون اعتبارسنجی هویت و Approval در Backend.
 
 ## Exercises
 
@@ -337,15 +465,38 @@ Application باید تعداد ردیف‌های تغییرکرده را برر
 
 **وضعیت:** مفهوم Version توضیح داده شد؛ پاسخ نهایی کاربر به محل enforce کردن کنترل هنوز دریافت نشده است.
 
+### تمرین ۶ — Checkpoint و Resume
+
+فرض کن Graph به State زیر رسیده و سپس سرور Restart می‌شود:
+
+```python
+{
+    "transaction_id": "txn_456",
+    "status": "WAITING_FOR_APPROVAL"
+}
+```
+
+توضیح بده چه اطلاعاتی باید ذخیره شده باشد تا اجرای همان Graph قابل Resume باشد و چرا همین State به‌تنهایی کافی نیست.
+
+**وضعیت:** سؤال مطرح شده؛ پاسخ کاربر هنوز دریافت نشده است.
+
+### تمرین ۷ — Tool Approval Policy
+
+برای Toolهای `get_transaction`، `create_refund` و `execute_refund` سطح ریسک و کنترل‌های لازم را مشخص کن. توضیح بده کدام کنترل‌ها باید در Backend enforce شوند.
+
+**وضعیت:** توضیح مفهومی ارائه شده؛ طراحی و پاسخ مستقل کاربر باقی مانده است.
+
 ### تمرین‌های باقی‌مانده
 
 - پیاده‌سازی Short-term State و Long-term Memory با مرز ذخیره‌سازی مشخص
 - پیاده‌سازی Human Approval در یک Graph واقعی LangGraph
-- توقف و Resume با Checkpointing و بررسی رفتار پس از Restart
+- پیکربندی PostgreSQL Checkpointer و تست Resume با همان `thread_id` پس از Restart
+- بررسی رفتار `interrupt()` و اجرای دوباره Node هنگام Resume
 - تعریف Approval record و اتصال آن به مشخصات دقیق عملیات
 - پیاده‌سازی و تست Idempotency و Retry
 - بررسی Conditional Update و Concurrent Requestها در Database
 - تعریف Tool approval policies و تفکیک عملیات Read-only از Side-effecting
+- تست عدم اجرای Tool حساس بدون Approval معتبر و تست جلوگیری از Side Effect تکراری پس از Resume
 
 ## My Answers and Review
 
@@ -397,6 +548,9 @@ Application باید تعداد ردیف‌های تغییرکرده را برر
 - Retry محدود به‌تنهایی از Side Effect تکراری جلوگیری نمی‌کند؛ Idempotency لازم است.
 - TOCTOU یعنی داده ممکن است بین بررسی و استفاده تغییر کند.
 - Version و Conditional Update ابزارهایی برای تشخیص تغییر هم‌زمان رکورد هستند.
+- Checkpointing به‌همراه `thread_id` و Persistent Checkpointer برای Resume اجرای Graph لازم است؛ State به‌تنهایی تمام اطلاعات لازم برای ادامه اجرای همان Graph را نشان نمی‌دهد.
+- `interrupt()` و `Command(resume=...)` الگوی Human-in-the-Loop در LangGraph را فراهم می‌کنند؛ Backend همچنان باید تصمیم اپراتور را اعتبارسنجی کند.
+- Node دارای Interrupt ممکن است هنگام Resume دوباره اجرا شود؛ Side Effect باید در برابر اجرای تکراری محافظت شود.
 - کد و مفاهیم این Session هنوز Implementation و Runtime Test نشده‌اند؛ بنابراین Session کامل نیست.
 
 ## Review Questions
@@ -409,16 +563,20 @@ Application باید تعداد ردیف‌های تغییرکرده را برر
 6. TOCTOU چه خطری برای اجرای Tool حساس ایجاد می‌کند؟
 7. Version و Conditional Update چطور تغییر هم‌زمان یک رکورد را تشخیص می‌دهند؟
 8. چرا کنترل Approval و Authorization باید در Payment Service/Application enforce شود، نه صرفاً در Agent؟
+9. چرا `thread_id` باید هنگام Resume همان مقدار اجرای متوقف‌شده باشد؟
+10. Checkpoint چه تفاوتی با Business State مربوط به Refund دارد؟
+11. چرا Node دارای `interrupt()` نباید قبل از توقف Side Effect غیرقابل‌تکرار انجام دهد؟
+12. برای Toolهای Read-only و Financial چه تفاوتی در Approval Policy در نظر می‌گیری؟
 
 ## Session Status
 
-- **Explained:** مفاهیم اولیه Short-term State، Long-term Memory، Human Approval، Retry، Idempotency، Approval Binding، TOCTOU و Version توضیح داده شده‌اند.
-- **Practiced:** دو پاسخ مفهومی درباره Long-term Memory و Human Approval درست بود و Review شد. پاسخ Retry بررسی شد اما درک Idempotency هنوز نیازمند تمرین است.
+- **Explained:** مفاهیم Short-term State، Long-term Memory، Human Approval، Retry، Idempotency، Approval Binding، TOCTOU، Version، Checkpointing، `thread_id`، `interrupt()`/Resume و Tool Approval Policy توضیح داده شده‌اند.
+- **Practiced:** دو پاسخ مفهومی درباره Long-term Memory و Human Approval درست بود و Review شد. پاسخ Retry بررسی شد اما درک Idempotency هنوز نیازمند تمرین است. Checkpointing و Tool Policy توضیح داده شدند، اما تمرین مستقل آن‌ها هنوز انجام نشده است.
 - **Implemented:** انجام نشده؛ کدها صرفاً مثال آموزشی هستند و توسط کاربر پیاده‌سازی نشده‌اند.
 - **Tested:** انجام نشده؛ هیچ Runtime یا Test Result ثبت نشده است.
 - **Overall:** `IN_PROGRESS`.
 - **Mastery:** ارزیابی قطعی ممکن نیست؛ شواهد فعلی برای اعلام تسلط یا تکمیل Session کافی نیست.
-- **Next:** تکمیل مرز مسئولیت Agent و Payment Service در Approval/Version، سپس پیاده‌سازی یک Human-in-the-Loop flow در LangGraph با Checkpointing و تست Retry/Idempotency.
+- **Next:** پاسخ به سناریوی Resume پس از Restart؛ سپس پیاده‌سازی یک Human-in-the-Loop flow در LangGraph با PostgreSQL Checkpointer، تست Resume و کنترل Side Effect، و در ادامه تست Retry/Idempotency و Tool Approval Policy.
 
 ## Related Notes
 
